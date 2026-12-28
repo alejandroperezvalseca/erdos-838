@@ -28,5 +28,9 @@ for i, f in enumerate((m1, m2, m3, m4, m5, m6), 1): add(f"upper{i}", b, f, B)
 for i, f in enumerate((n1, n2, n3, n4, n5), 1): add(f"lower{i}", e, f, E)
 def run(j):
     r = subprocess.run(["nice"] + j[1], capture_output=True, text=True); return j[0], r.returncode, (r.stderr.strip().splitlines() or r.stdout.strip().splitlines())[-1]
+accepted = 0
 with ThreadPoolExecutor(2) as ex:
-    for n, c, t in ex.map(run, jobs): print(n, "rejected" if c else "ACCEPTED", "|", t[:150])
+    for n, c, t in ex.map(run, jobs):
+        print(n, "rejected" if c else "ACCEPTED", "|", t[:150])
+        accepted += c == 0
+if accepted: sys.exit(f"{accepted} altered files accepted")

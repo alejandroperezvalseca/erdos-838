@@ -90,7 +90,7 @@ def convert(text):
     body = body.replace('table.hline(),', 'table.hline(stroke: 0.4pt),').replace('[16], [8], [2288], [17099],', '[16], [8], [2288], [17099], table.hline(stroke: 0.7pt),')
     body = body.replace('table.header(', 'table.hline(stroke: 0.7pt), table.header(')
     body = body.replace(' $square.stroked.tiny$', '#proof-end')
-    body = body.replace('FIGURE1', '#figure(include("figure1.typ"), caption: [Two lists for $r=2$. The first masks disagree at position 5, '
+    body = body.replace('FIGURE1', '#figure(include("figure1.typ"), placement: auto, caption: [Two lists for $r=2$. The first masks disagree at position 5, '
                         'where the shorter symbol ends. The expansion of the longer symbol already has two extra ones. Both paths finish at the same height. '
                         'The vertical axis gives the cumulative number of ones, the horizontal axis the position in the expansion.]) <figure-1>')
     body = body.replace('Figure 1 shows', '#link(<figure-1>)[Figure~1] shows')

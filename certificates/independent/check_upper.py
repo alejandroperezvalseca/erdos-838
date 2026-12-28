@@ -421,6 +421,8 @@ def main():
           " <4/9:", cost < Fr(4, 9), " <=4438584028/10^10:",
           cost <= Fr(4438584028, 10**10))
     print("time %.0f s" % (time.time() - t0))
+    if cost > Fr(4438584028, 10**10):
+        sys.exit("FAIL")
 
 
 main()

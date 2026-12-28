@@ -1,6 +1,9 @@
 Bounds for the Erdős–Hammer coefficient of convex subsets
 Copyright 2026 Alejandro Perez-Valseca
-Licensed under the Apache License, Version 2.0 (see LICENSE).
+The code, the certificates and the Lean proofs are licensed under the Apache
+License, Version 2.0 (see LICENSE). The text and PDF of the article are not
+covered by this license. They are the files article.md, opening.typ,
+figure1.typ and erdos-hammer-838.pdf in the directory paper.
 
 The files formal-inferior/Grids/Selection.lean, formal-inferior/Strips/Select.lean
 and formal-inferior/Strips/Branching.lean are derived from the Lean 4

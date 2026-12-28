@@ -59,7 +59,6 @@ Las pruebas en Lean necesitan [Elan](https://github.com/leanprover/elan), conexi
 
 ```sh
 cd formal
-lake update
 lake exe cache get
 lake env bash verify.sh
 lake env python3 ../formal-inferior/verify_scale.py
@@ -86,4 +85,4 @@ Los mismos datos están en [CITATION.cff](CITATION.cff).
 
 ## Licencia
 
-El código, los certificados y las pruebas en Lean se publican con la [licencia Apache 2.0](LICENSE). Los archivos derivados del trabajo de Qin Zhao figuran en [NOTICE](NOTICE), y se conservan su [licencia](formal-inferior/upstream/LICENSE) y su [aviso](formal-inferior/upstream/NOTICE).
+El código, los certificados y las pruebas en Lean se publican con la [licencia Apache 2.0](LICENSE). El texto y el PDF del artículo no están cubiertos por esta licencia. Los archivos derivados del trabajo de Qin Zhao figuran en [NOTICE](NOTICE), y se conservan su [licencia](formal-inferior/upstream/LICENSE) y su [aviso](formal-inferior/upstream/NOTICE).

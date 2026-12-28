@@ -20,7 +20,7 @@ With \(L=\log n\),
 \]
 <!-- end -->
 
-Theorem 1 does not improve the earlier bounds in [6, 7], as explained in Section 1.2. We include its proof because Sections 7 and 8 build on it. The upper bound is self-contained. The lower bound uses the comparison of chain and convex-set counts in [3, 4], and the band lemma and restriction argument inside the proof of [4]. The comparison of the minimum number of convex sets with the minimum product of chain counts is due to Davis and OpenAI Codex [3, Theorem 1] and to Howe, Huffman, Kohlmeyer and Kruer [4, Section 2]. Both adapt an argument of Hu, Shao and Shen [8].
+Theorem 1 does not improve the earlier bounds in [6, 7], as explained in Section 1.2. We include its proof because Sections 7 and 8 build on it. The upper bound is self-contained. The lower bound uses the comparison of chain and convex-set counts in [3, 4], and the band lemma and restriction argument inside the proof of [4].
 
 <!-- statement: Theorem 2 -->
 We have
@@ -192,7 +192,7 @@ For several lists the cyclic distribution maximizes the product. Interlace any p
 
 ### 6.2. A splitting property of the selected points
 
-We specify the input from [4]. Rotate the point set to have distinct abscissae and write \(D_0\) for the minimum of the log product of cap and cup counts, each including singleton chains. We have \(D_0=\log f(n)+o(L^2)\) by [4, Section 2]. It suffices to treat \(D_0\le4L^2\).
+We specify the input from [4]. Rotate the point set to have distinct abscissae and write \(D_0\) for the minimum of the log product of cap and cup counts, each including singleton chains. We have \(D_0=\log f(n)+o(L^2)\) by [4, Section 2]. The comparison of the minimum number of convex sets with the minimum product of chain counts is due to Davis and OpenAI Codex [3, Theorem 1] and to Howe, Huffman, Kohlmeyer and Kruer [4, Section 2]. Both adapt an argument of Hu, Shao and Shen [8]. It suffices to treat \(D_0\le4L^2\).
 
 Fix a sufficiently small \(\delta>0\). By the band lemma and the verification of the restriction hypotheses in [4, Sections 3 and 6], for a sufficiently large fixed band parameter we have a subset \(S_0\) of a configuration attaining \(D_0\) with \((1-2\delta)L\le\log\left|S_0\right|\le L\). Each pair has a band \(r\) and a cost \(d_{ij}=d_{ji}\ge\delta L\). For each band the sum of costs of the successive edges of that band in any cap is at most \(a_r\), and in any cup at most \(c_r\). We have \(a_r+c_r\le b_0 L\) for a fixed \(b_0\), \(D=\sum_r(a_r+c_r)\le D_0+\delta L^2+4L(\delta L+4)\), and a set with all its pairs in one band has size at most a fixed \(H_0\).
 
@@ -632,7 +632,7 @@ assert 3*D/(8*A)*F(1024,1023) == F(382400,813967) < F(2349,5000)
 
 A separate Lean 4 proof establishes that \(\log f(n)/(\log n)^2\le2349/5000\) for all sufficiently large \(n\). It uses four stages and omits the remaining message bits while charging them to the budget. The main declaration is `LowerHalf.Four.upper`. It is checked against Mathlib v4.34.1. The sharper fraction in (1) uses the written limit argument in Section 5.
 
-A second Lean development uses the restriction and comparison results of [4] as formalized by Qin Zhao [5]. Three modules are modified versions of files from [5], as recorded in the README of `formal-inferior`. It proves the common-band splitting lemma, the simultaneous selection of tests and the corridor bound. The declaration `Mesh838.Corridor.bounds` proves that the limit exists and lies in \([3/8,2349/5000]\), using the point-set definition of the [Formal Conjectures project](https://github.com/google-deepmind/formal-conjectures/blob/017f9f77ee753c7a00de0171c9f73a19832b4e89/FormalConjectures/ErdosProblems/838.lean). An earlier Lean proof gives a narrower interval [7]. The Lean proof of monotonicity uses a separate counting argument by ratios of partial sums.
+A second Lean development uses the restriction and comparison results of [4] as formalized by Qin Zhao [5]. Three modules are modified versions of files from [5], as recorded in the README of `formal-inferior`. The development proves the common-band splitting lemma, the simultaneous selection of tests and the corridor bound. The declaration `Mesh838.Corridor.bounds` proves that the limit exists and lies in \([3/8,2349/5000]\), using the point-set definition of the [Formal Conjectures project](https://github.com/google-deepmind/formal-conjectures/blob/017f9f77ee753c7a00de0171c9f73a19832b4e89/FormalConjectures/ErdosProblems/838.lean). An earlier Lean proof gives a narrower interval [7]. The Lean proof of monotonicity uses a separate counting argument by ratios of partial sums.
 
 Theorems 2 and 3 use written proofs and exact arithmetic outside Lean. The programs `verify_upper.py` and `confirm_upper.py`, in the directory `certificates`, check the declared rates in (9), the condition \(F(x)\le x\) and the bound (10). The rest of the proof of Theorem 2 is written. The programs `verify_lower.py` and `confirm_lower.py` check the inequalities (16) and the rational comparison of Section 8.6, by two arithmetic methods. The rest of the proof of Theorem 3 is written. The program `confirm_lower.py` uses direct word enumeration and a positive series for the logarithms. The directory `certificates/independent` contains a third check of the same inequalities. Another AI agent wrote it from the text of this article, without reading the other programs.
 
@@ -649,11 +649,10 @@ python3 certificates/verify_lower.py
 python3 certificates/confirm_lower.py
 ```
 
-With Elan installed, the formal proofs can be rebuilt separately. The final command also needs the pinned source of [5]. Its inputs are checked against the manifest in the repository.
+With Elan installed, the formal proofs can be rebuilt separately. The final command also needs the pinned source of [5]. Its inputs are checked against the hashes in the repository.
 
 ```sh
 cd formal
-lake update
 lake exe cache get
 lake env bash verify.sh
 lake env python3 ../formal-inferior/verify_scale.py

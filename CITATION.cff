@@ -12,6 +12,7 @@ authors:
   - given-names: Alejandro
     family-names: Perez-Valseca
 repository-code: https://github.com/alejandroperezvalseca/erdos-838
+# This license does not cover the text and PDF of the article. See NOTICE.
 license: Apache-2.0
 version: 1.0.0
 date-released: 2026-12-28

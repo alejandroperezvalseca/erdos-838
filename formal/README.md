@@ -49,10 +49,9 @@ The directory also contains two earlier verified estimates, $49999/100000$ in [L
 
 ## Reproduction
 
-The proof uses Lean 4.34.1 and Mathlib v4.34.1 (revision `d13f23b723b8a846827a245b89c10fc7d3f11612`), Python 3, Bash and sha256sum. On a machine with Elan installed, prepare the dependencies and run the check from this directory with
+The proof uses Lean 4.34.1 and Mathlib v4.34.1 (revision `d13f23b723b8a846827a245b89c10fc7d3f11612`), Python 3, Bash and sha256sum. The file [lake-manifest.json](lake-manifest.json) fixes the revision of every dependency. On a machine with Elan installed, prepare the dependencies and run the check from this directory with
 
 ```sh
-lake update
 lake exe cache get
 lake env bash verify.sh
 ```

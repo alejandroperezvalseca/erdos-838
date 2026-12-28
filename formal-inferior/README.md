@@ -58,12 +58,11 @@ With Elan installed and Python 3.10 or later, run from the root of the repositor
 
 ```sh
 cd formal
-lake update
 lake exe cache get
 lake env python3 ../formal-inferior/verify.py
 ```
 
-The two Lake commands can be skipped if the [upper-bound proof](../formal/README.md) has already been prepared. Both proofs use Lean 4.34.1 and Mathlib v4.34.1. If the pinned sources are available locally, add `--checkout /path/to/project` to the last command, naming the directory that contains `JSP694/`. Otherwise the program downloads the pinned revision from GitHub. To inspect the generated sources separately, run `python3 formal-inferior/prepare.py sources` from the root with an empty destination directory.
+The `lake exe cache get` command can be skipped if the [upper-bound proof](../formal/README.md) has already been prepared. Both proofs use Lean 4.34.1 and Mathlib v4.34.1. If the pinned sources are available locally, add `--checkout /path/to/project` to the last command, naming the directory that contains `JSP694/`. Otherwise the program downloads the pinned revision from GitHub. To inspect the generated sources separately, run `python3 formal-inferior/prepare.py sources` from the root with an empty destination directory.
 
 [verify.py](verify.py) creates a new temporary directory, uses the libraries of the Mathlib packages and recompiles the 74 modules needed in dependency order, one at a time. Warnings in the modules written for this work are treated as errors. Warnings in the sources of the dependency and in the adapted part are counted separately. Then the 24 axiom reports are checked and `leanchecker` replays each module with the kernel. The expected final message is
 

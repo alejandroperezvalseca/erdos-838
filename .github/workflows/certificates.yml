@@ -140,3 +140,39 @@ jobs:
           python-version: '3.12'
       - name: Upper bound
         run: python3 check_upper.py ../../upper/schedule.json
+
+  supplement-auxiliary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: python3 -m pip install -r supplement/certificates/marks/requirements.txt
+      - name: Check the tail, reductions and final evaluation
+        run: python3 -I -B supplement/certificates/check_auxiliary.py
+
+  supplement-marks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: python3 -m pip install -r supplement/certificates/marks/requirements.txt
+      - name: Verify the full grid, supplementary columns and combined margins
+        run: python3 -I -B supplement/certificates/marks/run.py --output "$RUNNER_TEMP/evidence95"
+
+  supplement-independent-marks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: python3 -m pip install python-flint==0.9.0
+      - name: Run the independent grid check, supplementary columns and audit
+        run: bash supplement/certificates/independent/marks/run.sh "$RUNNER_TEMP/second95"

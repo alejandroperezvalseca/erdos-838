@@ -7,3 +7,7 @@ __pycache__/
 .venv/
 /paper/build.typ
 /sharper-bounds/build.typ
+/supplement/build.typ
+/supplement/certificates/marks/pilot95/
+/supplement/certificates/marks/evidence95/
+/supplement/certificates/independent/marks/second95/

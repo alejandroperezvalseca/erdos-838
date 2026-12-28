@@ -1,9 +1,9 @@
 # Cotas para el coeficiente de Erdős y Hammer de subconjuntos convexos
 
-[English](README.md) · [Cotas más precisas, en inglés (PDF)](sharper-bounds/sharper-bounds.pdf) · [Primer artículo, en inglés (PDF)](paper/erdos-hammer-838.pdf)
+[English](README.md) · [Suplemento en inglés (PDF)](supplement/supplement.pdf) · [Cotas más precisas, en inglés (PDF)](sharper-bounds/sharper-bounds.pdf) · [Primer artículo, en inglés (PDF)](paper/erdos-hammer-838.pdf)
 
 ```math
-0{,}393634 \;<\; c \;\le\; 0{,}44326
+0{,}395009 \;<\; c \;\le\; 0{,}44326
 ```
 
 Tomamos $n$ puntos del plano sin tres alineados. Un subconjunto es *convexo* si ninguno de sus puntos está en la envolvente convexa de los demás. El vacío, los puntos sueltos y los pares cuentan como convexos, y los puntos no elegidos pueden estar en cualquier sitio. Sea $f(n)$ el menor número de subconjuntos convexos que puede tener un conjunto de $n$ puntos. La constante $c$ es el límite
@@ -14,9 +14,10 @@ c=\lim_{n\to\infty}\frac{\log_2 f(n)}{(\log_2 n)^2},
 
 de modo que $f(n)=2^{(c+o(1))(\log_2 n)^2}$. Estimar $f(n)$ es el [problema 838 de Erdős](https://www.erdosproblems.com/838), planteado por Erdős y Hammer. El valor exacto de $c$ sigue abierto.
 
-El repositorio contiene dos artículos.
+El repositorio contiene dos artículos y un suplemento.
 
-* [Sharper bounds for the convex subset constant in Erdős problem 838](sharper-bounds/README.md) demuestra las cotas de arriba.
+* El [suplemento](supplement/README.md) eleva la cota inferior de $0{,}393634$ a $0{,}395009$. Usa la parte I del segundo artículo.
+* [Sharper bounds for the convex subset constant in Erdős problem 838](sharper-bounds/README.md) demuestra $0{,}393634<c\le 0{,}44326$.
 * [Bounds for the Erdős–Hammer coefficient of convex subsets](paper/erdos-hammer-838.pdf), el primer artículo, demuestra $25/64<c\le 0{,}4438584028$. No depende del segundo. Su versión 1.0.0 se conserva en la etiqueta [v1.0.0](https://github.com/alejandroperezvalseca/erdos-838/tree/v1.0.0).
 
 ## Estado
@@ -24,6 +25,7 @@ El repositorio contiene dos artículos.
 | Enunciado | Estado | Dónde |
 |---|---|---|
 | $c\le 0{,}44326$ | Demostración escrita con certificado exacto, fuera de Lean | [sharper-bounds/](sharper-bounds/README.md), parte II |
+| $c>0{,}395009$ | Demostración escrita con aritmética de intervalos y dos programas independientes para comprobar la malla. Se apoya en un manuscrito sin arbitraje. Fuera de Lean | [Suplemento](supplement/README.md) |
 | $c>0{,}393634$ | Demostración escrita con certificado exacto, fuera de Lean. Se apoya en un manuscrito sin arbitraje | [sharper-bounds/](sharper-bounds/README.md), parte I |
 | $3/8\le c\le 2349/5000$ | Demostrado en Lean 4, a partir del teorema de convergencia formalizado por Qin Zhao. No es una cota nueva, véanse los [antecedentes](#antecedentes) | [formal-inferior/](formal-inferior/README.md), [formal/](formal/README.md) |
 | Dos equivalentes asintóticos de $\ln f(n)$ con errores explícitos | Demostrados en Lean 4 | [formal-inferior/](formal-inferior/README.md#two-equivalents-that-do-not-use-the-convergence-proof) y sección 9 del primer artículo |
@@ -31,7 +33,7 @@ El repositorio contiene dos artículos.
 | $c>25/64$ | Demostración escrita con certificado exacto, fuera de Lean. Se apoya en un manuscrito sin arbitraje | Sección 8 del primer artículo, [certificates/](certificates/README.md) |
 | El valor exacto de $c$ | Abierto | |
 
-Alejandro Perez-Valseca eligió el problema y dirigió la investigación. OpenAI Codex (GPT-6.3-Astra) desarrolló los argumentos, el texto, los programas y las pruebas en Lean. Claude (Opus 5.6) hizo comprobaciones y revisión interna. Codex escribió la sección 10 del segundo artículo. Claude propuso tomar $Z=0$ en la notación de trabajo. Claude y Codex revisaron y editaron esta actualización. **Ningún experto humano ha revisado este trabajo.** Las dos cotas inferiores se apoyan en una construcción de un manuscrito sin arbitraje de Howe, Huffman, Kohlmeyer y Kruer. Las partes de esa construcción que usa el primer artículo están demostradas en Lean. Los argumentos de su sección 8, que dan $25/64$, no lo están. Nada del segundo artículo está demostrado en Lean.
+Alejandro Perez-Valseca eligió el problema y dirigió la investigación. OpenAI Codex (GPT-6.3-Astra) desarrolló los argumentos, el texto, los programas y las pruebas en Lean. Claude (Opus 5.6) hizo comprobaciones y revisión interna. Codex escribió la sección 10 del segundo artículo. Claude propuso tomar $Z=0$ en la notación de trabajo. Claude y Codex revisaron y editaron la versión 2.1.0. Codex desarrolló el suplemento y realizó las revisiones internas. **Ningún experto humano ha revisado este trabajo.** Las tres cotas inferiores de los textos se apoyan en una construcción de un manuscrito sin arbitraje de Howe, Huffman, Kohlmeyer y Kruer. Las partes de esa construcción que usa el primer artículo están demostradas en Lean. Los argumentos de su sección 8, que dan $25/64$, no lo están. El segundo artículo y el suplemento carecen de formalización en Lean.
 
 ## Antecedentes
 
@@ -73,6 +75,8 @@ python3 sharper-bounds/certificates/upper/verify.py
 
 El [segundo artículo](sharper-bounds/README.md#how-to-check-it) incluye también comprobadores independientes para el lema 6, la sección 10 y la cota superior.
 
+El [suplemento](supplement/README.md#reproduce-the-calculations) incluye las comprobaciones de las reducciones, dos programas para verificar la malla y la evaluación final. Las instrucciones usan Python 3.14 y compiladores de C++20.
+
 Las pruebas en Lean necesitan [Elan](https://github.com/leanprover/elan), conexión a la red y varios gigabytes de disco para Mathlib.
 
 ```sh
@@ -85,7 +89,7 @@ lake env python3 ../formal-inferior/verify.py
 
 Estos programas comprueban exactamente los enunciados formales de la tabla. No comprueban las demás cotas de la tabla.
 
-Para volver a generar los artículos, ejecuta `pip install -r paper/requirements.txt` en un entorno virtual y después `python3 paper/build.py` y `python3 sharper-bounds/build.py`.
+Para volver a generar los artículos, ejecuta `pip install -r paper/requirements.txt` en un entorno virtual y después `python3 paper/build.py` y `python3 sharper-bounds/build.py`. El [suplemento](supplement/README.md#rebuild-the-pdf) tiene instrucciones propias para generar el PDF.
 
 ## Cómo citarlo
 
@@ -103,4 +107,4 @@ Los mismos datos están en [CITATION.cff](CITATION.cff).
 
 ## Licencia
 
-El código, los certificados y las pruebas en Lean se publican con la [licencia Apache 2.0](LICENSE). Los textos y los PDF de los dos artículos no están cubiertos por esta licencia. Los archivos derivados del trabajo de Qin Zhao figuran en [NOTICE](NOTICE), y se conservan su [licencia](formal-inferior/upstream/LICENSE) y su [aviso](formal-inferior/upstream/NOTICE).
+El código, los certificados y las pruebas en Lean se publican con la [licencia Apache 2.0](LICENSE). Los textos y los PDF de los dos artículos y del suplemento no están cubiertos por esta licencia. Los archivos derivados del trabajo de Qin Zhao figuran en [NOTICE](NOTICE), y se conservan su [licencia](formal-inferior/upstream/LICENSE) y su [aviso](formal-inferior/upstream/NOTICE).

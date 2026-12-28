@@ -51,7 +51,7 @@ python3 certificates/verify_lower.py
 python3 certificates/confirm_lower.py
 ```
 
-El primer programa tarda menos de un segundo y los otros cuatro, entre uno y diez minutos cada uno. Se detienen con un error si falla alguna desigualdad. En [certificates/](certificates/README.md) se explica qué comprueba cada uno y qué salida se espera.
+El primer programa tarda menos de un segundo y los otros cuatro, desde menos de un minuto hasta varios minutos cada uno, según el equipo. Se detienen con un error si falla alguna desigualdad. En [certificates/](certificates/README.md) se explica qué comprueba cada uno y qué salida se espera.
 
 Hay además una [tercera comprobación](certificates/README.md#third-check) de las mismas desigualdades. La escribió otro agente de IA a partir del texto del artículo, sin leer los cuatro programas anteriores. Necesita un compilador de C++, MPFR y GMP.
 

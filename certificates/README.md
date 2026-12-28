@@ -22,6 +22,8 @@ Upper bound <= 4438584028 / 10^10
 PASS  c ≤ 0.4438584028
 ```
 
+There are 109 distinct blocks with 14186 rectangle rules in all, or 54956 counted once per entry.
+
 `python3 certificates/confirm_upper.py`
 
 ```text
@@ -100,7 +102,7 @@ block = [num r, den r, S, chain, rules, rates]
 chain = [B, 1, ℓ, rows]   or   [B, 1, ℓ, rows, S·D, [S·v_a]]
 ```
 
-* In the chain, `1` is the memory in symbols. If the last two fields are missing, $D=B+r$ and $v=(0,B+r)$.
+* In the chain, `1` is the memory in symbols. If the last two fields are missing, $D=B+r$ and $v=(0,B+r)$. This is the case in 51 of the 433 entries.
 * `rows` is the transition matrix. The state $(a,z)$ has index $a(B+1)+z$. Probabilities are in units of $10^{-10}$.
 * `rates` are in units of $10^{-9}$. The first is the rate at margin $r$. The others are the rates at margins $S/S,(S-1)/S,\ldots,1/S$.
 

@@ -6,7 +6,7 @@
 #let article(body) = {
   set page(
     paper: "a4",
-    margin: (x: 76pt, top: 80pt, bottom: 76pt),
+    margin: (x: 76pt, top: 74pt, bottom: 70pt),
     header-ascent: 22pt,
     header: context if counter(page).get().first() > 1 {
       set text(size: 9pt)

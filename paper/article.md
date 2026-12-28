@@ -37,11 +37,11 @@ We have \(25/64<\liminf_n L^{-2}\log f(n)\). Thus the limit \(c\) in [4] satisfi
 \]
 <!-- end -->
 
-Theorem 3 uses the same input from the unrefereed manuscript [4] as Theorem 1, described in Section 6.2: the comparison of counts, the band lemma and the realized tree. The consequences used here, the estimates (4) and Lemma 4 for every \(h>0\), do not involve the grid spacing \(\Delta\) and are proved in the Lean development behind the bound \(3/8\). The arguments of Section 8 are not formalized, including the use of Sections 6.3 and 6.4 with \(\Delta=L/m\).
+The upper bounds in Theorems 1 and 2 are bounds for the upper limit and do not use [4]. Theorem 3 uses the same input from the unrefereed manuscript [4] as Theorem 1, described in Section 6.2: the comparison of counts, the band lemma and the realized tree. The consequences used here, the estimates (4) and Lemma 4 for every \(h>0\), do not involve the grid spacing \(\Delta\) and are proved in the Lean development behind the bound \(3/8\). The arguments of Section 8 are not formalized, including the use of Sections 6.3 and 6.4 with \(\Delta=L/m\).
 
-Theorem 2 is proved by a finite construction in Section 7, and Theorem 3 in Section 8. Both proofs are written, and their numerical parts are checked by exact arithmetic. Lean 4 verifies the wider interval \([3/8,0.4698]\).
+Theorem 2 is proved in Section 7 by a finite schedule and a passage to the limit, and Theorem 3 is proved in Section 8. Both proofs are written, and their numerical parts are checked by exact arithmetic. Lean 4 verifies the wider interval \([3/8,0.4698]\).
 
-Theorem 4 in Section 9 gives two asymptotic equivalents for \(\ln f(n)\) with explicit finite errors, by deletion and vertical duplication. It is also verified in Lean 4.
+Theorem 4 in Section 9 gives two asymptotic equivalents for \(\ln f(n)\) with explicit finite errors, by deletion and vertical duplication. Lean 4 verifies its finite bounds and both equivalents.
 
 ### 1.2. Earlier work
 
@@ -89,7 +89,7 @@ A block has a fixed multiset of symbols. First read the concatenated masks of an
 Give an edge weight \(r\) if its first difference is in the mask of this block, weight 1 if it is in the expansion, and weight 0 otherwise. In any cup and any cap taken together the total weight is at most \(N\).
 <!-- end -->
 
-*Proof.* At a first difference of two masks, the first unequal symbols have indices \(j<k\), up to exchange. The discrepancy occurs at the end of the shorter symbol. The shorter mask has a zero there. At that position the shorter expansion has accumulated \(rj\) ones within the symbol. The longer expansion has accumulated at least \(rj+r\) ones, since \(rj+q+r\le rk+q\) and its initial part has only \(q\) zeros. The completed symbols contribute equally to both counts. The numbers of zeros differ in the opposite direction by the same amount.
+*Proof.* At a first difference of two masks, the first unequal symbols have indices \(j<k\), up to exchange. The discrepancy occurs at the end of the shorter symbol. The shorter mask has a zero there. At that position the shorter expansion has accumulated \(rj\) ones within the symbol. The longer expansion has accumulated at least \(rj+r\) ones, since \(rj+q+r\le rk+q\) and its initial part has only \(q\) zeros. The completed symbols contribute equally to both counts. The numbers of zeros differ in the opposite direction by the same amount. At this position the longer symbol has mask bit 1 and the larger count of ones. Thus a change from 0 to 1 raises the count of ones by at least \(r\), and a change from 1 to 0 raises the count of zeros by at least \(r\).
 
 Sweep the positions of this block in slope order. Its edges are consecutive along the traversal. At a position supporting an edge, move to the next vertex. For a cup, count the ones in the already swept expansion prefix of the current vertex. Sweeping an expansion position can only increase the count. If an edge uses it, the two previous expansion prefixes agree and the new bit is 1, so the count increases by one. Sweeping a mask position leaves the prefix length unchanged, and an edge there increases the count by at least \(r\), as just shown. The count goes from 0 to \(P\). For a reversed cap use zeros and the bound \(Q\). Adding proves the lemma. \(\square\)
 
@@ -302,22 +302,22 @@ First read the symbols \(A_1,\ldots,A_N\). At the end of the first differing ste
 
 Complete each step by an independent monotone walk in a rectangle of sides \(j_i,SD-j_i\) in units \(1/S\). Time is the sum of the coordinates. Interchanging axes reverses answer order. Prepend and append segments of duration \(B\) raising the height by \(Z_0\) and \(B-Z_N\) respectively, with slopes 1 and then 0. The total duration is \(ND+2B\) and final height \(\sum_i v_{A_i}+B\). The type construction below fixes this sum over entire messages.
 
-Write \(E(a,b,h)\) for the vector of expected conditional entropies of the decisions in a rectangle, grouped by margins \(k/S\) with \(S\ge k\ge1\). Denote the unit vectors by \(e_k\). Sort \(a\le b\), replace the permitted maximum \(h\) by \(\min(h,a)\), and return zero if \(a=0\). Otherwise choose \(1\le k\le h\). One possible rule is to interleave \(\lfloor a/k\rfloor\) steps along one axis and \(\lfloor b/k\rfloor\) along the other uniformly, using steps of length \(k\) and completing the remainders in a fixed order. The first differing step gives margin \(k/S\). Its read contributes \(\log\binom{m+n}m\,e_k\) for these step counts \(m,n\).
+Write \(E(a,b,h)\) for the vector of expected conditional entropies of the decisions in a rectangle, grouped by margins \(k/S\) with \(S\ge k\ge1\). Denote the unit vectors by \(e_k\). Sort \(a\le b\), replace the permitted maximum \(h\) by \(\min(h,a)\), and return zero if \(a=0\). Otherwise choose \(1\le k\le h\). One possible rule is to interleave \(\lfloor a/k\rfloor\) steps along one axis and \(\lfloor b/k\rfloor\) along the other uniformly, using steps of length \(k\) and completing the remainders in a fixed order. The first differing step gives margin \(k/S\). Its read contributes \(\log\binom{\alpha+\beta}\alpha\,e_k\) for these step counts \(\alpha,\beta\).
 
-A second rule chooses between \((u,v)\) and \((u+k,v-k)\) at a common time, with probabilities \(p,1-p\), where \(0\le u\le a-k,\ k\le v\le b\). Each branch independently fills in the walks before and after the chosen point. The two smaller rectangles have permitted maximum \(k\). With \(h_2\) binary entropy this gives
+A second rule chooses between \((u,v)\) and \((u+k,v-k)\) at a common time, with rational probabilities \(p,1-p\), where \(0\le u\le a-k,\ k\le v\le b\). Each branch independently fills in the walks before and after the chosen point. The two smaller rectangles have permitted maximum \(k\). With \(h_2\) binary entropy this gives
 \[
  \begin{aligned}
  E(a,b,h)={}&h_2(p)e_k +p[E(u,v,k)+E(a-u,b-v,k)]\\
               &+(1-p)[E(u+k,v-k,k)+E(a-u-k,b-v+k,k)] .
  \end{aligned}                                                    \tag{8}
 \]
-We also use a binary tree of comparisons at one fixed time \(t/S\), \(0<t<a+b\). Each leaf fixes a point \((u,t-u)\) in the rectangle in grid units. At any node of margin \(k/S\) the least \(u\) on the right must exceed the greatest \(u\) on the left by at least \(k\). The caps cannot increase down the tree. Each leaf splits the walk into independent walks before and after the chosen point, with caps respecting those of the ancestors. The leaf contributes the sum of their vectors. Each internal node contributes the probability-weighted average of the two child vectors plus \(h_2(p)e_k\). This extends (8).
+We also use a binary tree of comparisons at one fixed time \(t/S\), \(0<t<a+b\). Each leaf fixes a point \((u,t-u)\) in the rectangle in grid units. At any node of margin \(k/S\) the least \(u\) on the right must exceed the greatest \(u\) on the left by at least \(k\). The caps cannot increase down the tree. Each leaf splits the walk into independent walks before and after the chosen point, with caps respecting those of the ancestors. The leaf contributes the sum of their vectors. Each internal node has a rational branch probability \(p\) and contributes the probability-weighted average of the two child vectors plus \(h_2(p)e_k\). This extends (8).
 
 Every decision keeps the required separation for all later completions. We may therefore process all decisions by decreasing margin, ancestors first at ties. Use \(h=S\) initially.
 
 ### 7.3. Rates and the finite certificate
 
-Take a stationary Markov chain whose state \(U_i\) is the last symbol and \(Z_i\). From \(U_{i-1}\) choose \((A_i,Z_i)\) by a rational probability row \(p_{U_{i-1}}\) supported on the allowed steps. Let \(\pi\) be its stationary law and fix an integer \(\ell\ge1\). Put
+Take a stationary Markov chain whose state \(U_i\) is the last symbol and \(Z_i\). From \(U_{i-1}\) choose \((A_i,Z_i)\) by a rational probability row \(p_{U_{i-1}}\) supported on the allowed steps. Let \(\pi\) be a rational stationary law and fix an integer \(\ell\ge1\). Put
 \[
 \begin{aligned}
  J&=\sum_u\pi(u)H(p_u), \qquad
@@ -333,9 +333,9 @@ The following rates, first at margin \(r\) and then at margins \(k/S\) for \(k=S
 \]
 For \(i>\ell\), the conditional entropy of \(A_i\) given all earlier symbols is at most \(a_+\) by retaining only the last \(\ell\). It is at least \(a_-\) by additionally giving \(U_{i-\ell-1}\) along with the entire past of symbols. That state separates the older past from the next \(\ell+1\) steps. Thus the symbol entropy is between \((N-\ell)a_-\) and \(Na_++\ell\log m\). The joint entropy of symbols and states is at least \(NJ\) by conditioning on the initial state. The conditional entropy left for \(Z_0,\ldots,Z_N\) is at least \(N(J-a_+)-\ell\log m\). The remaining terms of (9) follow by independence conditional on symbols and states, stationarity and the chain rule in (8).
 
-For fixed \(N\), concatenate \(T\) records in the exact proportions of the joint distribution of the reads. This is possible for arbitrarily large multiples of a common denominator. Every prefix of complete reads has the same number of available choices for the next read, namely \(\prod_v n_v!/\prod_{v,b} n_{v,b}!\) where \(v\) ranges over histories and \(b\) over their next outcomes. Each choice can be completed using the finer counts in turn. Log counts per record tend to the respective conditional entropies by Stirling's formula. Retain powers of two of the options, reducing rates as desired. The type fixes the total number of occurrences of each symbol. At any test in a later record its starting height is fixed by earlier symbols, and the time is fixed by the record index. Taking \(T\) and then \(N\) to infinity gives (9) at scale \(TN\).
+For fixed \(N\), concatenate \(T\) records in the exact proportions of the joint distribution of the reads. This is possible for arbitrarily large multiples of a common denominator. Every prefix of complete reads has the same number of available choices for the next read, namely \(\prod_v n_v!/\prod_{v,b} n_{v,b}!\) where \(v\) ranges over histories and \(b\) over their next outcomes. Each choice can be completed using the finer counts in turn. Log counts per record tend to the respective conditional entropies by Stirling's formula. Retain powers of two of the options, reducing rates as desired. Within a read, go through the records in order and through the decisions of each record with ancestors first, omitting every node with a single surviving branch. The separation inequalities pass to any subfamily, so the remaining nodes keep their times and margins. The type fixes the total number of occurrences of each symbol. At any test in a later record its starting height is fixed by earlier symbols, and the time is fixed by the record index. Taking \(T\) and then \(N\) to infinity gives (9) at scale \(TN\).
 
-The data file `certificates/upper_bound.json` specifies 433 schedule entries on intervals \([i/240,(i+1)/240)\), with \(1\le B\le 8,\ 2\le m\le 6\). Each entry gives \(r,S\), the reference increments, states and probability rows, a list of rectangle rules, declared rates and a density. All numbers are specified by integers, in the format described in `certificates/README.md`. The 54956 rectangle rules use (8), its tree extension or the uniform rule. The two checkers verify (9) for the declared rates, check \(F(x)\le x\) at all 2775 interval endpoints including 0 and 1, and give
+The data file `certificates/upper_bound.json` specifies 433 schedule entries on intervals \([i/240,(i+1)/240)\), with \(1\le B\le 8,\ 2\le m\le 6\). Each entry gives \(r,S\), the reference increments, states and probability rows, a list of rectangle rules, declared rates and a density. All numbers are specified by integers, in the format described in `certificates/README.md`. There are 109 distinct blocks with 14186 rectangle rules in all, or 54956 counted once per entry. The rules use (8), its tree extension or the uniform rule. The two checkers verify (9) for the declared rates, check \(F(x)\le x\) at all 2775 interval endpoints including 0 and 1, and give
 \[
                     B_{\text{cost}}\le 4438584028/10^{10}.          \tag{10}
 \]
@@ -566,13 +566,13 @@ For every \(N\ge1\),
 \[
    A(t,N)\le \Phi(t)\le e^{t/N} A(t,N).
 \]
-In particular, \(0\le \ln\Phi(n)-\ln f(n)\le1\) for every positive integer \(n\). Also, for \(N\ge n\ge1\) and \(2^K\ge f(n)\),
+In particular, \(0\le \ln\Phi(n)-\ln f(n)\le1\) for every positive integer \(n\). Also, for \(N\ge n\ge1\) and an integer \(K\ge0\) with \(2^K\ge f(n)\),
 \[
    \frac{f(n)}{K+1}\le
      M(n,N,K):=\min_{\left|P\right|=N}\ \max_{0\le k\le K}(n/N)^k F_k(P)
    \le e f(n).
 \]
-Taking \(K(n)=(1+\lfloor\log n\rfloor)^2\) gives
+Taking \(K(n)=(1+\lfloor\log n\rfloor)^2\) gives, as \(n\to\infty\),
 \[
  \ln f(n)\sim\ln\Phi(n),\qquad
  \ln f(n)=\ln M(n,n^2,K(n))+O(\ln\ln n).
@@ -593,7 +593,7 @@ Only the leftmost and rightmost centers used can occur twice. Otherwise take a r
 \[
              Z_Q(u)\le(1+u/2)^2 Z_P(2u).
 \]
-Iterating \(d\) times at normalized weights multiplies \(Z_P(t/N)\) by at most
+Iterating \(d\) times at normalized weights, with a new shear before each duplication, multiplies \(Z_P(t/N)\) by at most
 \(\prod_{j=1}^d(1+t/(2^{j+1}N))^2\le\exp(t/N)\).
 Double a minimizer enough times to exceed any target size and delete down to that size. Taking the supremum proves the first assertion.
 
@@ -605,7 +605,7 @@ There is a continuous formulation of \(\Phi(t)\). For an absolutely continuous p
 \]
 The series is the expected number of convex subsets of a Poisson sample of mean size \(t\). Sampling exactly \(N\) points and taking the expected normalized polynomial bounds \(A(t,N)\) by this series. Conversely, use the equal mixture of sufficiently small uniform disks centered on a minimizer for \(A(t,N)\). Samples using distinct centers preserve all triple orientations. Their contribution is exactly \(A(t,N)\). The remaining probability at each size is at most \(\binom k2/N\), so their total contribution is at most \(t^2e^t/(2N)\). Let \(N\) tend to infinity.
 
-There is also an exact Poisson formula for \(A(t,N)\) itself. Partition by abscissa quantiles of \(\mu\) into \(N\) successive strips of equal probability. In the Poisson sample count convex subsets with the extra requirement that their first two points by abscissa lie in distinct strips, and so do their last two. This requirement applies to sizes at least two. The infimum of the expectation over absolutely continuous \(\mu\) is \(A(t,N)\). Indeed, subsets using each strip at most once contribute \(\mathbb E Z_P(t/N)\), where \(P\) has an independent representative from each strip, by independence of the strip counts of mean \(t/N\).
+There is also an exact Poisson formula for \(A(t,N)\) itself. Partition by abscissa quantiles of \(\mu\) into \(N\) successive strips of equal probability. If \(\mu\) leaves a gap in the abscissae, the choice of the quantile inside it does not matter. In the Poisson sample count convex subsets with the extra requirement that their first two points by abscissa lie in distinct strips, and so do their last two. This requirement applies to sizes at least two. The infimum of the expectation over absolutely continuous \(\mu\) is \(A(t,N)\). Indeed, subsets using each strip at most once contribute \(\mathbb E Z_P(t/N)\), where \(P\) has an independent representative from each strip, by independence of the strip counts of mean \(t/N\). These representatives are in general position almost surely.
 
 For the reverse inequality take an optimal configuration with distinct abscissae and add noise \((\epsilon^2 U,\epsilon V)\) to a uniformly chosen center, using independent uniform \(U,V\) on \([-1,1]\). For small \(\epsilon\) the strips separate the centers. Couple all samples by the same Poisson count \(J\), centers and noises. Almost surely all vertical noises are distinct. Eventually all orientations on distinct centers are preserved. A repeated center in a qualifying subset would have to be interior. Pick one representative on each side and two from that center. The latter pair lies on the same side of the chord joining the former. Their line tends to a vertical line crossing the interior of the chord and hence intersects the chord for small \(\epsilon\). One member of the pair lies inside the triangle of the other three. This rules out every repetition simultaneously since the sample is finite. Dominated convergence using \(\mathbb E2^J=e^t\) now gives the claimed infimum.
 
@@ -636,7 +636,7 @@ A second Lean development uses the restriction and comparison results of [4] as 
 
 Theorems 2 and 3 use written proofs and exact arithmetic outside Lean. The programs `verify_upper.py` and `confirm_upper.py`, in the directory `certificates`, check the declared rates in (9), the condition \(F(x)\le x\) and the bound (10). The rest of the proof of Theorem 2 is written. The programs `verify_lower.py` and `confirm_lower.py` check the inequalities (16) and the rational comparison of Section 8.6, by two arithmetic methods. The rest of the proof of Theorem 3 is written. The program `confirm_lower.py` uses direct word enumeration and a positive series for the logarithms. The directory `certificates/independent` contains a third check of the same inequalities. Another AI agent wrote it from the text of this article, without reading the other programs.
 
-A third Lean development verifies Theorem 4 with Mathlib and the self-contained upper bound. The declarations `LowerHalf.Weighted.Phi_log` and `LowerHalf.Weighted.M_bounds` give the errors, and `Phi_equivalent` and `log_f_equivalent` give the asymptotic equivalents in the same namespace. Both Poisson formulations following Theorem 4 are proved on paper.
+A third Lean development verifies Theorem 4 with Mathlib and the self-contained upper bound. In the namespace `LowerHalf.Weighted`, the declarations `Phi_error`, `Phi_log` and `M_bounds` give the finite bounds, and `Phi_equivalent` and `log_f_equivalent` give the two asymptotic equivalents. The error term \(O(\ln\ln n)\) follows from `finite_error`, `log_cutoff` and `cutoff_large` and is not stated there as a separate theorem. Both Poisson formulations following Theorem 4 are proved on paper.
 
 ### 10.1. Reproducing the checks
 

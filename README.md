@@ -51,7 +51,7 @@ python3 certificates/verify_lower.py
 python3 certificates/confirm_lower.py
 ```
 
-The first program takes under a second and the other four between one and ten minutes each. They stop with an error if any inequality fails. See [certificates/](certificates/README.md) for what each one checks and the output to expect.
+The first program takes under a second and the other four from under a minute to several minutes each, depending on the machine. They stop with an error if any inequality fails. See [certificates/](certificates/README.md) for what each one checks and the output to expect.
 
 There is also a [third check](certificates/README.md#third-check) of the same inequalities. Another AI agent wrote it from the text of the article, without reading the four programs above. It needs a C++ compiler, MPFR and GMP.
 

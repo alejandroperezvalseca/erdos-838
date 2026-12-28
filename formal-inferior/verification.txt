@@ -1,0 +1,248 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+0f44a329bdce2d37f96a48dc2bf54428fbfdda357c1174010a11fd774621b558 Grids/Selection.lean
+462cfd4466307ea5d19fe39687ada51a448a908a75c585c3fa784fa9d40e4505 Strips/Branching.lean
+4976a993db0241e9473a079dcce79b9cf42b642c58ceb2c2764c2a328805a491 Strips/Select.lean
+Checked 30 upstream files at 870ccebc0fa106ed2d49ead86ed6f9e4213ce63d, prepared 76 files.
+d1abdf7969af6729fee18ddbb2046643275c30a8e5dd2c8430ad7e1e314e1022  Upper838.lean
+4406d0d8a7014867ed56eb7a4c66fc1a1e93b787b3b15d246ff4f0210dce8a01  Grids/Imports.lean
+c279e6847566fb733002ccf6e0dbbe06e91c47457ddafc8512f46f65e1ba4e2e  JSP694/Defs.lean
+73de84758163ec1d2a6aa21d7dd11aee3380690f49c5ce90fad93c7e3ac13352  JSP694/Geometry.lean
+JSP694.Geometry 10 upstream warnings
+569eb5e484ab821883c4ddeabea9aa0e51bfaa229a21184aea971546d414b8b3  Grids/Bridge.lean
+d0fbdd165e0cd3d8ddf1d3d7439076701b1a3bcd78f9c192ec0336a6c5434a22  JSP694/Comparison.lean
+4e91fee810e16847b345e40269639b53472f4beee10d0b56788960777078aa47  JSP694/Bands.lean
+JSP694.Bands 21 upstream warnings
+7ec51ed86bae9acfff05f80cd327407c1246a0f47f0c4c37bda7544108a66d6f  JSP694/PosetLaw.lean
+68bba5f916e5eb2a66f5632150c2b51d81cbca1e72a5684a96720f078d1b6557  JSP694/FiniteInfo.lean
+84975ab0b8c4a8489240d07b268cbbea7ef1b10632a51270094db0b485e4c3c9  JSP694/DenseBand.lean
+JSP694.DenseBand 4 upstream warnings
+659879d2e2e6dcf5662d5ff906517764474a28ec6b854af0a7e5132120d5d8a5  JSP694/FDist.lean
+570c6ff4cdbb4f1c627aa0d7cea74afe90728e7eba224d96f367e29519b88590  JSP694/DenseBandProof.lean
+JSP694.DenseBandProof 2 upstream warnings
+b8dfb06db5e01beeea771ed08411b28434b771f4120ad978e2f64ad9cb14fec9  JSP694/RefProcess.lean
+JSP694.RefProcess 4 upstream warnings
+07ad7b7cb48cc88ad7f6714b6e5768486cc246318d15f79f9ae3853e506300bf  Grids/Fibres.lean
+c36078567b0a3fc2642e5a14cf58b33eb4318b15607beaf3b3756ceee3a3d59d  Grids/Split.lean
+c991e4624bc8e94b1ee14f939ec7bcd8a5de3aeca031beeafb2d5773a7667517  Grids/Grid.lean
+92b3c01356ea3916bea700b3722b17cdc9de85e8afee9a51255a227c20abee8d  Grids/Nets.lean
+1a884f1e8042ba5c2a0a5580e7a1f1b674ef8bec5acb86461feb41b1b9b145f1  Grids/Projection.lean
+f333d0755b52be4b80e6c59bd58d9414b296b6cc381a21c42bc2a1638bca3f95  Grids/Chains.lean
+e73a39d3c0d8c760180b53819d58aa4994ca727d382ebbb1a54e000d432264b4  Grids/Panels.lean
+1e265522893f476474c9414a9fb648d72c1dfa2d673fc123ff589baf48a763dc  Grids/Glue.lean
+c7d9bad240010bd696701be1c3be250b65fd09069757f65903a0a085b432d73c  Grids/Data.lean
+f3e13d90751ae81029dbd3f54c85fc48f8a84fc0dd41e68234d25e575ba262fd  Grids/Estimate.lean
+677c349556433501af8278e8fc0d7fa799f239460845f4b027ec6437f7917e98  Grids/Bound.lean
+722bcc865f14503d16f4409cb1381294eb44d2ddd5fa5711b953e661253def03  JSP694/DenseBandMain.lean
+443ec531de600ce8fcb5c17fab95d0c68501bac3df8be9c53c4de0dc0bda260b  JSP694/DenseBandFinal.lean
+JSP694.DenseBandFinal 28 upstream warnings
+8e296c5473b7a34e501a064d85188e1ee7a4eb26645bc97f996566d56b98085c  JSP694/DenseBandSpec.lean
+JSP694.DenseBandSpec 50 upstream warnings
+74b4d2046a4741004038d5a2ff24cb27329b706084f989231bcf6f02e06063a0  JSP694/RefDynamics.lean
+JSP694.RefDynamics 125 upstream warnings
+7d4b8c7536ae60e3577ea5292648e1dd37193ff173db991c2efc60f909b691f7  Grids/Parameters.lean
+2eab7c88fdf7b64de7fdbeb2f96314622a0e5cd01ecc62caadf84c94229d864b  JSP694/RefTraj.lean
+JSP694.RefTraj 10 upstream warnings
+7da8f86c5454a9a732a1a4b561cc6530cab6f55662ceb0008d2761e3ded0a804  JSP694/RandomTreeCore.lean
+JSP694.RandomTreeCore 94 upstream warnings
+0f88039c9b4b9cbf29c2381a1225c9cfd974e8ba2584cd389747d28b82af2847  JSP694/TVControl.lean
+1be684e74274a1910515ed8d93709add06871c5892d97250dcd4371d55fdd57e  JSP694/RandomTreeTV.lean
+JSP694.RandomTreeTV 49 upstream warnings
+9a85f233e0c14fc6dce84b767d8b963d10bfb2c2d2b5056499ed70a49184a1be  JSP694/RandomTreeCharge.lean
+JSP694.RandomTreeCharge 15 upstream warnings
+eb49192c2300ebc7cd5aa574aeb1d22e9becd0ec1fe1ec9bdd2c436541366c71  JSP694/RandomTreeGoodA.lean
+JSP694.RandomTreeGoodA 27 upstream warnings
+c89bb0304d7bd329855917a2794c4197026596999644471756b1fe4b06fe4f61  JSP694/RandomTreeGood.lean
+JSP694.RandomTreeGood 10 upstream warnings
+eaa48f1d12386fb1557ab744f742f5c210d8f817b91ace16516321d0a4c1557a  Grids/Tree.lean
+d8dfa3e0be5b8c13fb202bfb188e6659ec471682bc51cad9aef3044b93c90682  JSP694/RandomTreeMain.lean
+JSP694.RandomTreeMain 8 upstream warnings
+0f44a329bdce2d37f96a48dc2bf54428fbfdda357c1174010a11fd774621b558  Grids/Selection.lean
+Grids.Selection 8 upstream warnings
+bb4b6da64eb5d578bc603a24aed31c79c7852cfb0b42cfe5ae114e68cc10be1a  JSP694/BandsDecomp.lean
+JSP694.BandsDecomp 2 upstream warnings
+c6c0c8bce9eb33f3a6a1d65f356439c14891625e82b0d9cd388eeb0d6210bdc0  JSP694/BandsFinal.lean
+JSP694.BandsFinal 50 upstream warnings
+10b3ba545d8f676d0c8813e8c17219e3e8f8b521e5b3512f6d3493d307f873eb  JSP694/BandsData.lean
+JSP694.BandsData 9 upstream warnings
+8bdff4325ab8a94dd44a5b055dae8d64ced1c7890c6810ae71cbde2346be0714  Grids/Lower.lean
+ac77136d93cab5612c3a044ce3e31c9187353261227cd1fb5888967cf1924216  JSP694/ComparisonMain.lean
+JSP694.ComparisonMain 4 upstream warnings
+93ad59e85c29764c8c5f70241842907139c22728fb05967cf64a3a7b439da17a  JSP694/ComparisonEnd.lean
+JSP694.ComparisonEnd 11 upstream warnings
+f949880e9280b284575fa20f3de1d924cde2ea7123d04588ad6a89529e55c4b5  JSP694/Main.lean
+JSP694.Main 1 upstream warnings
+7378b032abf7807a4d1a3ef183e8fcc166168db5d4feb59b4303b68e13a0dfa2  Grids/Bounds.lean
+8edb6d703d6fd3791e3c0b7e88bf481d8a4cdcd0e579fbbffa2de90a4139479b  Grids/Check.lean
+def Erdos838.f : ℕ → ℕ :=
+fun n ↦ sInf {m | ∃ P, P.card = n ∧ EuclideanGeometry.NonTrilinear ↑P ∧ Erdos838.numConvexSubsets P = m}
+def Erdos838.numConvexSubsets : Finset (EuclideanSpace ℝ (Fin 2)) → ℕ :=
+fun P ↦ {S | S ⊆ P ∧ EuclideanGeometry.ConvexIndep ↑S}.ncard
+def EuclideanGeometry.ConvexIndep : Set (EuclideanSpace ℝ (Fin 2)) → Prop :=
+fun S ↦ ∀ a ∈ S, a ∉ (convexHull ℝ) (S \ {a})
+def EuclideanGeometry.NonTrilinear : Set (EuclideanSpace ℝ (Fin 2)) → Prop :=
+fun A ↦ A.Triplewise fun x y z ↦ ¬Collinear ℝ {x, y, z}
+def Mesh838.Budget.{u_1} : {ι : Type u_1} → Finset ι → (ι → ι → ℝ) → ℝ → ℝ → Prop :=
+fun {ι} s d p w ↦ ∀ (h : ℝ), 0 < h → ∀ t ⊆ s, Mesh838.Linked t d h → ↑t.card ≤ 2 ^ (p * h + w)
+Mesh838.eventually_lower {δ : ℝ} (hd : 0 < δ) (hd' : δ ≤ 1 / 4) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, 63 / 212 ≤ Mesh838.gRate n + 35 * δ
+Mesh838.same_minimum (n : ℕ) : Erdos838.f n = LowerHalf.f n
+Mesh838.bounds :
+  ∃ c,
+    63 / 212 ≤ c ∧
+      c ≤ 2349 / 5000 ∧ Filter.Tendsto (fun n ↦ Real.logb 2 ↑(Erdos838.f n) / Real.logb 2 ↑n ^ 2) Filter.atTop (nhds c)
+Mesh838.bounds_natlog :
+  ∃ C,
+    63 / (212 * Real.log 2) ≤ C ∧
+      C ≤ 2349 / (5000 * Real.log 2) ∧
+        Filter.Tendsto (fun n ↦ Real.log ↑(Erdos838.f n) / Real.log ↑n ^ 2) Filter.atTop (nhds C)
+'Mesh838.entropy_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.selected_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.linked_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.Selection.exists_mesh_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.eventually_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.same_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.bounds_natlog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos838.erdos_838.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Four.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+29a07fecdc068db8d396dc0c65e65a11f5fa827509b0298ccb43d417dda35712  Strips/Transfer.lean
+1dd5726e1f858ea2b1beb9861481e8c9ba57956c20960a931eed39bb8d5a8d48  Strips/Words.lean
+40dd7140975d866141ebf976eff689e84e48807ec8f2b0b8aefaaa60c4909ac5  Strips/Masks.lean
+601e854c892719a9ca297717ed372d288a30029f59544141edffe4c67e1e15f0  Strips/Gallery.lean
+02a0f84c4ee5a64d1ed17ec41eddd3f15db9b2fcf8b70222aeeb758dd374bb78  Strips/Price.lean
+cca91a18a865f51c135590e938ee2ef84142474405323f43d3d85c7ada9c26e0  Strips/Board.lean
+76e05b534a0699b755769e3cb41cd1c9afb0ac7dbfe688270efcc810ac03ffba  Strips/Debit.lean
+7807dc60d3ccd84f070d6c51c9d4bc01dd1d2e8b51cada617130586134e903a5  Strips/Cover.lean
+9cbfa4e7f4c454d12c142f195b5233fa92714904820f07f893f82a33966fd397  Strips/Profiles.lean
+a8683db663adc9db892a32c88d066e404deee645da817f260f75e114649c0af4  Strips/Contacts.lean
+2307e26eb5e85c744b8910c91d72dc462b04bccdf0b281fc75e3b369320efe5b  Strips/Staircase.lean
+086db5fc84a5518a1adcfa42008b7c72fc196f8b1a10c131d5a40793f24eef3a  Strips/Frame.lean
+9de403fb8a50a527fc1ab129033440321e527848db69f984c74f011e001e0ef5  Strips/Lines.lean
+d3d1e4e487f25196ccd83eefe45015660c2249a313486cf5dcabcdc8199e1c1c  Strips/Angles.lean
+8b67a284c5cacc8ab000fa26e3c334014a3f21938ceef59d0286b6827fd77689  Strips/Band.lean
+bf6b5d751599bb154b6a7a870e87f4a6d4d6226a0e0f5cc5b81da8b61d2fdade  Strips/Multiscale.lean
+96139f5729ded58e346309ed16450701e40bed9fc4c2f03aa679fb4833b4beb9  Strips/Depth.lean
+92d9165c1584b082214629950d753e7c8b872ae4f98f2b3b7d97bf2ac1b69232  Strips/Arithmetic.lean
+a5548137f4b1a5bd1418ce00785ae717c0b16290bf5e90248965712567c70739  Strips/Scale.lean
+bc9f2d9d56dc220023c8165622a22221c36961dabeb0fc6ca166d9ab44ec3acd  Strips/Endgame.lean
+462cfd4466307ea5d19fe39687ada51a448a908a75c585c3fa784fa9d40e4505  Strips/Branching.lean
+778a4b08610c6e0f01c5f631bc97a6ad11b3befd6c7a34ae58e4b346b3c41b12  Strips/Pruning.lean
+4976a993db0241e9473a079dcce79b9cf42b642c58ceb2c2764c2a328805a491  Strips/Select.lean
+Strips.Select 8 upstream warnings
+7746f1e68f5b7dceb42023e13da4c88e2e77778532c718c8676a27de9aec28c0  Strips/Limit.lean
+dfa2805b7697f6a89a880620f14340021b2915eaf7f16f6ad21970bd1702d4f9  Strips/Results.lean
+dead07466b690573e7d79ffb87921c526e7dc9e6f7d44fa3f1d7f8a9f7e43625  Strips/Audit.lean
+def Mesh838.Corridor.Splittable.{u_1} : {ι : Type u_1} →
+  [inst : Fintype ι] →
+    [inst_1 : DecidableEq ι] → [inst_2 : Nonempty ι] → JSP694.RefProcess.RestrictionData ι → Finset ι → ℝ → ℝ → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] [Nonempty ι] RD P p w ↦
+  ∀ (h : ℝ),
+    0 < h →
+      ∀ S ⊆ P,
+        2 ^ (p * h + w) < ↑S.card →
+          ∃ r,
+            ∃ U ⊆ S,
+              ∃ V ⊆ S,
+                U.Nonempty ∧
+                  V.Nonempty ∧
+                    Disjoint U V ∧ U.card + V.card = S.card ∧ ∀ i ∈ U, ∀ j ∈ V, RD.band i j = r ∧ h ≤ RD.dCost i j
+Mesh838.Corridor.eventually_three_eighths {δ : ℝ} (hd : 0 < δ) (hd' : δ ≤ 1 / 4) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, 3 / 8 ≤ Mesh838.gRate n + 35 * δ
+Mesh838.Corridor.bounds :
+  ∃ c,
+    3 / 8 ≤ c ∧
+      c ≤ 2349 / 5000 ∧ Filter.Tendsto (fun n ↦ Real.logb 2 ↑(Erdos838.f n) / Real.logb 2 ↑n ^ 2) Filter.atTop (nhds c)
+Mesh838.Corridor.bounds_natlog :
+  ∃ C,
+    3 / (8 * Real.log 2) ≤ C ∧
+      C ≤ 2349 / (5000 * Real.log 2) ∧
+        Filter.Tendsto (fun n ↦ Real.log ↑(Erdos838.f n) / Real.log ↑n ^ 2) Filter.atTop (nhds C)
+'Mesh838.Corridor.Region.price_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.Corridor.Region.price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.Corridor.Board.multiscale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.Corridor.Contact.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.Corridor.split_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.Corridor.buildTreeDist_chromatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.Corridor.pure_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.Corridor.Select.exists_strip_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.Corridor.eventually_three_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.Corridor.three_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.Corridor.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mesh838.Corridor.bounds_natlog' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Upper838
+replaying Grids.Imports
+replaying JSP694.Defs
+replaying JSP694.Geometry
+replaying Grids.Bridge
+replaying JSP694.Comparison
+replaying JSP694.Bands
+replaying JSP694.PosetLaw
+replaying JSP694.FiniteInfo
+replaying JSP694.DenseBand
+replaying JSP694.FDist
+replaying JSP694.DenseBandProof
+replaying JSP694.RefProcess
+replaying Grids.Fibres
+replaying Grids.Split
+replaying Grids.Grid
+replaying Grids.Nets
+replaying Grids.Projection
+replaying Grids.Chains
+replaying Grids.Panels
+replaying Grids.Glue
+replaying Grids.Data
+replaying Grids.Estimate
+replaying Grids.Bound
+replaying JSP694.DenseBandMain
+replaying JSP694.DenseBandFinal
+replaying JSP694.DenseBandSpec
+replaying JSP694.RefDynamics
+replaying Grids.Parameters
+replaying JSP694.RefTraj
+replaying JSP694.RandomTreeCore
+replaying JSP694.TVControl
+replaying JSP694.RandomTreeTV
+replaying JSP694.RandomTreeCharge
+replaying JSP694.RandomTreeGoodA
+replaying JSP694.RandomTreeGood
+replaying Grids.Tree
+replaying JSP694.RandomTreeMain
+replaying Grids.Selection
+replaying JSP694.BandsDecomp
+replaying JSP694.BandsFinal
+replaying JSP694.BandsData
+replaying Grids.Lower
+replaying JSP694.ComparisonMain
+replaying JSP694.ComparisonEnd
+replaying JSP694.Main
+replaying Grids.Bounds
+replaying Grids.Check
+replaying Strips.Transfer
+replaying Strips.Words
+replaying Strips.Masks
+replaying Strips.Gallery
+replaying Strips.Price
+replaying Strips.Board
+replaying Strips.Debit
+replaying Strips.Cover
+replaying Strips.Profiles
+replaying Strips.Contacts
+replaying Strips.Staircase
+replaying Strips.Frame
+replaying Strips.Lines
+replaying Strips.Angles
+replaying Strips.Band
+replaying Strips.Multiscale
+replaying Strips.Depth
+replaying Strips.Arithmetic
+replaying Strips.Scale
+replaying Strips.Endgame
+replaying Strips.Branching
+replaying Strips.Pruning
+replaying Strips.Select
+replaying Strips.Limit
+replaying Strips.Results
+replaying Strips.Audit
+PASS 74 modules, 24 axiom checks and kernel replay

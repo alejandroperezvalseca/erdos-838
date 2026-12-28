@@ -1,0 +1,17 @@
+name = "ErdosHammer"
+version = "1.0.0"
+defaultTargets = ["LowerHalf", "Masks", "Four"]
+
+[[lean_lib]]
+name = "LowerHalf"
+
+[[lean_lib]]
+name = "Masks"
+
+[[lean_lib]]
+name = "Four"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.34.1"

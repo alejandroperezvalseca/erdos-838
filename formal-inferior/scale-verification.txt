@@ -1,0 +1,55 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+d1abdf7969af6729fee18ddbb2046643275c30a8e5dd2c8430ad7e1e314e1022  Upper838.lean
+dadb314303ccbccd9237e54445a04284014316b3a11567834cced9b7eb4fb4d8  Scale/Shear.lean
+ef2fd9a1aeaf3728b0f1ec91429af6df60859ae5447b11ffb3be4d0081ba2b09  Scale/Barrier.lean
+a5f1c0963c7d45ce5af5eea2f975c7237863a9c1140578b9419fa9f79c7b38fe  Scale/Vertical.lean
+df28814b0d5c0428b83290f8767c0979d41984707cd9708bc3a1da7ad366f65b  Scale/Projection.lean
+6daa0f5a3a909de4df083b3b674d36388fdbb3a1a491f1a17fcc79a84023a5e4  Scale/Encoding.lean
+edba1a2b883775e812d4c25a12b0c91d80358f9ca7dd2f13338d07dc890fe6a7  Scale/Counting.lean
+c3b875fc9940bde8acd32d0819a578bae80c1221c21293b00d5e53b55ef8bf5d  Scale/Sampling.lean
+77457d6ace0c0dd994d5d3907359e0f15c4c4f0e69825a47e576112f0d2ef01c  Scale/Extension.lean
+57812a9de048dab7fb2accb5f54dd69b0e13df07253795ade6714fdd9862d55e  Scale/Peak.lean
+a3b4e5a36b11f33acf8f04e7d4f8e440028630339be0213e4f1d2f0f20972531  Scale/Minimum.lean
+f0287f0e919f3d80218f6dd3836dbb09a67a179475421f4f789974bf9912e144  Scale/Cutoff.lean
+9003a4a07c9d04764c646499ea5e2a8129ebf9f221451c6cfc57af2b5a7cd30a  Scale/Equivalent.lean
+a3d6b237e246e6035fcce18211d7cd0adebb9ee4903d2cdd249f73a7cdff44e4  Scale/Polynomial.lean
+c60c676d5068041dfbec41292035fb593dcc06334e727abdbb60e15b799036d7  Scale/Envelope.lean
+a4c0326e984396430325b9cd1a79e475beef5754e6c696d85d864bb8b62f70c2  Scale/Audit.lean
+'LowerHalf.Weighted.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.exists_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.duplicate_nt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.base_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.doubled_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.double_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.thin_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.full_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.M_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.M_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.cutoff_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.finite_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.log_f_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.A_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.A_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.Phi_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.tendsto_Phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.Phi_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Weighted.Phi_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Upper838
+replaying Scale.Shear
+replaying Scale.Barrier
+replaying Scale.Vertical
+replaying Scale.Projection
+replaying Scale.Encoding
+replaying Scale.Counting
+replaying Scale.Sampling
+replaying Scale.Extension
+replaying Scale.Peak
+replaying Scale.Minimum
+replaying Scale.Cutoff
+replaying Scale.Equivalent
+replaying Scale.Polynomial
+replaying Scale.Envelope
+replaying Scale.Audit
+PASS 16 modules, 21 axiom checks and kernel replay

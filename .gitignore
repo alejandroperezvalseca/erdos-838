@@ -1,0 +1,8 @@
+.lake/
+__pycache__/
+/certificates/independent/check_windows
+*.pyc
+*.olean*
+*.ilean
+.venv/
+/paper/build.typ

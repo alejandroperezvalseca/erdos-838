@@ -1,0 +1,103 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+4b8c830d9dd838c301754012d83bfb02741f511d7e127014a83a11120e76b556  LowerHalf.lean
+a5f667ec6eacc576588c0ff6ffa408e3b5a4eb27a01254b189a404165acc6a63  LowerHalf/Arithmetic.lean
+59984bfbf65ae5ac508d9c5b2a936d45d28c4a45fcb95ffdab981788c47b1d9e  LowerHalf/Basic.lean
+5f1aec4387a3659a8cad0c0ff12b5d38081e2a01a87596bf5df123fde4d43324  LowerHalf/Budget.lean
+f1b5f50625ca1c09947d661dac6b65bd096c46ae6e2705b915f51f569e2ff346  LowerHalf/Calendar.lean
+3632bcf3079e11bd5be3abbc3f8ec2d815e94961a20494601339733b1ccd5958  LowerHalf/Cost.lean
+4639440e8692efb4ea1c054d96c16310f2b5e344d9abcf1a3ec5dab225cda73f  LowerHalf/Count.lean
+6df97fd1afdaefaea64a1d289c44872e5466a562359791306e2c827c4e12c46a  LowerHalf/Geometry.lean
+b93773e29b721f1180f0e5e22752dba3da32af0a292992d1f0bb74f125f821c2  LowerHalf/Input.lean
+9bb5eecfd11df822da04b9eeda1f7315c22e4b64e0a7b7aaa021e10f61f0684a  LowerHalf/Layer.lean
+7bc6711ffeba3b54ec742aa9a7e2abe04878755d4e59a8d668f1aa318c694446  LowerHalf/Statement.lean
+084fff91f27cd3ec03182e7a4de799c88db4e70e38f4b73964437a11961f499b  LowerHalf/Tree.lean
+f0950904a8b836cdae269bfb66903cc9a121ef130de86958d8aae46b6685c633  LowerHalf/Walk.lean
+0fa2c59f31e437d603dad0a24861d07af831377fdfb34593e86612284bc384cf  Masks.lean
+b55ef16001052ce8ad702acc99139deccf0d73d3ec7cd944f209c6e5aecb2145  Masks/Alphabet.lean
+cefe8bc6a2cc8fee58290cee553292f737ad72f22c49abae23da48343e97706f  Masks/Bill.lean
+208ced66f2efdb7e8b7ae9a015a4a18f2cb09f8db8cc91a6881d442c3fa10909  Masks/Binomial.lean
+6c56f2fc31c13d79c9d6f2e27f6ad2cc31ed85aef4d3204e978dafbd1f19b116  Masks/Certified.lean
+51d69922c80353c8a22885b992a59dd081016106fec2fb05cdc26375f5e4a2bc  Masks/Final.lean
+c82af2669ea4374aa5062ad983f14f7877f09fd83023213bd4460d1b585cf836  Masks/Messages.lean
+659fbcc5fd749d271ce53c4c779744bb07cd92753181ac9bcced4192f9252445  Masks/Potential.lean
+9a7ff0dfea293d972cc25950136031a24e0e1beca6c25b637be87bcd841eb7dc  Masks/Separation.lean
+9ede0a98bb7317e25500240612f065e60f2629648428453e82bc3a9c5b100156  Masks/Stock.lean
+07b7a2fd48c0ea7726023b873371848ddda20c777653b41bfb574861c8775cf3  Masks/Timing.lean
+2aa79ce55bb4c8d4c75b82138f6645a8ee9783e8529ed65312782a745cdc9906  Masks/Words.lean
+aac04b588fd6b61cb2d85b4029b2fc6f1b7e1434e0f4f446904b6859a79035a9  Four.lean
+d7790e1bdd9498d0bdffc6200c43dbc38978c9d45aba03e1b98b2b1799d78cf3  Four/Alphabet.lean
+e914c675085076bb7f1e49360edd71f0263ec21a43ff4a7fa73e7fc86f09f08a  Four/Bill.lean
+60e0e3cf4b466a952a906c6804f2e65f2fb8c88f2dcb241100340fbf58440990  Four/Capacity.lean
+283a4a54ae26b163cfc5018c5adad1c62cb7b676c0eab2a6af54e3390514f02a  Four/Final.lean
+01d4c6892a2ac8173605c7eec9a051011b0b9718250244eb404fb12b9babf7e2  Four/Messages.lean
+96b6847fe0937576e413a28d2dd8092df01c93b52274ad0183494b746f2bda2e  Four/Order.lean
+d6866d19a703570639adae66e9627656e5d35b04420fd14e24375ddb3d24df62  Four/Potential.lean
+327ba6b01f14612e55ef38bd177bf2f331ae55b060ea4becc3d4ffe97cd24b9a  Four/Separation.lean
+5e8d6686d1fdb61c8764f2faae45b1b67b2dd04ec3bdf7ec73da860dee7ec718  Four/Supply.lean
+dec06752cc15c3794dfa98a7988891eb55342d4a0b871cabf9878a4226d294c6  Four/Timing.lean
+86b8fb77c4a7261789230966bbdd47dc6110081e2020a3ecc2018a8ea9baf6ef  Four/Words.lean
+415b54c5c3808f42d06cf7f2d5f9b0e9bc4e063a9bae9a24c35341f259fda7f7  assemble.py
+d1abdf7969af6729fee18ddbb2046643275c30a8e5dd2c8430ad7e1e314e1022  Erdos838.lean
+@[expose] def LowerHalf.NoThree : Set LowerHalf.Point → Prop :=
+fun S => ∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S, x ≠ y → y ≠ z → x ≠ z → (y.2 - x.2) * (z.1 - y.1) ≠ (z.2 - y.2) * (y.1 - x.1)
+@[expose] def LowerHalf.Extreme : Set LowerHalf.Point → Prop :=
+fun S => ∀ p ∈ S, p ∉ (convexHull ℝ) (S \ {p})
+@[expose] def LowerHalf.polygons : Finset LowerHalf.Point → Finset (Finset LowerHalf.Point) :=
+fun P => {S ∈ P.powerset | LowerHalf.Extreme ↑S}
+@[expose] def LowerHalf.counts : ℕ → Set ℕ :=
+fun n => {z | ∃ P, P.card = n ∧ LowerHalf.NoThree ↑P ∧ (LowerHalf.polygons P).card = z}
+@[expose] def LowerHalf.f : ℕ → ℕ :=
+fun n => sInf (LowerHalf.counts n)
+@[expose] def LowerHalf.ratio : ℕ → ℝ :=
+fun n => Real.log ↑(LowerHalf.f n) * Real.log 2 / Real.log ↑n ^ 2
+LowerHalf.minimum_attained (n : ℕ) : LowerHalf.f n ∈ LowerHalf.counts n
+LowerHalf.integer_upper {n : ℕ} (hn : LowerHalf.Calendar.L 1000000 ≤ Nat.log 2 n) :
+  LowerHalf.f n ^ 100000 ≤ 2 ^ (49999 * Nat.log 2 n ^ 2)
+LowerHalf.upper : ∀ᶠ (n : ℕ) in Filter.atTop, LowerHalf.ratio n ≤ 49999 / 100000
+LowerHalf.not_half : ¬Filter.Tendsto LowerHalf.ratio Filter.atTop (nhds (1 / 2))
+'LowerHalf.minimum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.integer_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.not_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[expose] def LowerHalf.NoThree : Set LowerHalf.Point → Prop :=
+fun S => ∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S, x ≠ y → y ≠ z → x ≠ z → (y.2 - x.2) * (z.1 - y.1) ≠ (z.2 - y.2) * (y.1 - x.1)
+@[expose] def LowerHalf.Extreme : Set LowerHalf.Point → Prop :=
+fun S => ∀ p ∈ S, p ∉ (convexHull ℝ) (S \ {p})
+@[expose] def LowerHalf.polygons : Finset LowerHalf.Point → Finset (Finset LowerHalf.Point) :=
+fun P => {S ∈ P.powerset | LowerHalf.Extreme ↑S}
+@[expose] def LowerHalf.counts : ℕ → Set ℕ :=
+fun n => {z | ∃ P, P.card = n ∧ LowerHalf.NoThree ↑P ∧ (LowerHalf.polygons P).card = z}
+@[expose] def LowerHalf.f : ℕ → ℕ :=
+fun n => sInf (LowerHalf.counts n)
+@[expose] def LowerHalf.ratio : ℕ → ℝ :=
+fun n => Real.log ↑(LowerHalf.f n) * Real.log 2 / Real.log ↑n ^ 2
+LowerHalf.minimum_attained (n : ℕ) : LowerHalf.f n ∈ LowerHalf.counts n
+LowerHalf.Masks.integer_upper {n : ℕ} (hn : LowerHalf.Masks.size 1000000 ≤ Nat.log 2 n) :
+  LowerHalf.f n ^ 10000 ≤ 2 ^ (4789 * Nat.log 2 n ^ 2)
+LowerHalf.Masks.upper : ∀ᶠ (n : ℕ) in Filter.atTop, LowerHalf.ratio n ≤ 4789 / 10000
+LowerHalf.Masks.coefficient {c : ℝ} (h : Filter.Tendsto LowerHalf.ratio Filter.atTop (nhds c)) : c ≤ 4789 / 10000
+'LowerHalf.Masks.integer_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Masks.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Masks.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[expose] def LowerHalf.NoThree : Set LowerHalf.Point → Prop :=
+fun S => ∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S, x ≠ y → y ≠ z → x ≠ z → (y.2 - x.2) * (z.1 - y.1) ≠ (z.2 - y.2) * (y.1 - x.1)
+@[expose] def LowerHalf.Extreme : Set LowerHalf.Point → Prop :=
+fun S => ∀ p ∈ S, p ∉ (convexHull ℝ) (S \ {p})
+@[expose] def LowerHalf.polygons : Finset LowerHalf.Point → Finset (Finset LowerHalf.Point) :=
+fun P => {S ∈ P.powerset | LowerHalf.Extreme ↑S}
+@[expose] def LowerHalf.counts : ℕ → Set ℕ :=
+fun n => {z | ∃ P, P.card = n ∧ LowerHalf.NoThree ↑P ∧ (LowerHalf.polygons P).card = z}
+@[expose] def LowerHalf.f : ℕ → ℕ :=
+fun n => sInf (LowerHalf.counts n)
+@[expose] def LowerHalf.ratio : ℕ → ℝ :=
+fun n => Real.log ↑(LowerHalf.f n) * Real.log 2 / Real.log ↑n ^ 2
+LowerHalf.minimum_attained (n : ℕ) : LowerHalf.f n ∈ LowerHalf.counts n
+LowerHalf.Four.integer_upper {n : ℕ} (hn : LowerHalf.Four.size 1000000 ≤ Nat.log 2 n) :
+  LowerHalf.f n ^ 5000 ≤ 2 ^ (2349 * Nat.log 2 n ^ 2)
+LowerHalf.Four.upper : ∀ᶠ (n : ℕ) in Filter.atTop, LowerHalf.ratio n ≤ 2349 / 5000
+LowerHalf.Four.coefficient {c : ℝ} (h : Filter.Tendsto LowerHalf.ratio Filter.atTop (nhds c)) : c ≤ 2349 / 5000
+'LowerHalf.Four.integer_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Four.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LowerHalf.Four.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Erdos838
+PASS 34 proof modules, three entry points, ten axiom checks and kernel replay

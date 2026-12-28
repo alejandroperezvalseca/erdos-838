@@ -1,0 +1,59 @@
+name: certificates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  two-checkers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        program: [verify_upper, confirm_upper, verify_lower, confirm_lower]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Check the file hashes
+        run: sha256sum --check --quiet SHA256SUMS
+      - name: Check the integer inequalities of Theorem 1
+        run: python3 certificates/verify_theorem1.py
+      - name: Run ${{ matrix.program }}.py
+        run: python3 certificates/${{ matrix.program }}.py
+
+  third-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: certificates/independent
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Compile
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libmpfr-dev libgmp-dev
+          g++ -O2 -std=c++17 check_windows.cpp -o check_windows -lmpfr -lgmp
+      - name: Upper bound
+        run: |
+          python3 check_upper.py ../upper_bound.json | tee "$RUNNER_TEMP/upper.txt"
+          grep -F '<=4438584028/10^10: True' "$RUNNER_TEMP/upper.txt"
+      - name: Lower bound
+        run: python3 check_lower.py ../lower_bound.json ./check_windows
+      - name: Reject eleven altered copies of the data
+        run: |
+          mkdir "$RUNNER_TEMP/altered"
+          python3 mutations.py ../upper_bound.json ../lower_bound.json "$RUNNER_TEMP/altered" | tee "$RUNNER_TEMP/mutations.txt"
+          test "$(grep -c ' rejected | ' "$RUNNER_TEMP/mutations.txt")" = 11

@@ -1,0 +1,61 @@
+# Builds the three Lean proofs from scratch, each on its own machine.
+# The sources of Qin Zhao are downloaded at the pinned commit and compared by hash.
+name: lean
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['formal/**', 'formal-inferior/**', '.github/workflows/lean.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: upper bound 2349/5000
+            log: verify
+            expect: 'PASS 34 proof modules, three entry points, ten axiom checks and kernel replay'
+            run: bash verify.sh
+          - name: two asymptotic equivalents
+            log: scale
+            expect: 'PASS 16 modules, 21 axiom checks and kernel replay'
+            run: python3 ../formal-inferior/verify_scale.py
+          - name: limit and lower bound 3/8
+            log: limit
+            expect: 'PASS 74 modules, 24 axiom checks and kernel replay'
+            run: python3 ../formal-inferior/verify.py
+    defaults:
+      run:
+        shell: bash
+        working-directory: formal
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Elan
+        run: |
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib and its compiled cache
+        run: |
+          lake update
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+          df -h . && free -m
+      - name: Compile, list the axioms and replay with the kernel
+        run: |
+          lake env ${{ matrix.run }} 2>&1 | tee "$RUNNER_TEMP/${{ matrix.log }}.txt"
+          grep -Fx "${{ matrix.expect }}" "$RUNNER_TEMP/${{ matrix.log }}.txt"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: log-${{ matrix.log }}
+          path: ${{ runner.temp }}/${{ matrix.log }}.txt

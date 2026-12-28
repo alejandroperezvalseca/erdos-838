@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Third checker for Section 8 of the article (Theorem 3).
 
-Written by another AI agent from the text of the article, without reading the
-two original checkers. Inequality (16) is verified by check_windows.cpp. This
-program does the rational comparison of Section 8.6 in its two forms.
+Written by another AI agent from the text of the article and the data file,
+without reading the two original checkers. Inequality (16) is verified by
+check_windows.cpp. This program does the rational comparison of Section 8.6 in
+its two forms.
 Usage:  python3 check_lower.py ../lower_bound.json ./check_windows
 """
 import sys, json, subprocess

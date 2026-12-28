@@ -34,7 +34,7 @@ Alejandro Perez-Valseca chose the problem and directed the research. OpenAI Code
 * [Ibáñez Sánchez](https://doi.org/10.5281/zenodo.25490913) (21 December 2026) gave $c<0.466$, which already rules out $1/2$, and $c\ge 3267/13000$.
 * [wispiANt](https://github.com/wispiANt/lean-proofs/tree/9c0e9dba02f94332c9c7c210884c025a8cc24675/erdos-hammer-838) (22 December 2026) proved in Lean 4 that $3/8\le c\le 0.45373338733412$ and that $c$ can be computed to any prescribed precision. We have not rebuilt that proof.
 
-The new bounds here are $25/64<c$ and $c\le 0.4438584028$. As far as we know on 28 December 2026, no better bound on either side has been published.
+The new bounds here are $25/64<c$ and $c\le 0.4438584028$. Several of the methods already appear in the last two works. Section 1.2 of the article says which. As far as we know on 28 December 2026, no better bound on either side has been published.
 
 ## How to check it
 
@@ -53,7 +53,7 @@ python3 certificates/confirm_lower.py
 
 The first program takes under a second and the other four from under a minute to several minutes each, depending on the machine. They stop with an error if any inequality fails. See [certificates/](certificates/README.md) for what each one checks and the output to expect.
 
-There is also a [third check](certificates/README.md#third-check) of the same inequalities. Another AI agent wrote it from the text of the article, without reading the four programs above. It needs a C++ compiler, MPFR and GMP.
+There is also a [third check](certificates/README.md#third-check) of the same inequalities. Another AI agent wrote it from the text of the article and the data files, without reading the four programs above. It needs a C++ compiler, MPFR and GMP.
 
 The Lean proofs need [Elan](https://github.com/leanprover/elan), a network connection and several gigabytes of disk space for Mathlib.
 
@@ -67,7 +67,7 @@ lake env python3 ../formal-inferior/verify.py
 
 These programs check exactly the formal statements in the table above. They do not check the two sharper bounds.
 
-To rebuild the article, run `pip install -r paper/requirements.txt` and `python3 paper/build.py`.
+To rebuild the article, run `pip install -r paper/requirements.txt` in a virtual environment and then `python3 paper/build.py`.
 
 ## How to cite
 

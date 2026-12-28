@@ -1,7 +1,7 @@
 // Third checker for inequality (16) in Section 8.4 of the article.
-// Written by another AI agent from the text of the article, without reading the
-// two original checkers. It enumerates the 208012 corridors of length 11, with
-// no reduction by symmetry, for the ten rows.
+// Written by another AI agent from the text of the article and the data file,
+// without reading the two original checkers. It enumerates the 208012
+// corridors of length 11, with no reduction by symmetry, for the ten rows.
 // Counts compare each word directly with the bounds.
 // Logarithms: MPFR with directed rounding, converted to integers in units 2^-K.
 // Input (stdin): h, number of rows and, for each row, tau beta q rho,

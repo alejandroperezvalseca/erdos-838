@@ -34,7 +34,7 @@ Alejandro Perez-Valseca eligió el problema y dirigió la investigación. OpenAI
 * [Ibáñez Sánchez](https://doi.org/10.5281/zenodo.25490913) (21 de diciembre de 2026) dio $c<0{,}466$, que ya descarta $1/2$, y $c\ge 3267/13000$.
 * [wispiANt](https://github.com/wispiANt/lean-proofs/tree/9c0e9dba02f94332c9c7c210884c025a8cc24675/erdos-hammer-838) (22 de diciembre de 2026) demostró en Lean 4 que $3/8\le c\le 0{,}45373338733412$ y que $c$ se puede calcular con cualquier precisión prefijada. No hemos vuelto a compilar esa prueba.
 
-Las cotas nuevas de este trabajo son $25/64<c$ y $c\le 0{,}4438584028$. Hasta donde sabemos a 28 de diciembre de 2026, no se ha publicado ninguna cota mejor por ninguno de los dos lados.
+Las cotas nuevas de este trabajo son $25/64<c$ y $c\le 0{,}4438584028$. Varios de los métodos ya aparecen en los dos últimos trabajos. La sección 1.2 del artículo dice cuáles. Hasta donde sabemos a 28 de diciembre de 2026, no se ha publicado ninguna cota mejor por ninguno de los dos lados.
 
 ## Cómo comprobarlo
 
@@ -53,7 +53,7 @@ python3 certificates/confirm_lower.py
 
 El primer programa tarda menos de un segundo y los otros cuatro, desde menos de un minuto hasta varios minutos cada uno, según el equipo. Se detienen con un error si falla alguna desigualdad. En [certificates/](certificates/README.md) se explica qué comprueba cada uno y qué salida se espera.
 
-Hay además una [tercera comprobación](certificates/README.md#third-check) de las mismas desigualdades. La escribió otro agente de IA a partir del texto del artículo, sin leer los cuatro programas anteriores. Necesita un compilador de C++, MPFR y GMP.
+Hay además una [tercera comprobación](certificates/README.md#third-check) de las mismas desigualdades. La escribió otro agente de IA a partir del texto del artículo y de los archivos de datos, sin leer los cuatro programas anteriores. Necesita un compilador de C++, MPFR y GMP.
 
 Las pruebas en Lean necesitan [Elan](https://github.com/leanprover/elan), conexión a la red y varios gigabytes de disco para Mathlib.
 
@@ -67,7 +67,7 @@ lake env python3 ../formal-inferior/verify.py
 
 Estos programas comprueban exactamente los enunciados formales de la tabla. No comprueban las dos cotas más finas.
 
-Para volver a generar el artículo, ejecuta `pip install -r paper/requirements.txt` y `python3 paper/build.py`.
+Para volver a generar el artículo, ejecuta `pip install -r paper/requirements.txt` en un entorno virtual y después `python3 paper/build.py`.
 
 ## Cómo citarlo
 

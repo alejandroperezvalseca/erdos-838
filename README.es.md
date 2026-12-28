@@ -3,7 +3,7 @@
 [English](README.md) · [Cotas más precisas, en inglés (PDF)](sharper-bounds/sharper-bounds.pdf) · [Primer artículo, en inglés (PDF)](paper/erdos-hammer-838.pdf)
 
 ```math
-0{,}391426 \;<\; c \;\le\; 0{,}44326
+0{,}393634 \;<\; c \;\le\; 0{,}44326
 ```
 
 Tomamos $n$ puntos del plano sin tres alineados. Un subconjunto es *convexo* si ninguno de sus puntos está en la envolvente convexa de los demás. El vacío, los puntos sueltos y los pares cuentan como convexos, y los puntos no elegidos pueden estar en cualquier sitio. Sea $f(n)$ el menor número de subconjuntos convexos que puede tener un conjunto de $n$ puntos. La constante $c$ es el límite
@@ -24,14 +24,14 @@ El repositorio contiene dos artículos.
 | Enunciado | Estado | Dónde |
 |---|---|---|
 | $c\le 0{,}44326$ | Demostración escrita con certificado exacto, fuera de Lean | [sharper-bounds/](sharper-bounds/README.md), parte II |
-| $c>0{,}391426$ | Demostración escrita con certificado exacto, fuera de Lean. Se apoya en un manuscrito sin arbitraje | [sharper-bounds/](sharper-bounds/README.md), parte I |
+| $c>0{,}393634$ | Demostración escrita con certificado exacto, fuera de Lean. Se apoya en un manuscrito sin arbitraje | [sharper-bounds/](sharper-bounds/README.md), parte I |
 | $3/8\le c\le 2349/5000$ | Demostrado en Lean 4, a partir del teorema de convergencia formalizado por Qin Zhao. No es una cota nueva, véanse los [antecedentes](#antecedentes) | [formal-inferior/](formal-inferior/README.md), [formal/](formal/README.md) |
 | Dos equivalentes asintóticos de $\ln f(n)$ con errores explícitos | Demostrados en Lean 4 | [formal-inferior/](formal-inferior/README.md#two-equivalents-that-do-not-use-the-convergence-proof) y sección 9 del primer artículo |
 | $c\le 0{,}4438584028$ | Demostración escrita con certificado exacto, fuera de Lean | Sección 7 del primer artículo, [certificates/](certificates/README.md) |
 | $c>25/64$ | Demostración escrita con certificado exacto, fuera de Lean. Se apoya en un manuscrito sin arbitraje | Sección 8 del primer artículo, [certificates/](certificates/README.md) |
 | El valor exacto de $c$ | Abierto | |
 
-Alejandro Perez-Valseca eligió el problema y dirigió la investigación. OpenAI Codex (GPT-6.3-Astra) desarrolló los argumentos, el texto, los programas y las pruebas en Lean. Claude (Opus 5.6) hizo comprobaciones y revisión interna. **Ningún experto humano ha revisado este trabajo.** Las dos cotas inferiores se apoyan en una construcción de un manuscrito sin arbitraje de Howe, Huffman, Kohlmeyer y Kruer. Las partes de esa construcción que usa el primer artículo están demostradas en Lean. Los argumentos de su sección 8, que dan $25/64$, no lo están. Nada del segundo artículo está demostrado en Lean.
+Alejandro Perez-Valseca eligió el problema y dirigió la investigación. OpenAI Codex (GPT-6.3-Astra) desarrolló los argumentos, el texto, los programas y las pruebas en Lean. Claude (Opus 5.6) hizo comprobaciones y revisión interna. Codex escribió la sección 10 del segundo artículo. Claude propuso tomar $Z=0$ en la notación de trabajo. Claude y Codex revisaron y editaron esta actualización. **Ningún experto humano ha revisado este trabajo.** Las dos cotas inferiores se apoyan en una construcción de un manuscrito sin arbitraje de Howe, Huffman, Kohlmeyer y Kruer. Las partes de esa construcción que usa el primer artículo están demostradas en Lean. Los argumentos de su sección 8, que dan $25/64$, no lo están. Nada del segundo artículo está demostrado en Lean.
 
 ## Antecedentes
 
@@ -41,7 +41,7 @@ Alejandro Perez-Valseca eligió el problema y dirigió la investigación. OpenAI
 * [Ibáñez Sánchez](https://doi.org/10.5281/zenodo.25490913) (21 de diciembre de 2026) dio $c<0{,}466$, que ya descarta $1/2$, y $c\ge 3267/13000$.
 * [wispiANt](https://github.com/wispiANt/lean-proofs/tree/9c0e9dba02f94332c9c7c210884c025a8cc24675/erdos-hammer-838) (22 de diciembre de 2026) demostró en Lean 4 que $3/8\le c\le 0{,}45373338733412$ y que $c$ se puede calcular con cualquier precisión prefijada. No hemos vuelto a compilar esa prueba.
 
-El primer artículo demuestra $25/64<c\le 0{,}4438584028$ y el segundo $0{,}391426<c\le 0{,}44326$. Varios de los métodos ya aparecen en los dos últimos trabajos. La sección 1.2 del primer artículo y la 1.1 del segundo dicen cuáles.
+El primer artículo demuestra $25/64<c\le 0{,}4438584028$ y el segundo $0{,}393634<c\le 0{,}44326$. Varios de los métodos ya aparecen en los dos últimos trabajos. La sección 1.2 del primer artículo y la 1.1 del segundo dicen cuáles.
 
 ## Cómo comprobarlo
 
@@ -62,12 +62,16 @@ El primer programa tarda menos de un segundo y los otros cuatro, desde menos de 
 
 Hay además una [tercera comprobación](certificates/README.md#third-check) de las mismas desigualdades. La escribió otro agente de IA a partir del texto del artículo y de los archivos de datos, sin leer los cuatro programas anteriores. Necesita un compilador de C++, MPFR y GMP.
 
-El segundo artículo tiene sus propios certificados. Comprueban las cotas $0{,}391426$ y $0{,}44326$. El primer programa necesita además un compilador de C++17.
+El segundo artículo tiene sus propios certificados. Los tres primeros programas corresponden a la cota $0{,}393634$ y el último a $0{,}44326$. Los dos primeros necesitan además un compilador de C++17.
 
 ```sh
 python3 sharper-bounds/certificates/lower/verify.py
+python3 -I -B sharper-bounds/certificates/widening/verify.py
+python3 -I -B sharper-bounds/certificates/widening/evaluate.py
 python3 sharper-bounds/certificates/upper/verify.py
 ```
+
+El [segundo artículo](sharper-bounds/README.md#how-to-check-it) incluye también comprobadores independientes para el lema 6, la sección 10 y la cota superior.
 
 Las pruebas en Lean necesitan [Elan](https://github.com/leanprover/elan), conexión a la red y varios gigabytes de disco para Mathlib.
 

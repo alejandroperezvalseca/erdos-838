@@ -1,4 +1,4 @@
-# Sharper bounds for the convex subset constant in Erdős problem 838
+# Sharper bounds for the convex subset constant in Erdős problem 838 — 0.393634 < c ≤ 0.44326
 
 ## 1. Results
 
@@ -7,7 +7,7 @@ Let \(f(n)\) be the least number of subsets in convex position of an \(n\)-point
 **Theorem 1.** The constant of Howe, Huffman, Kohlmeyer and Kruer [1] satisfies
 \[
            c=\lim_{n\to\infty}\frac{\log f(n)}{(\log n)^2}
-                         >0.391426 .
+                         >0.393634 .
 \]
 
 **Theorem 2.** We have
@@ -16,7 +16,7 @@ Let \(f(n)\) be the least number of subsets in convex position of an \(n\)-point
                  \le \frac{44326}{100000} = 0.44326 .
 \]
 
-Thus \(0.391426<c\le0.44326\). The program of Section 16 gives the slightly smaller upper bound \(0.443256058731\). Each theorem uses a finite computation with integers. The exact value of \(c\) remains open.
+Thus \(0.393634<c\le0.44326\). The program of Section 16 gives the slightly smaller upper bound \(0.443256058731\). Each theorem uses a finite computation with integers. The exact value of \(c\) remains open.
 
 The two proofs are independent of each other. Part I proves Theorem 1 and Part II proves Theorem 2.
 
@@ -25,6 +25,8 @@ Theorem 1 depends on the unrefereed manuscript [1], and on intermediate steps of
 Theorem 2 does not depend on [1]. We prove it directly for the upper limit, including the passage from the finite data to arbitrarily large sets. We use [1] only to call the limit \(c\).
 
 No part of either proof is formalized in Lean, and no human expert has reviewed them. The section on the status of this work says how they were obtained.
+
+**Changes in version 2.1.0.** Version 2.0.0 of this article proved \(c>0.391426\) using the four rows of Lemma 6. The first, \((2,0)\), is proved analytically in Section 7. The other three require a finite check. Version 2.1.0 replaces Section 10 and adds its certificate. The arguments of Sections 2 to 9 and of Part II have not changed.
 
 ### 1.1. Earlier work and common methods
 
@@ -36,9 +38,11 @@ The general plan of Sections 2, 3 and 10 was already published in the written ac
 
 Some steps are carried out differently. In [3] the common square follows from the homogeneity of the signs of triples. In Section 3 it follows from integer marks that are constant except on a set of choices of small probability. The potential in [3] counts paths between two boundaries on all translates of a square grid, and [2] also uses such counts. Here the potential is defined by the mass \(C\) of Section 4.
 
+The idea of dividing the side of a separator between grid spacing and boundary expansion already occurs in [2, Section 8.5]. Section 10 applies this idea to the mass \(C\). The gates of a corridor are opened while the scale changes, using the part of the side of a separator that the change of scale leaves free. The energy inequality (36e) bounds the gain from this opening from below, up to a term for the sides of the box. Lemma 7A writes the future fields at a point as averages of profiles with one cutoff. This reduces the inequality (G+) for two more rows to a finite computation with integers. We do not claim that these methods are new in general.
+
 We did not find the following in the written account in [3]: the mass \(C\) defined with gamma durations, the changes of variables in Section 5, the fields of Sections 6 and 7, and the inequality (32) with its certificate. The mass \(C\) extends a classical count, that of the linear extensions of an order, as explained at the end of Section 4. We made this comparison with the written account, not with the Lean files of [3].
 
-**Upper bound.** Ibáñez Sánchez [6] uses different orders for the letters of a word and their slopes, interleaves coarse and fine descriptions and pays for the edges of a chain by telescoping. The second note of [6] includes a schedule with additional binary blocks. The construction described by wispiANt [3, Section 3] uses tests on paths, the two complementary prefix counts, entropy at several scales, repeated components and a finite check of cumulative bounds at the stages where they change. We use these methods. Lemma 8 realizes binary trees as in [3, Section 3], with offsets \((1,\sigma)\) of rapidly decreasing size and slopes ordered by test time. The rescaling in Lemma 9 corresponds to the dilation of components there.
+**Upper bound.** Ibáñez Sánchez [6] uses different orders for the letters of a word and their slopes, interleaves coarse and fine descriptions and pays for the edges of a chain by telescoping. The second note of [6] includes a schedule with additional binary blocks. The construction described by wispiANt [3, Section 3] uses tests on paths, counts of prefix ones and remaining zeros, entropy at several scales, repeated components and a finite check of cumulative bounds at the stages where they change. We use these methods. Lemma 8 realizes binary trees as in [3, Section 3], with offsets \((1,\sigma)\) of rapidly decreasing size and slopes ordered by test time. The rescaling in Lemma 9 corresponds to the dilation of components there.
 
 The first article [2, Section 7] gives a construction with stationary strips, fixed durations and prescribed crossing points. Lemmas 8, 9 and 12 adapt that section. For full rectangles, rules 1 and 3 of Lemma 10 are already there. A square separating two families of paths appears in the lower bound argument of [3, Section 2] and in [2, Section 6]. Here we use such squares to construct paths. The square rule for the upper bound, the partial domains in (39) and the finite graph with variable durations are what this article adds to [2].
 
@@ -46,7 +50,7 @@ We have read the notes [6] and the written account in [3], but have not checked 
 
 # Part I. The lower bound
 
-The proof of Theorem 1 has three steps. First we extract, one band at a time, trees of choices among monotone paths. Any two choices are separated by a square, and large squares occur early. Second we put a mass \(C\) on families of paths and prove a packing inequality (V) and a bound (G) on its derivative under dilations. Third we use these bounds to assign a weight to each side length. The integral of the weight gives the result. The finite certificates enter only in (G) and in the final evaluation.
+The proof of Theorem 1 has three steps. First we extract, one band at a time, trees of choices among monotone paths. Any two choices are separated by a square, and large squares occur early. Second we put a mass \(C\) on families of paths and prove a packing inequality (V) and a bound (G) on its derivative under dilations. Third we open the gates of the corridors while the scale changes, prove a growth inequality (G+) for the two changes together, and assign a weight to each side length. The integral of the weight gives the result. The finite certificates enter only in (G), in (G+) and in the final evaluation.
 
 We use [1] throughout in the version of commit `8021edaff518f9d24e28f163fb4a5e6ed8c9c44e`. We use its Theorem 1, Proposition 2, Lemma 3 and the construction in the proof of Theorem 5 (Restriction), through (6.14), together with the verification in §6.10. Section 2 specifies the intermediate conclusions we use. We need intermediate data in addition to the asymptotic conclusion (6.3).
 
@@ -641,7 +645,7 @@ The Python program constructs these tables with integers and fractions. For the 
 
 The C++ loop reads signed 64-bit integers, checks every input magnitude against \(10^{18}\) and evaluates the lower bounds in units of \(1/Q^2\) with signed 128-bit arithmetic. There are at most \(2\cdot16+2\cdot4+2=42\) products of magnitudes at most \(10^{18}\) by \(10^{18}\), and \(42\cdot10^{36}<2^{127}-1\). The two products with the common factor \(z\) may be evaluated after adding their other factors in 128 bits. The loop uses symmetry, checking each unordered pair of triples including the diagonal.
 
-Run `python3 sharper-bounds/certificates/lower/verify.py` from the root directory of the repository, with Python 3.10 or later and a C++17 compiler supporting `__int128`. The default compiler is `c++`, overridable by `CXX`. The program compiles `pairs.cpp` in a temporary directory, tests the three JSON files and performs the calculation of Section 10. Only the standard libraries are used. The pair counts before doubling the crossing tests are
+Run `python3 sharper-bounds/certificates/lower/verify.py` from the root directory of the repository, with Python 3.10 or later and a C++17 compiler supporting `__int128`. The default compiler is `c++`, overridable by `CXX`. The program compiles `pairs.cpp` in a temporary directory, tests the three JSON files and evaluates the bound \(0.391426\) of version 2.0.0. Section 10 does not use that evaluation. Only the standard libraries are used. The pair counts before doubling the crossing tests are
 \[
  \begin{array}{c|r|r}
  m & \text{ordinary} & \text{crossing}\\ \hline
@@ -654,66 +658,596 @@ All lower bounds pass. This verifies (32) and finishes the proof of Lemma 6. \(\
 
 ## 10. From the mass to the constant
 
-**Lemma 7 (choice of weights).** Take \(0<d_0<e_0<1\). On each interval of a finite partition of \([d_0,e_0]\) choose a pair \((\theta,\sigma)\) satisfying (G), with \(\theta>1,\sigma\ge0\). Define continuous functions \(W,K\) by
+A separator of side \(u\) can pay for two changes of a corridor. We can reduce the scale used to measure the mass, and we can move both walls outwards. This section proves the two additional growth inequalities needed for the latter operation. Together with Lemma 6 they give
 \[
- \begin{array}{ll}
-   W(u)=u^2/d_0,\quad K(u)=u/d_0 & (0\le u\le d_0),\\
-   W'(u)=\theta W(u)/u,\quad
-   K'(u)=(\theta-1+\sigma/\ln 2)W(u)/u^2 & (d_0<u<e_0)
- \end{array}
+                        c>0.39363417438817 .
 \]
-on the interiors of the intervals, and continue both constantly after \(e_0\). Then
+
+### 10.1. Moving the gates
+
+For \(b\ge0\), let \(O_bP\) keep the same box and replace
 \[
-                c\ge
+                Y(t)\to X(s+)
+       \quad\text{by}\quad
+                Y(t-b/2)\to X((s+b/2)+),
+\]
+with the same convention after interchanging the axes. Delete vacuous gates. The resulting operations compose by addition. A nonvacuous gate implied by the others is dominated by a gate of the same direction with source at least as large and target at most as large. Indeed on a common subdivision implication means precedence, by Section 4. In a chain of dependencies giving that precedence take the first change of axis. The intervening coordinates on either axis can only increase. This dominance is preserved under \(O_b\), so the operation is well defined on corridors.
+
+After deletion of dominated gates call a corridor regular if all gate coordinates are interior and no two coordinates on the same axis coincide. We require this only when both axes have positive length. For regular \(P\) put
+\[
+           \mathcal B(P)=
+        \left.\frac{d}{db}F(O_bP)\right|_{b=0+},
+           \qquad I(P)=D_{\rm tot}(P)-F(P).
+\]
+Here \(F(P)=\ln C(P)\) as in Section 6. The derivative exists by differentiating the densities of the positive gamma shapes at fixed order, as in Section 7.2. Let \(E(P)\) be the sum of the maximum lengths of the four possible runs on the outer sides of the box. Take the four maxima separately over paths in \(P\), for the initial and final runs on each axis.
+
+We will use rows \((m,a,\sigma)\), all entries nonnegative, satisfying
+\[
+          I(P)\le m F(P)+a\mathcal B(P)+\sigma T+L E(P) .          \tag{G+}
+\]
+For each row choose \(L\ge0\). This entails no loss since \(E(P)\ge0\). For \(a=0\) omit the derivative and require the inequality for all corridors. Thus each pair of Lemma 6 supplies a row \((\theta-1,0,\sigma)\) with \(L=0\). For \(a>0\) only regular corridors are needed. We prove below that we can also use
+\[
+       (m,a,\sigma)= (1/5,7/4,0),\qquad (3/10,11/10,0),
+                     \qquad L=a .                                \tag{36a}
+\]
+
+**Lemma 7 (choice of weights with widening).** Fix \(0<d_0<e_0<1\). On each interval of a finite partition of \([d_0,e_0]\) choose a row satisfying (G+). Define continuous functions \(\rho,W,K\). Up to \(d_0\) let
+\[
+          \rho(u)=u,\qquad W(u)=u^2/d_0,\qquad K(u)=u/d_0 .
+\]
+On each open partition interval set
+\[
+ \rho'=\frac{1}{1+a},\qquad
+ W'=(1+m)\frac{W\rho'}{\rho},\qquad
+ K'=\left(m+\frac{\sigma}{\ln 2}\right)\frac{W\rho'}{\rho^2}.
+\]
+Continue the functions constantly after \(e_0\). Then
+\[
+       c\ge
           \frac{\displaystyle\int_0^{e_0}W(u)\,du+(1-e_0)W(e_0)}
                {K(e_0)} .                                         \tag{36}
 \]
 
-*Proof.* Take a tree of visits. Start at the root with the entire box, and for each option add the gates it satisfies in its comparisons with all other options at that node. Each resulting corridor is nonempty because it contains the paths of its descendant leaves. The box and its semiperimeter \(T=A+B\) stay the same for every child. Only the gates change.
+*Proof.* Take a tree of visits, as in Section 3, in a box of lengths \(A,B>0\) and semiperimeter \(T=A+B\). The case of a zero length has no branching of positive entropy. Place \(N\) copies in succession, translating the origin of copy \(i+1\) to \((iA,iB)\). Require passage through every such junction by imposing both gates there. Use the product law on the \(N\) copies. At each step perform the pending visit of largest side among the unfinished copies, with a fixed rule for ties. Sides are nonincreasing because the new pending visit in a copy is a descendant of the last. Conditional on the choices made, the law in each copy is its original conditional law there. Indeed the choice of the next copy is determined by the choices already observed. The expected sum of the weighted entropies is therefore \(N\) times the original sum.
 
-For a corridor \(R\) and a side \(u>0\) put \(\rho=\min(u,e_0)\) and define
+Keep the junction gates and add for each option the gates of its comparisons with the other options at that visit. Every resulting corridor \(R\) contains the paths of its descendant leaves. Write
 \[
-     \mathcal P_u(R)
-       =\big[K(\rho)-W(\rho)/\rho\big]T+W(\rho)\log C(R/\rho).
+    b(u)=\min(u,e_0)-\rho(u),\qquad Q_u=(O_{b(u)}R)/\rho(u)
+                        \quad (u>0),
 \]
-Here \(R/\rho\) dilates all its coordinates by \(1/\rho\), so its semiperimeter in (G) is \(T/\rho\). The bracket starts at zero and has derivative \((\sigma/\ln 2)W(u)/u^2\) on the partition intervals. Thus by (9), \(0\le\mathcal P_u(R)\le K(e_0)T\). On each open interval before \(e_0\),
+where division by a number dilates all coordinates by its reciprocal. Thus \(b\ge0\), and \(b'=a\rho'\) on the partition intervals. Choose an integer \(j_0\) with \(j_0\min(A,B)>1\) and take \(N>2j_0\). The junctions of indices \(j_0,N-j_0\) give
 \[
- \frac{d}{du}\mathcal P_u(R)=\frac{W(u)}{u}
- \left[\frac{\sigma T}{u\ln 2}+\theta\log C(R/u)
-                      -\frac{D_{\rm tot}(R/u)}{\ln 2}\right]\ge0
+                     E(Q_u)\le(2j_0 T+2b(u))/\rho(u).             \tag{36b}
 \]
-by (G), using \((2,0)\) up to \(d_0\). After \(e_0\) the argument of \(C\) is fixed as well. Hence the potential is nondecreasing in \(u\).
+For example, the initial run on \(X\) before dilation is at most \(j_0 A+b/2\), since going farther requires positive progress on \(Y\). The last run on \(X\) is at most this long because reaching \(Y=NB\) requires \(X\ge(N-j_0)A-b/2\). The two other bounds follow by exchange of the axes.
 
-At a node of side \(u\), let \(R_i\) be the child corridors and \(p_i\) their conditional probabilities. Each rescaled separator has side \(u/\rho\ge1\). By concavity of \(\log\) applied to \(C(R_i/\rho)/p_i\), and then (V),
+Put \(H=K-W/\rho\) for \(u>0\), with \(H(0)=0\). It vanishes up to \(d_0\) and satisfies \(H'=(\sigma/\ln 2)W\rho'/\rho^2\) on the partition intervals. Define \(J\) to vanish up to \(d_0\), to be constant after \(e_0\), and to be continuous with
 \[
-   -\sum_i p_i\log p_i+\sum_i p_i\log C(R_i/\rho)
-        \le\log\sum_i C(R_i/\rho)\le\log C(R/\rho).
+                     J'=\frac{L(2j_0T+2)W\rho'}{\rho^2\ln 2}
 \]
-Thus \(\mathcal P_u(R)\) pays \(W(u)\) times the choice entropy plus the expected child potential at the same side. At a child we can decrease the side to its own side, or discard the potential at a leaf. Iteration proves (6) for the normalized weight \(W/K(e_0)\). Lemma 2 gives (36). \(\square\)
+on the partition intervals. In particular \(J\) is independent of \(N\). Use
+\[
+           \mathcal P_u(R)=H(u)NT+W(u)\log C(Q_u)+J(u).
+\]
+By (9) this lies between zero and \(K(e_0)NT+J(e_0)\).
 
-**Evaluation.** Use
+The potential is nondecreasing in \(u\). Up to \(d_0\) this follows from \(I\le F\), which is the first row of Lemma 6, \((\theta,\sigma)=(2,0)\). On a partition interval with \(a>0\), only finitely many values of \(u\) can have a gate coordinate meet a box endpoint or a coordinate of the opposite kind. Coordinates of the same kind move together, and coincident ones can be reduced by dominance. At the other values \(Q_u\) is regular. If \(a=0\), only the scale varies. Between changes of order, differentiation of the positive segment lengths gives
 \[
-          d_0=\frac{3831}{10000},\qquad
-          \frac{5875}{10000},\quad\frac{7124}{10000},\quad
-          e_0=\frac{8465}{10000}
+ \mathcal P'_u(R)=
+ \frac{W\rho'}{\rho\ln 2}
+ \left[mF(Q_u)-I(Q_u)+a\mathcal B(Q_u)+\frac{\sigma NT}{\rho}\right]+J'
+ \ \ge\ 0
 \]
-as the four partition points. Use the three nonzero-\(\sigma\) rows of Lemma 6 in the displayed order. The initial values are \(K(d_0)=1,\ W(d_0)=d_0,\ \int_0^{d_0}W=d_0^2/3\). On an interval \([a,b]\), writing \(w=W(a),\ t=b/a,\ \alpha=\theta-1\), direct integration gives
+by (G+) and (36b). Here an increase \(db\) of the opening before dilation opens the dilated corridor by \(db/\rho\).
+
+For continuity at a change of order, couple the gamma durations by addition. A segment of length tending to zero disappears in probability. On deleting these segments from the order induced on the surviving tasks one obtains the limiting order. Indeed a gate that stays effective still gives every required comparison by extending along the two axes. Conversely any comparison between surviving tasks on different axes follows from one change of axis in a dependency chain, as in the dominance argument. A gate that becomes vacuous cannot furnish that change between surviving tasks. Thus the longest chain lengths converge in probability, and (8) gives continuity by uniform integrability, using \(G_P\le\frac12\sum w_i\). This proves the asserted monotonicity on all of \((0,1]\).
+
+For a visit of side \(u\) the two opened gates of each separator in (5) are the opposite gates of the concentric square of side \(u-b(u)\). It is still in the box and its dilated side is at least one. At fixed \(u\), writing \(Q_{u,i}\) for the corresponding child corridors after opening and dilation and \(p_i\) for the conditional probabilities, Jensen's inequality and Lemma 3 give
+\[
+      -\sum_i p_i\log p_i+\sum_i p_i\log C(Q_{u,i})
+           \le\log\sum_i C(Q_{u,i})\le\log C(Q_u).
+\]
+Hence the potential pays for the weighted choice entropy and the expected child potential. At a child we can decrease the side to its own side, or discard the potential at a leaf. Iteration bounds \(N\) times the original weighted sum by \(K(e_0)NT+J(e_0)\). Divide by \(N\) and let \(N\to\infty\). Apply Lemma 2 to \(W/K(e_0)\) to obtain (36). \(\square\)
+
+### 10.2. The first variation on a staircase
+
+We now prove (36a). Work in a regular corridor. Use the fields and coordinates of Sections 6 and 7, in particular \(d=p+q-pq\) and \(\mathcal D\) from (20). Call \(y=b(x)\) the upper boundary, meaning the one of largest \(y\), and \(x=r(y)\) the right boundary. Here upper and lower refer to the values of the coordinate, irrespective of how the box is drawn. Put
+\[
+             S_p=\int_0^1\mathcal D\,dq,\qquad
+             T_q=\int_0^1\mathcal D\,dp.
+\]
+We have \(0\le\mathcal D\le1/d\) and
+\[
+       \int_0^1\frac{dq}{d}=\frac{-\ln p}{1-p},
+       \qquad \iint\frac{dp\,dq}{d}=\zeta(2).
+\]
+In this section an integral over a mark \(p\) or \(q\) has limits 0 and 1 unless stated otherwise.
+
+A gate \(X(c_0)\to Y(t+)\) gives a horizontal upper step \(y=t\) ending at \(x=c_0\). Denote its interval by \(J_t\). The two one-sided rates of increase of \(F\), per unit increase of \(t\) and per unit decrease of \(c_0\), respectively, are
 \[
  \begin{aligned}
- W(b)&=wt\,t^\alpha,\\
- \int_a^b W(u)\,du&=aw\,(t^2t^\alpha-1)/(2+\alpha),\\
- K(b)-K(a)&=(w/a)\left(1+\frac{\sigma}{\alpha\ln 2}\right)
-                                      (t^\alpha-1).
+    &\int_{J_t}\int f(p) S_p\,dp\,dx,\\
+    &\int f(p)(c_0,t)\,k(p)(c_0+,t)\,dp .                        \tag{36c}
  \end{aligned}
 \]
-To enclose \(t^\alpha\) for \(\alpha=i/j\), the program takes two rationals \(z_-,z_+\) and verifies
-\(1<z_-,\ z_-^j<t^i<z_+^j\) by integer comparisons. Series used to propose endpoints have no role in the verification. For \(\ln 2\) it uses the strict lower bound
+In the first integral use traces on the step from within the region. In the second the trace of \(f\) is the same from the two sides of the vertical through the corner. Interchange the axes for a gate of the other kind, using \(h,\ell,T_q\) at the right boundary. The sum of all these rates is \(2\mathcal B(P)\), since the individual changes have speed \(1/2\) in the opening and the order is locally fixed.
+
+To prove (36c), make one of the two indicated changes by a small amount \(\delta>0\). Use a tilde for the new fields restricted to the old region. The lower boundary \(l(x)\) and right boundary \(r(y)\) have not moved. Write
 \[
-                       2\sum_{n=0}^{23}\frac{1}{(2n+1)3^{2n+1}}
+             U_p=\widetilde k(p)-k(p),\qquad V_q=\ell(q)-\widetilde\ell(q).
 \]
-from the series for \(2\operatorname{arctanh}(1/3)\). Propagate both endpoints of \(W\). Use lower endpoints for the integral including the constant last interval and upper endpoints for \(K\), with the lower bound on \(\ln 2\). All factors here are positive. The resulting lower rational for (36), multiplied by \(10^{13}\) and rounded down, is \(3914261763380\). In particular
+In the old region
 \[
-                       c\ge0.3914261763380>0.391426 ,
+ \widetilde{\mathcal D}-\mathcal D
+       =-\widetilde b_p U_p+b_q V_q,\qquad
+ \widetilde b_p=b_p-V_q .
+\]
+Here and in the rest of the argument, the section equations for the enlarged region are used only on the part inside the original one. By (20), \(U\) has datum \(\widetilde k\) on the upper boundary and \(V\) has datum zero on the right. Both differences are nonnegative. Indeed the equations along sections, integrated from these boundaries with integrating factors for the diagonal terms, transfer \(V\) to \(U\) with kernel \(b_q\) and \(U\) to \(V\) with kernel \(\widetilde b_p\). These kernels are nonnegative and their integral operators between the two mark spaces \(L^2(0,1)\) have bounded norm. The fields added to the kernels are bounded as in Section 6, and for \(1/d\) one can use Schur's test with weight \(p^{-1/2}\), splitting at \(q=p\) and using \(d\ge\max(p,q)\). On a strip of sufficiently small width in \(x+y\) these integral equations are contractions in the essential spatial supremum of the mark norms. The integrating factors in the direction of integration are at most one. Iteration from zero, starting on the side of largest \(x+y\) and proceeding strip by strip, proves the signs.
+
+The section equations imply
+\[
+       \partial_y\int U_p\,dp+\partial_x\int V_q\,dq=0.
+\]
+Let \(c_\delta\) be the integral of the upper datum over \(x,p\). On each horizontal cut the integral of \(U\) over \(x,p\) is at most \(c_\delta\), by integration over the part with larger \(y\). The right flux is zero and the left flux enters with a minus sign. Thus the integral of \(U\) over the whole region and its mark is at most \(T c_\delta\). We have \(c_\delta=O_P(\delta)\). For a decrease of \(c_0\) the datum is bounded and supported in an interval of width \(\delta\). For an increase of \(t\) it is the integral of \(\widetilde S_p\) through a strip of height \(\delta\), by (20).
+
+Also \(\int V_q\,dq=o(1)\) uniformly. Integrating from the right and dropping the diagonal damping bounds this integral at \((x,y)\) by
+\[
+     \int_x^{r(y)}\int[-\ln p+\widetilde j] U_p(z,y)\,dp\,dz .
+\]
+On \(p<\sqrt\delta\) use uniform boundedness of \(U\), and on the rest use the horizontal cut bound. These bounds hold with the same constants for small \(\delta\) by (9) and (17). In particular the two parts cost \(O_P(\sqrt\delta(1+|\ln\delta|))\) and \(O_P(c_\delta(1+|\ln\delta|))\), respectively.
+
+The product rule along sections and (23) give
+\[
+   \partial_y\int f U_p\,dp + \partial_x\int(1-h)V_q\,dq
+                       =-\iint\Delta U_p V_q\,dp\,dq .
+\]
+The right side has spatial integral \(o(\delta)\) by the two preceding estimates. The left input has \(h=1\) and the lower input \(f=1\). On the latter, the integral of \(U\) is exactly \(\widetilde F-F\), by the boundary formula in the proof of Lemma 4. Hence \(\widetilde F-F\) equals the integral of the upper datum times \(f\), up to \(o(\delta)\).
+
+For a decrease of \(c_0\), rescale the affected interval \(c_0-\delta<x<c_0\) to unit length. The new gate is already released throughout this interval, including in the future with the extra \(X\)-duration. The datum tends to \(k(p)(c_0+,t)\). For an increase of \(t\), rescale the new strip instead. There \(\widetilde k\to0\) by (20), and \(\widetilde\ell\) tends to its old trace from \(y<t\). In both orders the extra \(Y\)-duration is put before the residual free \(Y\)-piece, however short that piece is. The wait for \(X(c_0)\) comes after it. Thus the limit of \(\widetilde S_p\) is the stated trace of \(S_p\). These limits follow by coupling the gamma durations by addition, as in Section 6.2. At the corner the past on approaching from the step or from \(x>c_0,\ y=t\) has the same limiting arrivals, since the gate concerns only \(Y\) beyond \(t\). No other gate is incident there, and the two final positive pieces of the past give no tie in the limit. Formula (22) therefore gives the common trace of \(f\). The uniform field bounds and \(\widetilde S_p\le-\ln p/(1-p)\) justify the integrations. This proves (36c).
+
+### 10.3. An energy inequality
+
+In an open rectangle we also need the derivatives in the other direction. Write \(K_p=\partial_x k(p)\) and \(K'_q=\partial_y\ell(q)\), where the prime indicates interchange of the axes. The subscript distinguishes \(K_p\) from the function of the side in Lemma 7. We have
+\[
+    K_p=\int\left(\frac{k(z)-k(p)}{p-z}+k(p)k(z)\right)dz
+        =\int A(p) A(z)\frac{u(z)-u(p)}{p-z}\,dz\ge0 .             \tag{36d}
+\]
+For the formula, extend the first future \(X\)-task by two independent exponential durations of means \(p,z\). Convolution of their densities gives the ratio \([p A(p)-z A(z)]/(p-z)\) to the original future mass. When applying (19) and differentiating the ratio there is a subtraction of \(A(p)A(z)\). Dividing the difference by \(-pz\) gives the displayed integrand. The sign of the derivative accounts for extending the task backwards. The same domination as in (19) applies to the two consecutive exponentials.
+
+For the inequality, \(u(p)\) is nonincreasing in \(p\). In the equation at the start of the proof of Lemma 4 compare \(p>z\) on the set where \(u(p)>u(z)\). There \(\chi_p\le\chi_z\), and now both factors \(1-u-v\) are nonnegative by that lemma. The positive part of the difference cannot increase on going from the upper boundary towards smaller \(y\), and starts at zero. This also proves monotonicity of \(v\).
+
+The regular derivative in (36d) is \(O_P(1+|\ln p|)\), uniformly up to one-sided traces. Indeed \(|\partial_p k|\le C_P/p\) by (17). For \(p\le1/2\) use
+\[
+       k(p)=\frac{\mathbb E_{\rm future}(1-\exp(-(1/p-1)S_+))}{1-p}
+\]
+and \(t e^{-t}\le1\). For \(p\ge1/2\) differentiate the integral in (17) using the uniform first and second moments of the sum of durations under the tilted law. Apply the mean value theorem when \(|z-p|<p/2\), and integrate \(1/|z-p|\) on the rest. In particular (36d) has trace zero on an open horizontal upper step, where \(k=0\).
+
+In the interior put
+\[
+             M_p=\partial_x k(p)+S_p,\qquad N_q=\partial_y\ell(q)+T_q
+\]
+as measures, including jumps. The only possible jumps of \(k\) are on \(x=c_0\) at a gate \(X(c_0)\to Y(t+)\), for \(l(c_0)<y<t\). The jump is nonnegative. In the limit from the left the extra \(X\)-duration must finish before the gate releases \(Y\) beyond \(t\). In the limit from the right the gate is already released. Without the extension the limiting future masses agree, and with the extension removing a precedence can only increase the mass. The jump has no effect on the trace of \(\ell\), by (20). A coordinate at which \(X\) is the target of a gate has both sides in the interior only where that gate is already satisfied. The disappearing segment argument in Section 6.2 gives continuity there. On a vertical line carrying a jump of \(k\), the past comparison in (22) gives the same trace of \(f\) from both sides, since the gate has no effect on the past for \(y<t\). Interchange the axes for \(N_q\) and \(h\).
+
+Thus \(M_p\) has regular part \(K_p+S_p\) and on each such vertical segment a line mass with density \(k(p)(c_0+,y)-k(p)(c_0-,y)\) in \(y\). Its final value at \(t\) is \(k(p)(c_0+,t)\), since the trace from the left there is zero. Its initial value is multiplied below by a function vanishing at \(f=1\). The corresponding statements for \(N_q\) hold on horizontal segments.
+
+In the interior the following identities hold as measures,
+\[
+   \partial_y M_p=\int (b_p M_p-b_q N_q)\,dq,\qquad
+   \partial_x N_q=\int (b_q N_q-b_p M_p)\,dp .
+\]
+Indeed \(M_p=(\partial_x-\partial_y)k(p)\) and \(N_q=(\partial_y-\partial_x)\ell(q)\). Apply the indicated derivatives to (20). The coefficient \(b_p\) has matching traces across each jump of \(k\), and \(b_q\) has matching traces across each jump of \(\ell\). These assertions use the section continuity in (20). There are no products of singular measures. Equivalently one can sum the ordinary equations over open rectangles and retain the line densities just described. Along such a vertical line the density and the trace of \(f\) are absolutely continuous in \(y\), by (20), (23) and passage to one-sided limits with the same integrable bounds. The horizontal statement is identical. In particular crossings of the two kinds of lines produce no point masses.
+
+Put \(P_2(t)=t(1-t)\). The divergence
+\[
+       \partial_y\int M_p P_2(f)\,dp+
+       \partial_x\int N_q P_2(h)\,dq
+             =\iint(b_p M_p+b_q N_q)\Delta^2\,dp\,dq
+\]
+follows from (23) and \(P_2(f)-P_2(h)-P_2'(f)\Delta=\Delta^2\), and its symmetric identity. The product rule applies on the sections and the lines as above. More explicitly, on crossing a horizontal line the trace of \(f\) is continuous and so is \(k\), while \(S_p\) may jump. The jump of \(P_2(f)(K_p+S_p)\) is \(P_2(f)\) times that of \(S_p\), since (36d) has the same trace on both sides. The corresponding rule holds at vertical lines. Thus these products give the same divergence if integrated by summing the rectangles and the line segments separately.
+
+The inputs vanish by \(f=1\) on the lower boundary and \(h=1\) on the left, also at the initial ends of the line masses. At a horizontal upper step the output has density \(S_p P_2(f)\), and the final corner contributes \(k(p)(c_0+,t)P_2(f)\). Both are bounded by the terms in (36c), since \(P_2(f)\le f\). The right boundary is treated symmetrically. The remaining outputs lie on the two outer sides of the box and cost at most \(\zeta(2)\) per unit length. These sides have total length in the region at most \(E(P)\). Discarding nonnegative singular terms in the interior gives
+\[
+ \begin{aligned}
+       \mathcal W(p,q)&=b_p(S_p+K_p)+b_q(T_q+K'_q),\\
+       \int_{\mathcal R}\iint \mathcal W\Delta^2\,dp\,dq\,dx\,dy
+                     &\le 2\mathcal B(P)+\zeta(2)E(P).              \tag{36e}
+ \end{aligned}
+\]
+All regular integrals are finite by (16), (20), (36d) and the integrability of \(d^{-1}\) times \(1+|\ln p|+|\ln q|\).
+
+### 10.4. The law of the future difference
+
+By (21), (24) and (36e), it suffices to prove at each point in an open rectangle that
+\[
+      \iint\left[(m-\Delta)\mathcal D+
+                       \frac a2\mathcal W\Delta^2\right]dp\,dq\ge0. \tag{36f}
+\]
+Indeed the resulting boundary coefficient in (G+) is at most \(a\zeta(2)/2\le a\). We first restrict the possible profiles of \(k,\ell\).
+
+**Lemma 7A (a representation by one-dimensional mixtures).** Let \(\alpha=u_0,\ \gamma=v_0=1-\alpha\) at a point in an open rectangle. There are probability measures on \([0,\infty)\) such that \(k,\ell\) are their respective averages of
+\[
+   k_s(p)=\frac{\alpha}{1-\alpha p}
+                \big[1-e^{-s(1/p-\alpha)}\big],\qquad
+   \ell_t(q)=\frac{\gamma}{1-\gamma q}
+                \big[1-e^{-t(1/q-\gamma)}\big].                   \tag{36g}
+\]
+
+*Proof.* The first tasks on the two axes are free. Either can be made longer than the sum of all other durations, so \(0<\alpha,\gamma<1\). We claim that for \(S_+\) of (17) under the tilted future law the function
+\[
+                          e^{\gamma t}\Pr(S_+>t)
+\]
+is nonincreasing for \(t\ge0\). Fix the spatial coordinate \(x\) and use \(z=b(x)-y\) on its section, with a dot for differentiation in \(z\). In this proof \(\alpha,\gamma\) vary along the section. For \(\lambda=1/p-1\) set
+\[
+      L(\lambda)=p k(p)=
+                  \int_0^\infty e^{-\lambda t}\Pr(S_+>t)\,dt .
+\]
+Equations (16), (20) give
+\[
+ \begin{aligned}
+      \dot L &= C_\lambda-H_\lambda L,\\
+      C_\lambda&=\int \frac{(1-v(q))B(q)}{1+q\lambda}\,dq,\qquad
+      H_\lambda=\int\frac{(\lambda+v(q))B(q)}{1+q\lambda}\,dq
+                         =\ln(1+\lambda)+j,\\
+      \dot\alpha&=\int\frac{B(q)(\gamma-v(q))}{q}\,dq\ge0 .          \tag{36h}
+ \end{aligned}
+\]
+The sign uses Lemma 4 and \(u(p)\to\alpha\).
+
+Here are details of the last passage to the limit. On each compact subinterval in an open rectangle there are constants \(C,\kappa>0\) with
+\[
+          |k(p)-\alpha|+|\ell(p)-\gamma|\le C p^\kappa .
+\]
+Indeed the two maximum chain lengths in the future are maxima of finitely many linear forms. For any pair starting on different axes, the difference contains the first free \(X\)-duration with coefficient of absolute value one. The first free \(Y\)-duration has the opposite coefficient. Their shapes are bounded below on this subinterval. By (9), \(C_+\ge1\) and the tilt is bounded by the exponential of half the sum of durations. After this change of rate the mass in any interval of length \(2r\) for the first duration is \(O(r^\kappa)\) for \(0<r<1\), by the gamma density with shape in a compact subset of \((0,\infty)\). Condition on the remaining variables and sum over pairs. Formula (17), splitting at \(S_+=\sqrt p\) and decreasing \(\kappa\) if necessary, gives the assertion and its symmetric version. In (20) the error from replacing \(u(p)\) by \(\alpha\) in \(1-u(p)-v(q)\) therefore tends to zero after integration, bounded by \(O(p^\kappa(1+|\ln p|))\). The other term is dominated near zero by a constant times \(q^{\kappa-1}\), reducing \(\kappa\) to at most one. Integrating the section equation for \(k\) before passing to the limit proves the last identity of (36h).
+
+The probability \(\alpha\) is continuous across interior horizontal subdivision lines along this section. As in Section 6.2 set the disappearing \(Y\)-piece to zero in the coupled limit. If this piece releases a later \(X\)-task, a chain reaching it through only that vanishing piece is strictly shorter than one reaching it along \(X\), since a positive initial \(X\)-segment remains. It cannot change which axis starts a longest chain. The two remaining free starts have no tie. At the upper boundary the first \(X\)-task is compulsory and \(\alpha\to0\). These arguments concern sections away from the finitely many vertical subdivision lines. The last identity of (36h) thus extends by integration up to the ends of the subintervals, using its nonnegative right side. In particular \(\gamma\) is nonincreasing in \(z\).
+
+Fix the desired endpoint \(z_*\) and put \(\beta=\gamma(z_*)\). For \(0\le z\le z_*\) set \(R_\lambda=\alpha-(\lambda+\beta)L(\lambda)\). By (36h),
+\[
+ \dot R_\lambda+H_\lambda R_\lambda
+   =\int \frac{B(q)}{1+q\lambda}
+      \left[\frac{(\gamma-v(q))(1-q)}{q}
+                     +(\gamma-\beta)(1-v(q))\right]dq .
+\]
+The initial value at \(z=0\) is zero. For almost every \(z\) the right side is a Laplace transform of a positive measure, since \(\gamma\ge\beta\) and \(1/(1+q\lambda)\) is the transform of an exponential distribution. Propagation from \(z\) to \(z_*\) multiplies it by
+\[
+          (1+\lambda)^{-(z_*-z)}
+                       \exp\left(-\int_z^{z_*}j\,dz\right),
+\]
+again the transform of a positive measure by the gamma law. Integration gives a positive measure with transform \(R_\lambda(z_*)\). It is finite by taking \(\lambda\downarrow0\) in \(R_\lambda\).
+
+At the endpoint the transform is also
+\[
+   \mathbb E_{\rm future}\big[{\bf1}_{S_+>0}e^{-\lambda S_+}\big]
+                -\beta\int_0^\infty e^{-\lambda t}\Pr(S_+>t)\,dt .
+\]
+Uniqueness for Laplace transforms of finite measures gives
+\(-d\Pr(S_+>t)-\beta\Pr(S_+>t)\,dt\ge0\) on \((0,\infty)\). This proves the claimed monotonicity. Moreover \(e^{\beta t}\Pr(S_+>t)\to0\). In fact \(S_+\) is bounded by the future completion time, whose exponential moment of order \(\beta<1\) is finite under the tilted law by (8) and homogeneity of that time. The right-continuous function \(e^{\beta t}\Pr(S_+>t)/\alpha(z_*)\) is consequently the survival function of a probability on \([0,\infty)\). Substituting it into \(L(\lambda)\) and integrating first up to a draw \(s\) from this probability yields the formula for \(k_s\). Exchange the axes for \(\ell_t\). \(\square\)
+
+### 10.5. Reduction to two cutoffs
+
+Keep the actual past fields \(f,h\) fixed for now. As a function of \(k\) with \(\ell\) fixed, the expression on the left of (36f) is at most quadratic. For fixed \(q\) put \(d_p=\Delta(p,q)\) and \(B_p^*=(1-p)/d+\ell(q)\). The terms of degree two come from \(b_q T_q\) and \(b_p K_p\). Up to the positive factor \(a/2\), the coefficient of \(k(p)k(z)\) before symmetrization is
+\[
+                         (B_p^*-B_z^*)d_p^2 .
+\]
+Indeed \(\mathcal D\) has slope \(-B_z^*\) in \(k(z)\) at the integration mark \(z\) of \(T_q\), and (36d) contains \(k(p)k(z)\). Averaging the coefficients with \(p,z\) interchanged gives a nonpositive number. The function \(B_p^*\) decreases in \(p\) and \(d_p\) increases by (22), with \(d_p\ge0\). In the mixture (36g), \(k_s(p)\) and \(k_s(z)\) are increasing functions of the same \(s\), hence have nonnegative covariance. It follows that (36f) evaluated at the mean profile is at least the mean of its evaluations at \(k_s\). The same proof applies to \(\ell_t\) after this substitution.
+
+For integrability in this argument fix \(0<\alpha<1\). The single-cutoff kernels in (36d) are nonnegative. One direct formula for their integrand, with \(\lambda_p=1/p-\alpha\), is
+\[
+ \frac{\alpha}{pz}
+  \left[\int_0^s e^{-\lambda_p j-\lambda_z(s-j)}\,dj
+         +\alpha\int_{\substack{0\le j,l\le s\\j+l\ge s}}
+                       e^{-\lambda_p j-\lambda_z l}\,dj\,dl \right].
+\]
+This follows by substituting \(k_s(p)=(\alpha/p)\int_0^s e^{-\lambda_p j}dj\). The divided difference of the integrals subtracts the triangle \(j+l\le s\) from the product. Since \(\int_0^s e^{-\lambda_p j}dj\le p/\gamma\), the integrand is bounded by \(1/(\gamma\max(p,z))+1/\gamma^2\). The product terms are bounded and the same estimates with the axes exchanged apply to \(\ell_t\). These bounds and (36d) justify the averages and integrations, including for the divided differences after separating off their products.
+
+It therefore suffices to take the two profiles in (36g) at arbitrary \(s,t\). From now on we allow \(\Delta\) to be any measurable function \(\xi:(0,1)^2\to[0,1]\). We do this only after the monotonicity argument. The required test is
+\[
+       m\iint\mathcal D\ \ge\
+           \iint\left(\mathcal D\xi-\frac a2\mathcal W\xi^2\right)
+                    \quad(0\le\xi\le1),                           \tag{36i}
+\]
+with integration in \(p,q\). A sum of pairs \((D_i,W_i)\) satisfying this test also satisfies it, and the second component can always be increased.
+
+### 10.6. Integrated kernels for a single cutoff
+
+Put \(\mu_p=1/p-1,\ x=s\mu_p,\ \eta=s\gamma,\ w=e^{-x}\) and write
+\[
+           \mathcal E_p=e^{-x-\eta},\qquad
+           \mathcal E'_q=e^{-t(\mu_q+\alpha)} .
+\]
+In this calculation \(g=\int k(p)\,dp\). From (20) and (36g),
+\[
+ \begin{aligned}
+   \mathcal D&=\frac{\alpha\mathcal E_p/d+\gamma\mathcal E'_q b_q}{1-\gamma q},
+       &b_p&=\frac{(1-\alpha p)/d-\gamma\mathcal E'_q}{1-\gamma q},\\
+   d\mathcal D&=\alpha\mathcal E_p B(q)+\gamma\mathcal E'_q A(p),
+       &b_q&=(1-q)/d+k(p).                                      \tag{36j}
+ \end{aligned}
+\]
+In particular the two terms in the first expression for \(\mathcal D\) are nonnegative. The upper bound \(d\mathcal D\le1\) follows directly from (20).
+
+Use the functions
+\[
+ \begin{aligned}
+     P_1(v)&=\int_0^\infty \frac{e^{-v y}}{1+y}\,dy
+                                =e^v E_1(v),\qquad
+     E_1(v)=\int_v^\infty e^{-y}\frac{dy}{y},\\
+     C_1(v)&=\int_0^1 e^{-vz}\,dz,\qquad
+     G_1(v)=\int_0^1\frac{1-e^{-vz}}{z}\,dz,\\
+     L_1(v)&=\int_0^1\frac{e^{-v(1-z)}-e^{-v}}{z}\,dz .
+ \end{aligned}
+\]
+Here \(v>0\) for the first line. The other functions are defined also at zero. For \(v>0\) we have \(G_1(v)=\ln v+\gamma_{\rm E}+E_1(v)\), by differentiation, with \(\gamma_{\rm E}=G_1(1)-E_1(1)\). Also \(G_1'=C_1\ge1/(1+v)\), so \(G_1(v)\ge\ln(1+v)\).
+
+For \(s>0\) and \(0<\gamma<1\),
+\[
+ \begin{aligned}
+    g&=-\ln\gamma-e^{-\eta}\big[P_1(\eta)-P_1(s)\big]
+       =\ln s+\gamma_{\rm E}-G_1(\eta)+e^{-\eta}P_1(s),\\
+    K_p&=\frac{\alpha e^{-\eta}}{1-\alpha p}
+       \left[L_1(x)+wG_1(\eta)+(1-\mathcal E_p)P_1(s)\right].
+                                                                  \tag{36k}
+ \end{aligned}
+\]
+The first formula follows on substituting \(y=\mu_p\). With \(y\) increasing, \(k(p)|dp|=(1-e^{-s(y+\gamma)})[(y+\gamma)^{-1}-(y+1)^{-1}]\,dy\).
+
+For the second formula write
+\[
+              \mathfrak D h(p)=\int\frac{h(p)-h(z)}{p-z}\,dz,
+              \qquad h_s(p)=e^{-s\mu_p}.
+\]
+Substitution of \(v=s\mu_z\) gives
+\[
+   \mathfrak D h_s(p)
+      =\int_0^\infty(e^{-x}-e^{-v})
+                    \left(\frac1{v-x}-\frac1{v+s}\right)dv
+      =L_1(x)+w(\ln s+\gamma_{\rm E})+P_1(s).
+\]
+Indeed subtract \(w(1-e^{-v})/v\) from \((w-e^{-v})/(v-x)\). The remainder is
+\(\int_0^1(e^{-x(1-z)}-e^{-x})e^{-vz}\,dz\), nonnegative with integral \(L_1(x)\) in \(v\). The integral of \((1-e^{-v})/v-1/(v+s)\) is \(\ln s+\gamma_{\rm E}\) by the formula for \(G_1\). Finally substitution of \(k(p)=\alpha(1-\mathcal E_p)/(1-\alpha p)\) in (36d) gives
+\[
+       (1-\alpha p)K_p
+                =\alpha\left[\mathfrak D\mathcal E(p)-\mathcal E_p g\right].
+\]
+This proves (36k). There is an identical formula for \(K'_q\) on exchanging the axes. For \(\gamma=0\) and finite \(s>0\) use the second expression for \(g\) and the displayed expression for \(K_p\), by continuity at each \(0<p<1\). Indeed \(k_s(z)\) is bounded by \(2\max(1,s)\) for all \(z\) by splitting at \(1/2\), and is uniformly smooth near a fixed interior mark, so one can pass to the limit in (36d). At \(s=0\) take \(k=K_p=0\). For \(s=\infty\) and \(\gamma>0\) take \(k(p)=\alpha/(1-\alpha p)\) and \(K_p=0\), directly from (36d).
+
+### 10.7. Reduction to bounded parameters
+
+For the estimates in this subsection assume \(m,a>0\) and \(2ma\ge33/50\). For a pair \((D_i,W_i)\) in (36i) with \(D_i\ge0\), it suffices to have \(W_i\ge D_i/(2ma)\). Indeed the right-hand integrand is at most \(D_i(\xi-\xi^2/(4m))\le mD_i\).
+
+**Small \(\gamma\) and large \(s\).** Suppose \(0\le\gamma\le1/16,\ 24\le s<\infty\), with arbitrary \(t\) (including \(t=\infty\)). At a fixed \(q\) denote integration in \(p\) by angle brackets. Set
+\[
+            u_*=1/s,\qquad C=\langle b_q\rangle=g-\ln q .
+\]
+Discard \(b_p S_p\) and \(b_q K'_q\) from \(\mathcal W\). By (36j) the remaining terms \(b_qT_q+b_pK_p\) and the full \(\mathcal D\) split as follows,
+\[
+ \begin{aligned}
+     D_1&=\frac{\alpha\mathcal E_p}{d(1-\gamma q)},&
+     W_1&=b_q\langle D_1\rangle+\frac{(1-\alpha p)K_p}{d(1-\gamma q)},\\
+     D_2&=\frac{\gamma\mathcal E'_q b_q}{1-\gamma q},&
+     W_2&=\frac{\gamma\mathcal E'_q}{1-\gamma q}(C b_q-K_p).
+ \end{aligned}
+\]
+First \(K_p\le(1+u_*)k(p)\). In fact
+\[
+    L_1(x)+wG_1(\eta)
+       =\int_0^1 e^{-x(1-z)}
+                 \frac{1-e^{-(x+\eta)z}}{z}\,dz
+       \le(x+\eta)C_1(x).
+\]
+Use \(C_1(x+\eta)\ge e^{-\eta}C_1(x)\) and \(P_1(s)\le1/s\) in (36k). Also \(g\) increases with both \(\alpha\) and \(s\) by (36g). Evaluation at \(\alpha=15/16,\ s=24\) gives
+\[
+       C\ge g\ge\ln16-E_1(3/2)
+          \ge\ln16-\frac{e^{-3/2}}{3/2}>\frac{13}{5}>
+                                 \frac{25}{24}+\frac{50}{33}.
+\]
+Thus \(W_2\ge(C-1-u_*)D_2\ge D_2/(2ma)\).
+
+For the first pair, use \(p=1/(1+u_*x)\) and put
+\[
+  \pi_q(x)=\frac{1}{(1+u_*x)(1+u_* qx)},\qquad
+  R=\int_0^\infty e^{-x}\pi_q(x)\,dx,\qquad
+  M=\frac{u_*\alpha e^{-\eta}}{1-\gamma q}.
+\]
+We have \(1\ge R\ge(1+u_*)^{-2}\) by Jensen's inequality applied to \((1+u_*x)^{-2}\) under the exponential law. Now \(D_1|dp|=M w\pi_q(x)\,dx\) and \(b_q|dp|\ge k(p)|dp|=\alpha C_1(x+\eta)\,dx/(1+u_*x)\). Hence (36k) yields
+\[
+ \begin{aligned}
+    W_1|dp|&\ge M\pi_q(x)\alpha R
+            \left[C_1(x+\eta)+L_1(x)+wG_1(\eta)\right]dx\\
+            &\ge M\pi_q(x)\alpha R w(1+3x/2)\,dx .
+ \end{aligned}
+\]
+To see the last step, \(e^x C_1(x+\eta)+G_1(\eta)\) is the integral over \(0<z<1\) of a convex combination of \(e^{x(1-z)}\) and \(1/z\), with weights \(e^{-\eta z},1-e^{-\eta z}\). Both functions are at least \(1+\min(x,1)(1-z)\). Also
+\[
+        e^x L_1(x)=\sum_{n\ge1}\frac{x^n}{n\,n!}\ge x+x^2/4 .
+\]
+For \(x\ge1\) use \(1/2+x^2/4\ge x/2\).
+
+Maximization in \(\xi\) now gives
+\[
+  \left\langle D_1\xi-\frac a2 W_1\xi^2\right\rangle
+       \le \frac{M}{2a\alpha R}
+             \int_0^\infty\frac{e^{-x}}{1+3x/2}\,dx
+       \le mMR=m\langle D_1\rangle .
+\]
+Indeed the integral is less than \(523/1000\). Its integrand is convex, so the trapezoidal rule with step \(1/8\) bounds the integral from above. With \(v=883/1000>e^{-1/8}\) the rational comparison is
+\[
+      \frac18\left(\frac12+\sum_{j=1}^{64}\frac{v^j}{1+3j/16}
+                         +\frac{v^{65}}{1-v}\right)<\frac{523}{1000}.
+\]
+On the other hand \(2ma\alpha R^2\ge(33/50)(15/16)(24/25)^4>523/1000\). This proves (36i) in the stated range.
+
+**Large products.** If \(\eta=s\gamma\ge4\), use a star for the quantities with \(s=\infty\) and \(t\) unchanged. Then \(b_p=b_p^*\), \(b_q\ge(1-e^{-4})b_q^*\) and
+\[
+     \mathcal D-\mathcal D^*
+          =\frac{b_p\alpha\mathcal E_p}{1-\alpha p}\ge0,
+       \qquad b_p K_p\ge G_1(\eta)(\mathcal D-\mathcal D^*) .
+\]
+The two relations follow from (20) and (36k), respectively. Thus
+\[
+       \mathcal W\ge(49/50)\mathcal W^*
+                       +G_1(4)(\mathcal D-\mathcal D^*) .
+\]
+The difference is covered by the pointwise condition, since
+\((49/50)G_1(4)\ge(49/50)\ln5>50/33\). It suffices to check (36i) on the face \(s=\infty\) with \(a\) replaced by \(49a/50\). If also \(t\alpha\ge4\), the same argument on that face gives \(\mathcal W^*\ge G_1(4)\mathcal D^*\), since the profile with both cutoffs infinite has zero density. The argument for \(t\alpha\ge4\) alone is symmetric.
+
+**Remaining domains.** Choose \(\alpha\ge1/2\) by symmetry. For \(\gamma\le1/16\) we can first discard \(s\ge24\). For \(\gamma\ge1/16\), \(s\gamma\le4\) implies \(s\le64\), and in both cases \(t\alpha\le4\) implies \(t\le8\). The checks we use are the following.
+
+* In the box \(0\le\gamma\le1/2,\ 0\le\sqrt s\le8,\ 0\le\sqrt t\le3\), use (36i) with the original \(a\). One may omit any subbox entirely in one of the three regions \(\{\gamma\le1/16,\ s\ge24\},\ \{s\gamma\ge4\},\ \{t\alpha\ge4\}\).
+* On the face \(0\le\gamma\le15/16,\ 0\le\sqrt s\le8,\ t=\infty\), use (36i) with \(49a/50\). One may omit \(s\gamma\ge4\) by the pointwise estimate just proved.
+
+This one face suffices because when \(s\) is replaced by infinity outside the first discarded region we have \(\gamma\ge1/16\). Exchanging axes then gives a point of the displayed face whenever \(t\alpha\le4\). When \(t\) is replaced by infinity, the first discarded region has already been treated for every \(t\). We include \(\gamma=0\) in the numerical checks for convenience.
+
+### 10.8. Bounds on a full cell of marks
+
+Use the measure \(dp\,dq/d\) and put \(\varrho=d\mathcal D,\ \omega=d\mathcal W\). For each closed parameter box \([\gamma_0,\gamma_1]\times[s_0,s_1]\times[t_0,t_1]\) let \(\alpha_0=1-\gamma_1,\ \alpha_1=1-\gamma_0\). Partition each mark interval \([0,1]\) and take a cell \(i,j\) with marks in \([p_0,p_1]\times[q_0,q_1]\). We give bounds \(\varrho^-\le\varrho\le\varrho^+\) and \(0\le\omega^-\le\omega\) valid for every parameter in the box and all interior marks in the cell. The bounds are uniform up to the edges. The fields themselves need only be defined almost everywhere for integration. At zero marks we use the one-sided conventions below for the factors in the bounds. On the face use \(\mathcal E'_q=0,\ B(q)=1/(1-\gamma q),\ v(q)=\gamma,\ K'_q=0\) in all the rules below.
+
+**Density.** The function \(\varrho\) decreases with \(s,t\) by (20). After fixing \(s,t\), bound the two terms in its formula in (36j) separately. The first decreases with \(\gamma\), since \(\mathcal E_p\) decreases and
+\[
+           \alpha B(q)=\frac{1-\gamma}{1-\gamma q}
+                              (1-\gamma q\mathcal E'_q)
+\]
+is a product of two nonnegative decreasing factors. The second increases by symmetry. Both terms increase with both marks. Indeed \(\mathcal E_p\) increases with \(p\), as does \(A(p)=1+pk(p)\) by the integral representation in Section 10.5. Thus for \(\varrho^-\) take \(s_1,t_1,p_0,q_0\) in both terms and use \(\gamma_1\) in the first and \(\gamma_0\) in the second. For \(\varrho^+\) reverse every choice and cap the result at one. Use the same rule with the second term zero on the face.
+
+**Integrals.** With cell indices on the bounds, put
+\[
+   S_i^-=\sum_j\varrho^-_{ij} H_1(p_1;q_0,q_1),\qquad
+   H_1(y;l,r)=\int_l^r\frac{dz}{y+z-yz}
+      =\frac{1}{1-y}\ln\frac{y+r-yr}{y+l-yl}.
+\]
+Take \(H_1(1;l,r)=r-l\). Then \(S_i^-\le S_p\) throughout interval \(i\), since the denominator increases in \(p\). Define \(T_j^-\) symmetrically.
+
+**Other derivatives.** Let \(x_0=s_0\mu_{p_1},\ x_1=s_1\mu_{p_0},\ \eta_0=s_0\gamma_0,\ \eta_1=s_1\gamma_1\). For \(s_1>0\) take
+\[
+ K_i^-=\frac{\alpha_0 e^{-\eta_1}}{1-\alpha_0p_0}
+    \left[\min\{L_1(x_0),L_1(x_1)\}
+          +e^{-x_1}\ln(1+\eta_0)
+          +(1-e^{-x_0-\eta_0})P_1^-(s_1)\right] .                 \tag{36l}
+\]
+This bounds \(K_p\) from below by (36k). In fact \(L_1'=C_1-L_1\), whence \((e^xL_1'(x))'=e^x C_1'(x)\le0\), so the minimum is at an endpoint. Use zero as a lower bound at an infinite endpoint. This is valid for an unbounded interval because \(L_1\ge0\). The series in Section 10.7 gives lower bounds at all finite endpoints. For \(P_1^-(s_1)\) use any nonnegative lower bound on
+\[
+       P_1(s_1)=\int_0^1 e^{-s_1\mu_z}\,\frac{dz}{z}.
+\]
+We use the sum of \(e^{-s_1\mu_l}\ln(r/l)\) over the intervals \([l,r]\) of a partition with \(l>0\), omitting the interval starting at zero. Take \(K_i^-=0\) if \(s_1=0\). Exchange the axes to get \(K_j^{\prime-}\) for a finite second cutoff.
+
+**Energy.** We have \(d b_p=B(q)(1-p+p v(q))\), and similarly for \(d b_q\). The functions \(A,u\) increase with both \(\alpha\) and \(s\). Also \(u\) decreases in \(p\) by the nonnegative integrand in Section 10.5 and the second identity of (36d). For \(A_i^-\) take \(\alpha_0,s_0,p_0\), and for \(u_i^-\) take \(\alpha_0,s_0,p_1\). Make the symmetric choices for \(B_j^-,v_j^-\). We may use
+\[
+ \omega^-_{ij}=
+    B_j^-(1-p_1+p_1 v_j^-)(S_i^-+K_i^-)
+      +A_i^-(1-q_1+q_1 u_i^-)(T_j^-+K_j^{\prime-}).               \tag{36m}
+\]
+All endpoint rules apply separately at each fixed cutoff. At \(p=0\) take \(A=1,\ \mathcal E_p=0\) for \(s>0\), and \(A=\mathcal E_p=1\) for \(s=0\). At \(p=\alpha=1\) take \(k=s,\ A=1+s\) for finite \(s\). The denominator in (36l) uses \(p_0<1\). The mass \(\gamma\) on the axis with infinite cutoff is bounded away from one on the face. These conventions do not use joint continuity at a zero mark and a zero cutoff.
+
+**Cell test.** Put
+\[
+  \Phi_a(r,z)=\max_{0\le h\le1}(rh-azh^2/2)
+     =\begin{cases}
+           r-az/2 & r\ge az,\\
+           r^2/(2az)& r<az .
+       \end{cases}
+\]
+The lower bound for the cell integrand in the measure \(dp\,dq/d\) is
+\[
+          \min_{r\in\{\varrho^-_{ij},\varrho^+_{ij}\}}
+                  \left[m r-\Phi_a(r,\omega^-_{ij})\right].        \tag{36n}
+\]
+Indeed this function of \(r\) is concave as an infimum of affine functions, and it increases in the energy bound. On the face use the reduced \(a\). Multiply (36n) by the cell mass, using a lower bound on the mass if (36n) is nonnegative and an upper bound otherwise. Require the sum over all cells to be nonnegative for each row.
+
+The cell mass is the mixed difference at the four corners of
+\[
+         \operatorname{Li}_2((1-p)(1-q)),\qquad
+         \operatorname{Li}_2(x)=\sum_{n\ge1}\frac{x^n}{n^2}.
+\]
+Its mixed derivative in the open square is \(1/d\). Continuity of the series on the closed interval and integrability of \(1/d\) justify the formula also in the corner cell containing \((0,0)\). This integrates a bound on the entire cell, with no error term depending on variation between nodes.
+
+### 10.9. The finite check
+
+The input `sharper-bounds/certificates/widening/data.json` has SHA-256 digest
+`a5505e28f24a3908785cd07ecda6842080eae1097a78ee4869edad64acaa01af`.
+It contains two subdivision trees. The following instructions specify the check independently of the program used to find the subdivisions.
+
+1. Require exactly four keys. The value of `rows` is `[[1,5,7,4],[3,10,11,10]]`, giving the numerators and denominators of \(m,a\) in order. The value of `face_factor` is `[49,50]`. Read the strings `face` and `box` on the corresponding domains at the end of Section 10.7.
+2. Use integer coordinates in units of \(2^{-16}\) for \(\gamma,\sqrt s,\sqrt t\), omitting the third coordinate on the face. The trees are in preorder. An `X`, `Y` or `Z` splits the first, second or third coordinate, respectively, at the floor of the mean of its integer endpoints. Require an interior split and read the lower and then the upper child, including the split point in both. Square the cutoff coordinates to get the intervals for \(s,t\).
+3. A period is a leaf covered by one of the analytic omissions in Section 10.7. Test the stated inequalities over the entire leaf, using the least product for a lower bound on a product. In particular on the face the only permissible omission is \(s_0\gamma_0\ge4\).
+4. The letters `a` through `o` are leaves to check by Section 10.8. In order their numbers of intervals on **each** mark axis are
+\[
+           12,16,24,32,48,64,96,128,160,192,256,320,384,512,768 .
+\]
+For \(n\) intervals take nodes
+\[
+    z_i=2^{-26}\left\lfloor
+                     2^{26}\frac{i^2(3n-2i)}{n^3}
+                     \right\rfloor,\qquad 0\le i\le n .
+\]
+Use the same formula with \(n=256\) for the lower sum for \(P_1\) in (36l). For a finite endpoint \(x<18\) use the terms \(1\) through \(26\) of the series for \(L_1(x)\), with the factor \(e^{-x}\). Use zero as a lower bound when \(x\ge18\). Cap each of \(S_i^-+K_i^-\) and \(T_j^-+K_j^{\prime-}\) at \(48\) before (36m).
+5. Reject any other character, a missing child or an unconsumed suffix. Require (36n) summed with the indicated masses to pass for both rows at every numerical leaf.
+
+**Arithmetic details.** Any sufficiently accurate outward intervals in these tests suffice. Here are bounds and precisions for an integer implementation. A scale \(S\) means that an integer \(j\) represents \(j/S\). Use \(S=2^{58}\) for elementary functions. Round endpoints outwards, with nonnegative lower bounds throughout the computation of the fields and masses.
+
+* For \(e^{-x}\) use \([0,1/S]\) if \(x\ge64\) and exact one at zero. Otherwise enclose \(y=x/128\). Starting with \([0,1]\), replace the interval \(J\) by \(1-yJ/j\) for \(j=16,15,\ldots,1\), then square seven times. The initial interval contains the nested remainder factor by the alternating series for \(0\le y\le1/2\).
+* For a rational \(x\ge1\) write \(x=2^k v,\ 1\le v\le2\). Compute \(\ln v\) and \(\ln2\) by \(2\sum_{j=1,3,\ldots,43}z^j/j\) with \(z=(v-1)/(v+1)\), using \(v=2\) for \(\ln2\). Round \(z\), its square, the products giving successive odd powers and the divisions down. Add \(256/S\) per logarithm for an upper bound before combining by \(\ln x=k\ln2+\ln v\). Indeed \(z\le1/3\), the error of the square in units of \(1/S\) is at most \(5/3\), and the power errors satisfy \(e_{j+2}\le e_j/9+1+5/9\), hence are at most two units. Rounding each division costs at most one more unit, and \(2(1/3)^{45}/(45(1-1/9))<1/S\) bounds the tail.
+* For \(\operatorname{Li}_2(x)\) with \(0\le x\le1/2\), the arguments have denominator dividing \(2^{52}\). Start with the exact argument and take 58 terms, rounding the power products and the divisions down. Add \(192/S\) for an upper bound. The power error is at most two units since \(x\le1/2\), and the tail is at most \(2^{-58}/59^2\). For larger \(x<1\) use
+\[
+ \operatorname{Li}_2(x)=\operatorname{Li}_2(1)-\operatorname{Li}_2(1-x)
+                          -\ln x\ln(1-x),\qquad
+ \operatorname{Li}_2(1)=2\operatorname{Li}_2(1/2)+\ln^2 2 .
+\]
+The first identity follows by differentiation and the limit at zero, and gives the second at \(1/2\). Evaluate the product of logarithms using the two reciprocals.
+
+Round the mixed differences for masses outwards at scale \(2^{46}\) and \(H_1\) down at scale \(2^{32}\). The remaining double sums can use \(Q=2^{25}\) as follows.
+
+* Form \(\mathcal E_p\) as the product of exponentials in \(x,\eta\) at scale \(S\). Keep the lower sums for \(L_1,P_1\) at that scale. Round the factors \(\alpha\mathcal E_p,A(p),u(p),K_i^-\) and their counterparts on the other axis in the required directions at scale \(Q\). For \(A,u\) one may use
+\[
+        A=1+\frac{\alpha p(1-\mathcal E_p)}{1-\alpha p},
+       \qquad u=\frac{\alpha(1-\mathcal E_p)}{1-\alpha p\mathcal E_p}
+\]
+with a larger exponential for a lower bound, using Section 10.8 at the exceptional endpoints.
+* For \(\varrho^\pm\) add the two products before rounding at scale \(Q\). For \(S_i^-,T_j^-\) sum the products of \(\varrho^-\) with the appropriate \(H_1\) before rounding down. In (36m) form the lower bounds on \(A_i^-u_i^-, B_j^-v_j^-\) and on the two products of the capped sum with \(1-p_1,p_1\), and similarly on the other axis, rounding each down at scale \(Q\). Then sum the four products of these factors with their partners, rounding down once more after addition.
+* For (36n) round \(mr\) down. In the first branch add \(az/2\) rounded down and subtract \(r\), and in the second subtract \(r^2/(2az)\) rounded up. Take the smaller result for the two endpoints. The final products with the mass bounds and their sums are exact integers at scale \(2^{46}Q\).
+
+For clarity about integer ranges, one may use arbitrary precision throughout. The supplied checker uses 128-bit products for the elementary functions and the field bounds. Before multiplication by \(S\), the numerator for an exponential is at most \(2^{64}\). The unreduced integer products for the field \(u\) require at most the factors \(2^{16},2^{26},2^{58},2^{25}\) multiplied together. The checker tests that the bounds for \(A,B\) do not exceed \(66\), that the lower bounds for \(u,v\) do not exceed one, and that the row sums for \(H_1\) are less than \(20\). Thus the numerator for (36m) is at most \(4\cdot48\cdot66 Q^2<2^{64}\), and accumulation for \(S_i^-,T_j^-\) fits since \(20\cdot2^{32}Q<2^{64}\). For \(a=a_n/a_d\) the quadratic branch uses at most \(500 Q^2+2\cdot539\cdot12672 Q\) in the numerator including upward rounding. The signed sums with the cell masses use 128 bits. The sum of the upper mass bounds is below two, even allowing the outward rounding errors at all four corners of all \(768^2\) cells.
+
+Run `python3 -I -B sharper-bounds/certificates/widening/verify.py` with `check.cpp` and `data.json` in the same directory. This uses a C++17 compiler supporting `__int128`. The totals are
+
+| Domain | Numerical leaves | Analytic leaves | Mark cells | Lower margin in units of \(1/Q\) |
+| --- | ---: | ---: | ---: | ---: |
+| Face | 2687 | 74 | 27650304 | 779 |
+| Box | 14030 | 225 | 175669568 | 802 |
+
+For each numerical leaf the last column uses the smaller lower sum for the two rows divided by the upper sum for \(\iint\mathcal D\), rounded down in the stated units, then minimized over the leaves. Only the signs of the sums are needed. This finishes (36i), hence (36f) and the two rows (36a).
+
+### 10.10. Evaluation of the weights
+
+Use the following six successive values of \(\rho\) at the partition points in Lemma 7, starting with \(d_0\),
+\[
+       10^{-7}(3841657,\ 5891225,\ 7143740,\ 7733746,\ 7924268,\ 8315995).
+\]
+Use the three nonzero-\(\sigma\) rows of Lemma 6, in their displayed order, with \(m=\theta-1,\ a=0\). Then use (36a) with \(m=3/10\) followed by \(m=1/5\). For each interval with endpoints \(x,y\) in the \(\rho\) coordinate put \(v=y/x,\ R=v^m\) and let \(w\) be the value of \(W\) at its start. Write \(H=K-W/\rho\) and \(I_W(u)=\int_0^u W(z)\,dz\). Initially
+\[
+        u=d_0,\qquad W=d_0,\qquad I_W=d_0^2/3,\qquad H=0 .
+\]
+Integration of the differential equations in Lemma 7 gives the increments and new weight
+\[
+   \begin{aligned}
+       \Delta u&=(1+a)(y-x),&
+       \Delta I_W&=(1+a)wx\,\frac{v^2 R-1}{2+m},\\
+       \Delta H&=\frac{\sigma w(R-1)}{mx\ln 2},&
+       W_{\rm new}&=wvR .
+   \end{aligned}
+\]
+The final value of \(u\) is \(e_0=184221829/200000000<1\). With \(D=10^{17}\) the five enclosures \(k/D\le R\le(k+1)/D\) in order use the integers
+\[
+ \begin{array}{r}
+      134893244510558085\\
+      108017021570594150\\
+      100797126070416487\\
+      100732769680814531\\
+      100969687680837180 .
+ \end{array}
+\]
+For \(m=i/j\), verify \((k/D)^j\le v^i\le((k+1)/D)^j\) by integer comparisons. For \(\ln 2\) take the lower bound \(2\sum_{n=0}^{23}((2n+1)3^{2n+1})^{-1}\). Propagate both endpoints of \(W\), using the lower endpoints for \(I_W\) and the upper ones for \(H\). In (36) take a lower bound for \(I_W+(1-e_0)W\) and an upper bound for \(H+W/\rho\), all at the last point. The rational check `python3 -I -B sharper-bounds/certificates/widening/evaluate.py` gives \(39363417438817179\) upon multiplying this lower quotient by \(10^{17}\) and rounding down. Thus
+\[
+                 c\ge0.39363417438817179>0.39363417438817 ,
 \]
 which proves Theorem 1. \(\square\)
 
@@ -1022,9 +1556,11 @@ This proves Theorem 2. The finite computation certifies this construction only. 
 
 ## Status of this work
 
-Alejandro Perez-Valseca chose the problem and directed the research. OpenAI Codex (GPT-6.3-Astra) developed the arguments, the text, the programs and the certificates of both parts. Claude (Opus 5.6) wrote an earlier version of the reduction in Section 3 and carried out checks and internal review of both parts. For the upper bound, the internal reviewer wrote a separate checker from the text and the data before reading the program of Section 16. It accepts the data and gives the same fraction. For the lower bound, another AI agent wrote a separate checker from the text of Sections 7 to 10 and the data files, without reading the programs of Section 9. It confirms (32) for the three rows and the evaluation of (36). Both separate checkers are in `sharper-bounds/certificates/independent`. No human expert has reviewed the work.
+Alejandro Perez-Valseca chose the problem and directed the research. OpenAI Codex (GPT-6.3-Astra) developed the arguments, the text, the programs and the certificates of both parts. Claude (Opus 5.6) wrote an earlier version of the reduction in Section 3 and carried out checks and internal review of both parts. Codex wrote Section 10. Claude suggested setting \(Z=0\) in the working notation. Claude and Codex reviewed and edited this update.
 
-The proof of Theorem 1 uses the construction of Howe, Huffman, Kohlmeyer and Kruer [1], which is an unrefereed manuscript, and it uses steps inside its proofs. Theorem 2 does not depend on it. Both proofs are written, and their numerical parts are checked by exact arithmetic. No part of them is formalized in Lean. The Lean development of [2] proves related estimates for the tree of Part I, but it does not contain Lemma 1 or any later step of that proof. The existence of the limit \(c\) was formalized in Lean 4 by Qin Zhao [4].
+For the upper bound, the internal reviewer wrote a separate checker from the text and the data before reading the program of Section 16. It accepts the data and gives the same fraction. For the lower bound, another AI agent wrote a separate checker from the text of Sections 7 to 10 of version 2.0.0 and the data files, without reading the programs of Section 9. It confirms (32) for the three rows with \(\sigma>0\) and the evaluation in that version, which gave \(0.391426\). Claude and Codex wrote a third checker from the text of Section 10 and the data file. It checks both rows of (36a) and the evaluation of (36), using integer and rational arithmetic and binary64 arithmetic with explicit error bounds. All three separate checkers are in `sharper-bounds/certificates/independent`. No human expert has reviewed the work.
+
+The proof of Theorem 1 uses the construction of Howe, Huffman, Kohlmeyer and Kruer [1], which is an unrefereed manuscript, and it uses steps inside its proofs. Theorem 2 does not depend on it. Both proofs are written. The main programs check their numerical parts by exact arithmetic. No part of them is formalized in Lean. The Lean development of [2] proves related estimates for the tree of Part I, but it does not contain Lemma 1 or any later step of that proof. The existence of the limit \(c\) was formalized in Lean 4 by Qin Zhao [4].
 
 ## References
 

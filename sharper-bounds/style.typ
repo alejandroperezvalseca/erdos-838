@@ -31,6 +31,7 @@
     #it
   ]
   show table: set block(above: 10pt, below: 10pt)
+  show table: set par(justify: false)
   set table(stroke: none, inset: (x: 12pt, y: 3.6pt))
   show figure: set block(above: 14pt, below: 14pt)
   show figure.caption: it => block(width: 92%)[
@@ -51,7 +52,7 @@
     let width = measure(body).width
     if width > room [#metadata(number + ": " + repr(width) + " in " + repr(room))<overflow>]
   })
-  if number == "" { body } else [#body#label("eq-" + number)]
+  if number == "" { body } else [#body#label("eq-" + number.replace("+", "plus"))]
 }
 
 #let statement(name, id, note: "", body) = [

@@ -55,6 +55,44 @@ BREAKS = [
      r"""  \begin{gathered}\theta=1+m+\epsilon,\quad 0<m<1,\quad \beta=1-m,\\
   e=(1-f)/\beta,\quad r=(1-h)/\beta,\quad
   \zeta=1-u-v,\quad \Delta=1-\beta(e+r).\end{gathered}"""),
+    # Section 10.
+    (r"""    K_p=\int\left(\frac{k(z)-k(p)}{p-z}+k(p)k(z)\right)dz
+        =\int A(p) A(z)\frac{u(z)-u(p)}{p-z}\,dz\ge0 . """,
+     r"""    \begin{aligned}K_p&=\int\left(\frac{k(z)-k(p)}{p-z}+k(p)k(z)\right)dz\\
+        &=\int A(p) A(z)\frac{u(z)-u(p)}{p-z}\,dz\ge0 .\end{aligned} """),
+    (r"""      C_\lambda&=\int \frac{(1-v(q))B(q)}{1+q\lambda}\,dq,\qquad
+      H_\lambda=""", r"""      C_\lambda&=\int \frac{(1-v(q))B(q)}{1+q\lambda}\,dq,\\
+      H_\lambda&="""),
+    (r""" K_i^-=\frac{\alpha_0 e^{-\eta_1}}{1-\alpha_0p_0}
+    \left[\min\{L_1(x_0),L_1(x_1)\}
+          +e^{-x_1}\ln(1+\eta_0)
+          +(1-e^{-x_0-\eta_0})P_1^-(s_1)\right] .""",
+     r""" \begin{aligned}K_i^-=\frac{\alpha_0 e^{-\eta_1}}{1-\alpha_0p_0}
+    \Bigl[&\min\{L_1(x_0),L_1(x_1)\}
+          +e^{-x_1}\ln(1+\eta_0)\\
+          &+(1-e^{-x_0-\eta_0})P_1^-(s_1)\Bigr] .\end{aligned}"""),
+    (r""" \omega^-_{ij}=
+    B_j^-(1-p_1+p_1 v_j^-)(S_i^-+K_i^-)
+      +A_i^-(1-q_1+q_1 u_i^-)(T_j^-+K_j^{\prime-}). """,
+     r""" \begin{aligned}\omega^-_{ij}={}&
+    B_j^-(1-p_1+p_1 v_j^-)(S_i^-+K_i^-)\\
+      &+A_i^-(1-q_1+q_1 u_i^-)(T_j^-+K_j^{\prime-}).\end{aligned} """),
+    # Space between columns.
+    (r"""       \Delta u&=(1+a)(y-x),&
+       \Delta I_W""", r"""       \Delta u&=(1+a)(y-x),&
+       \qquad\Delta I_W"""),
+    (r"""       W_{\rm new}&=wvR""", r"""       \qquad W_{\rm new}&=wvR"""),
+    # The five integers have the same length and the last one carries the period.
+    (r"""\begin{array}{r}
+      134893""", r"""\begin{array}{l}
+      134893"""),
+    (r"""       &b_p&=\frac{(1-\alpha p)/d""", r"""       &\qquad b_p&=\frac{(1-\alpha p)/d"""),
+    (r"""       &b_q&=(1-q)/d+k(p).""", r"""       &\qquad b_q&=(1-q)/d+k(p)."""),
+    (r"""     W_1&=b_q\langle D_1""", r"""     \qquad W_1&=b_q\langle D_1"""),
+    (r"""     W_2&=\frac{\gamma""", r"""     \qquad W_2&=\frac{\gamma"""),
+    (r"""r-az/2 & r\ge az""", r"""r-az/2 & \qquad r\ge az"""),
+    (r"""r^2/(2az)& r<az""", r"""r^2/(2az)& \qquad r<az"""),
+    (r"""\int_{\substack{0\le j,l\le s\\j+l\ge s}}""", r"""\int_{\quad\substack{0\le j,l\le s\\j+l\ge s}}"""),
 ]
 
 
@@ -89,8 +127,8 @@ def cross_references(text, equations):
             if piece.startswith(r'\['):
                 out.append(re.sub(r'\\\[(\d(?:, \d)*)(, .*?)?\\\]', cite, piece, flags=re.S))
                 continue
-            piece = re.sub(r'(?<!Lemma~3 )(?<!Lemma~6 )\((\d{1,2}|V|G)\)', lambda m: f'(#link(<eq-{m[1]}>)[{m[1]}])' if m[1] in equations else m[0], piece)
-            piece = re.sub(r'\b(Section|Lemma|Theorem) (\d+)(?:\.(\d))?(?![\d.]*\d)', lambda m: '#link({})[{}~{}]'.format(target(m[1], m[2], m[3]), m[1], number(m[2], m[3])), piece)
+            piece = re.sub(r'(?<!Lemma~3 )(?<!Lemma~6 )\((\d{1,2}[a-z]?|V|G\+?)\)', lambda m: '(#link(<eq-{}>)[{}])'.format(m[1].replace('+', 'plus'), m[1]) if m[1] in equations else m[0], piece)
+            piece = re.sub(r'\b(Section|Lemma|Theorem) (\d+[A-Z]?)(?:\.(\d+))?(?![\d.]*\d)', lambda m: '#link({})[{}~{}]'.format(target(m[1], m[2], m[3]), m[1], number(m[2], m[3])), piece)
             piece = re.sub(r'\b(Sections|Lemmas) (\d+(?:(?:, | and )\d+)+)', lambda m: m[1] + ' ' + re.sub(r'\d+', lambda n: f'#link({target(m[1][:-1], n[0], None)})[{n[0]}]', m[2]), piece)
             out.append(piece)
         return ''.join(out)
@@ -115,7 +153,7 @@ def table(m):
 
 
 def statement(m):
-    return f'\n\nBEGINSTATEMENT{m[1]}X{m[2]}X{(m[3] or "").replace(" ", "Y")}\n\n{m[4].strip()}\n\nENDSTATEMENT\n\n'
+    return f'\n\nBEGINSTATEMENT{m[1]}X{m[2]}X{(m[3] or "").replace(" ", "Y").replace("-", "Z")}\n\n{m[4].strip()}\n\nENDSTATEMENT\n\n'
 
 
 def convert(text):
@@ -135,9 +173,9 @@ def convert(text):
     tags = []
 
     def untag(m):
-        tag = re.search(r'\\tag\{(\d+|V|G)\}', m[1])
+        tag = re.search(r'\\tag\{(\d+[a-z]?|V|G\+?)\}', m[1])
         tags.append(tag[1] if tag else '')
-        return r'\[' + re.sub(r'\s*\\tag\{(?:\d+|V|G)\}', '', m[1]).strip() + r'\]'
+        return r'\[' + re.sub(r'\s*\\tag\{(?:\d+[a-z]?|V|G\+?)\}', '', m[1]).strip() + r'\]'
 
     text = re.sub(r'\\\[(.*?)\\\]', untag, text, flags=re.S)
     # Pandoc does not read the old font commands.
@@ -146,12 +184,12 @@ def convert(text):
     # Delimiters that Typst spaces and sizes only when they come in pairs.
     text = re.sub(r'\\big([\[(])', r'\\left\1', text)
     text = re.sub(r'\\big([\])])', r'\\right\1', text)
-    text = re.sub(r'\|(S_[vw]|S|\\ln [sw]|\\det F_\{\\hat w\})\|', r'\\left|\1\\right|', text)
+    text = re.sub(r'\|(S_[vw]|S|\\ln [swpq]|\\ln\\delta|\\partial_p k|z-p|dp|k\(p\)-\\alpha|\\ell\(p\)-\\gamma|\\det F_\{\\hat w\})\|', r'\\left|\1\\right|', text)
     text = re.sub(r'(f\(p\)|h\(q\)|\\dot k|\\dot\\ell)\|_', r'\\left.\1\\right|_', text)
     # Items with displayed formulas keep the text that follows the formula.
     text = re.sub(r'^\* .*?(?=\n\n)', lambda m: re.sub(r'\n(?!\* )', '\n  ', m[0]), text, flags=re.S | re.M)
     # Lemmas end where the proof begins. Theorems end with their formula.
-    text = re.sub(r'^\*\*(Lemma) (\d+)(?: \(([^)]*)\))?\.\*\* (.*?)(?=^\*Proof\.\*)', statement, text, flags=re.S | re.M)
+    text = re.sub(r'^\*\*(Lemma) (\d+[A-Z]?)(?: \(([^)]*)\))?\.\*\* (.*?)(?=^\*Proof\.\*)', statement, text, flags=re.S | re.M)
     text = re.sub(r'^\*\*(Theorem) (\d+)()\.\*\* (.*?\\\]\n)', statement, text, flags=re.S | re.M)
     body = pandoc(text)
     body = re.sub(r'^<[^>\n]+>\n', '', body, flags=re.M)
@@ -170,9 +208,15 @@ def convert(text):
     if next(count, None) is not None:
         raise RuntimeError('displayed equations were lost')
     body = cross_references(body, set(filter(None, tags)))
-    names = lambda m: f'#statement("{m[1]} {m[2]}", "{m[1].lower()}-{m[2]}", note: "{m[3].replace("Y", " ")}")['
-    body = re.sub(r'BEGINSTATEMENT([A-Z][a-z]+)X(\d+)X(\w*)\n', names, body)
+    names = lambda m: f'#statement("{m[1]} {m[2]}", "{m[1].lower()}-{m[2]}", note: "{m[3].replace("Y", " ").replace("Z", "-")}")['
+    body = re.sub(r'BEGINSTATEMENT([A-Z][a-z]+)X(\d+[A-Z]?)X(\w*)\n', names, body)
     body = body.replace('ENDSTATEMENT', ']')
+    # Give the last heading of the Section 10.9 table room for its units.
+    body = body.replace('columns: (15.79%, 21.05%, 21.05%, 21.05%, 21.05%),',
+                        'columns: (15%, 21%, 20%, 17%, 27%),')
+    # Keep the command on one line, including the hyphen in the directory name.
+    command = '`python3 -I -B sharper-bounds/certificates/widening/evaluate.py`'
+    body = body.replace(command, '#box[' + command + ']')
     body = re.sub(r'ARRAYX(\d+)X', lambda m: table(arrays[int(m[1])]), body)
     body = body.replace('proof of Theorem 5', 'proof of Theorem~5')
     body = body.replace(' $square.stroked.tiny$', '#proof-end')

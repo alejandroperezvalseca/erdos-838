@@ -2,6 +2,8 @@
 
 These programs check the finite part of the proof that c > 0.391426. They were written from the text of the proof, Sections 7 to 10, and from the files `row70.json`, `row40.json` and `row10.json`, by an AI agent that did not see the original verifier.
 
+They were written for version 2.0.0 of the article. `check_growth.py` verifies (32) for the three rows of Lemma 6 with $\sigma>0$. Section 7 proves the first row, $(2,0)$, analytically. `check_constant.py` evaluates the weights of version 2.0.0, which used all four rows of Lemma 6. In that version (36) and Section 10 had no widening. The [Section 10 checker](../widening/README.md) checks the two rows added in version 2.1.0 and evaluates the new bound.
+
 They need Python 3.10 or later and a C++17 compiler. The default compiler is `c++`. Set `CXX` to use another one. No other library is used.
 
 Run from the root of the repository.
@@ -9,7 +11,7 @@ Run from the root of the repository.
 ```sh
 cd sharper-bounds/certificates/independent/lower
 python3 check_growth.py ../../lower     # Lemma 6
-python3 check_constant.py               # Section 10
+python3 check_constant.py               # Section 10 of version 2.0.0
 python3 mutations.py ../../lower        # corrupted copies must be rejected
 ```
 
@@ -17,7 +19,7 @@ The argument is the directory with the three JSON files. All three programs retu
 
 ## What is checked
 
-`check_growth.py` checks, for each of the three rows:
+For each of the three rows with $\sigma>0$, `check_growth.py` verifies the following.
 
 * The parameters are those of Lemma 6 and Section 9.1.
 * The potential Φ is continuously differentiable and satisfies the sign conditions in (28), and σ is exactly the integral of Φ(p,1,0).

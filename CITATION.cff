@@ -4,9 +4,9 @@ type: software
 title: Bounds for the Erdős–Hammer coefficient of convex subsets
 abstract: >-
   Proof that the leading coefficient c of log2 f(n) / (log2 n)^2 satisfies
-  0.390625 < c <= 0.4438584028, where f(n) is the least number of convex
-  subsets among sets of n points in general position in the plane. Article,
-  exact certificates with their checkers, and Lean 4 proofs of the
+  0.391426 < c <= 0.44326, where f(n) is the least number of convex
+  subsets among sets of n points in general position in the plane. Two
+  articles, exact certificates with their checkers, and Lean 4 proofs of the
   wider interval [3/8, 2349/5000] and of two asymptotic equivalents.
 authors:
   - given-names: Alejandro
@@ -14,7 +14,7 @@ authors:
 repository-code: https://github.com/alejandroperezvalseca/erdos-838
 # This license does not cover the text and PDF of the article. See NOTICE.
 license: Apache-2.0
-version: 1.0.0
+version: 2.0.0
 date-released: 2026-12-28
 keywords:
   - Erdős problem 838

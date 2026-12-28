@@ -1,9 +1,9 @@
 # Bounds for the Erdős–Hammer coefficient of convex subsets
 
-[Español](README.es.md) · [Article (PDF)](paper/erdos-hammer-838.pdf)
+[Español](README.es.md) · [Sharper bounds (PDF)](sharper-bounds/sharper-bounds.pdf) · [First article (PDF)](paper/erdos-hammer-838.pdf)
 
 ```math
-\frac{25}{64}=0.390625 \;<\; c \;\le\; 0.4438584028
+0.391426 \;<\; c \;\le\; 0.44326
 ```
 
 Take $n$ points in the plane with no three on a line. A subset is *convex* if none of its points lies in the convex hull of the others. The empty set, single points and pairs count as convex, and unchosen points may lie anywhere. Let $f(n)$ be the least number of convex subsets that a set of $n$ points can have. The constant $c$ is the limit
@@ -14,17 +14,24 @@ c=\lim_{n\to\infty}\frac{\log_2 f(n)}{(\log_2 n)^2},
 
 so that $f(n)=2^{(c+o(1))(\log_2 n)^2}$. Estimating $f(n)$ is [Erdős problem 838](https://www.erdosproblems.com/838), asked by Erdős and Hammer. The exact value of $c$ remains open.
 
+The repository contains two articles.
+
+* [Sharper bounds for the convex subset constant in Erdős problem 838](sharper-bounds/README.md) proves the bounds above.
+* [Bounds for the Erdős–Hammer coefficient of convex subsets](paper/erdos-hammer-838.pdf), the first article, proves $25/64<c\le 0.4438584028$. It does not depend on the second one. Its version 1.0.0 is kept at the tag [v1.0.0](https://github.com/alejandroperezvalseca/erdos-838/tree/v1.0.0).
+
 ## Status
 
 | Statement | Status | Where |
 |---|---|---|
+| $c\le 0.44326$ | Written proof with an exact certificate, not in Lean | [sharper-bounds/](sharper-bounds/README.md), Part II |
+| $c>0.391426$ | Written proof with an exact certificate, not in Lean. Relies on an unrefereed manuscript | [sharper-bounds/](sharper-bounds/README.md), Part I |
 | $3/8\le c\le 2349/5000$ | Proved in Lean 4, using the convergence theorem formalized by Qin Zhao. Not a new bound, see [Earlier work](#earlier-work) | [formal-inferior/](formal-inferior/README.md), [formal/](formal/README.md) |
-| Two asymptotic equivalents of $\ln f(n)$ with explicit errors | Proved in Lean 4 | [formal-inferior/](formal-inferior/README.md#two-equivalents-that-do-not-use-the-convergence-proof) and Section 9 of the article |
-| $c\le 0.4438584028$ | Written proof with an exact certificate, not in Lean | Section 7, [certificates/](certificates/README.md) |
-| $c>25/64$ | Written proof with an exact certificate, not in Lean | Section 8, [certificates/](certificates/README.md) |
+| Two asymptotic equivalents of $\ln f(n)$ with explicit errors | Proved in Lean 4 | [formal-inferior/](formal-inferior/README.md#two-equivalents-that-do-not-use-the-convergence-proof) and Section 9 of the first article |
+| $c\le 0.4438584028$ | Written proof with an exact certificate, not in Lean | Section 7 of the first article, [certificates/](certificates/README.md) |
+| $c>25/64$ | Written proof with an exact certificate, not in Lean. Relies on an unrefereed manuscript | Section 8 of the first article, [certificates/](certificates/README.md) |
 | The exact value of $c$ | Open | |
 
-Alejandro Perez-Valseca chose the problem and directed the research. OpenAI Codex (GPT-6.3-Astra) developed the arguments, the text, the programs and the Lean proofs. Claude (Opus 5.6) carried out checks and internal review. **No human expert has reviewed this work.** The lower bound relies on a construction in an unrefereed manuscript of Howe, Huffman, Kohlmeyer and Kruer. The parts of that construction used here are proved in Lean. The arguments of Section 8 of the article, which give $25/64$, are not.
+Alejandro Perez-Valseca chose the problem and directed the research. OpenAI Codex (GPT-6.3-Astra) developed the arguments, the text, the programs and the Lean proofs. Claude (Opus 5.6) carried out checks and internal review. **No human expert has reviewed this work.** Both lower bounds rely on a construction in an unrefereed manuscript of Howe, Huffman, Kohlmeyer and Kruer. The parts of that construction used in the first article are proved in Lean. The arguments of its Section 8, which give $25/64$, are not. Nothing in the second article is proved in Lean.
 
 ## Earlier work
 
@@ -34,11 +41,11 @@ Alejandro Perez-Valseca chose the problem and directed the research. OpenAI Code
 * [Ibáñez Sánchez](https://doi.org/10.5281/zenodo.25490913) (21 December 2026) gave $c<0.466$, which already rules out $1/2$, and $c\ge 3267/13000$.
 * [wispiANt](https://github.com/wispiANt/lean-proofs/tree/9c0e9dba02f94332c9c7c210884c025a8cc24675/erdos-hammer-838) (22 December 2026) proved in Lean 4 that $3/8\le c\le 0.45373338733412$ and that $c$ can be computed to any prescribed precision. We have not rebuilt that proof.
 
-The new bounds here are $25/64<c$ and $c\le 0.4438584028$. Several of the methods already appear in the last two works. Section 1.2 of the article says which. As far as we know on 28 December 2026, no better bound on either side has been published.
+The first article proves $25/64<c\le 0.4438584028$ and the second one $0.391426<c\le 0.44326$. Several of the methods already appear in the last two works. Section 1.2 of the first article and Section 1.1 of the second say which.
 
 ## How to check it
 
-The certificates need Python 3.10 or later and nothing else. Each bound has two checkers with different arithmetic. All the inequalities are checked with integers and fractions.
+The certificates of the first article need Python 3.10 or later and nothing else. Each bound has two checkers with different arithmetic. All the inequalities are checked with integers and fractions.
 
 ```sh
 git clone https://github.com/alejandroperezvalseca/erdos-838
@@ -55,6 +62,13 @@ The first program takes under a second and the other four from under a minute to
 
 There is also a [third check](certificates/README.md#third-check) of the same inequalities. Another AI agent wrote it from the text of the article and the data files, without reading the four programs above. It needs a C++ compiler, MPFR and GMP.
 
+The second article has its own certificates. They check the bounds $0.391426$ and $0.44326$. The first program also needs a C++17 compiler.
+
+```sh
+python3 sharper-bounds/certificates/lower/verify.py
+python3 sharper-bounds/certificates/upper/verify.py
+```
+
 The Lean proofs need [Elan](https://github.com/leanprover/elan), a network connection and several gigabytes of disk space for Mathlib.
 
 ```sh
@@ -65,9 +79,9 @@ lake env python3 ../formal-inferior/verify_scale.py
 lake env python3 ../formal-inferior/verify.py
 ```
 
-These programs check exactly the formal statements in the table above. They do not check the two sharper bounds.
+These programs check exactly the formal statements in the table above. They do not check the other bounds in the table.
 
-To rebuild the article, run `pip install -r paper/requirements.txt` in a virtual environment and then `python3 paper/build.py`.
+To rebuild the articles, run `pip install -r paper/requirements.txt` in a virtual environment and then `python3 paper/build.py` and `python3 sharper-bounds/build.py`.
 
 ## How to cite
 
@@ -85,4 +99,4 @@ The same data are in [CITATION.cff](CITATION.cff).
 
 ## License
 
-The code, the certificates and the Lean proofs are under the [Apache License 2.0](LICENSE). The text and PDF of the article are not covered by this license. The files derived from the work of Qin Zhao are listed in [NOTICE](NOTICE), and its [license](formal-inferior/upstream/LICENSE) and [notice](formal-inferior/upstream/NOTICE) are kept.
+The code, the certificates and the Lean proofs are under the [Apache License 2.0](LICENSE). The texts and PDFs of the two articles are not covered by this license. The files derived from the work of Qin Zhao are listed in [NOTICE](NOTICE), and its [license](formal-inferior/upstream/LICENSE) and [notice](formal-inferior/upstream/NOTICE) are kept.

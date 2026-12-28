@@ -6,3 +6,4 @@ __pycache__/
 *.ilean
 .venv/
 /paper/build.typ
+/sharper-bounds/build.typ

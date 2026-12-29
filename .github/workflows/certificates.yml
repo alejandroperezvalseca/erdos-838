@@ -164,6 +164,11 @@ jobs:
       - run: python3 -m pip install -r supplement/certificates/marks/requirements.txt
       - name: Verify the full grid, supplementary columns and combined margins
         run: python3 -I -B supplement/certificates/marks/run.py --output "$RUNNER_TEMP/evidence95"
+      - name: Recover the three margins and check the new lower bound
+        run: |
+          python3 -I -B updates/margins.py "$RUNNER_TEMP/evidence95"
+          python3 -I -B updates/independent/check.py --witness supplement/l29tail.json --tables "$RUNNER_TEMP/evidence95"
+          python3 -I -B updates/independent/test_check.py "$RUNNER_TEMP/evidence95"
 
   supplement-independent-marks:
     runs-on: ubuntu-latest
@@ -176,3 +181,25 @@ jobs:
       - run: python3 -m pip install python-flint==0.9.0
       - name: Run the independent grid check, supplementary columns and audit
         run: bash supplement/certificates/independent/marks/run.sh "$RUNNER_TEMP/second95"
+      - name: Recover the three margins and check the new lower bound
+        run: |
+          python3 -I -B updates/margins.py --independent "$RUNNER_TEMP/second95"
+          python3 -I -B updates/independent/check.py --witness supplement/l29tail.json --tables "$RUNNER_TEMP/second95"
+
+  updated-bounds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: sha256sum --check --quiet SHA256SUMS
+      - name: Check the estimates and evaluate the new partition
+        run: |
+          python3 -I -B updates/estimates.py
+          python3 -I -B updates/evaluate.py
+      - name: Check the replacement schedule twice
+        run: |
+          python3 -I -B updates/verify.py
+          python3 -I -B updates/verify.py --independent

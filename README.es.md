@@ -1,9 +1,9 @@
 # Cotas para el coeficiente de Erdős y Hammer de subconjuntos convexos
 
-[English](README.md) · [Suplemento en inglés (PDF)](supplement/supplement.pdf) · [Cotas más precisas, en inglés (PDF)](sharper-bounds/sharper-bounds.pdf) · [Primer artículo, en inglés (PDF)](paper/erdos-hammer-838.pdf)
+[English](README.md) · [Nuevas cotas, en inglés (PDF)](updates/updates.pdf) · [Suplemento en inglés (PDF)](supplement/supplement.pdf) · [Cotas más precisas, en inglés (PDF)](sharper-bounds/sharper-bounds.pdf) · [Primer artículo, en inglés (PDF)](paper/erdos-hammer-838.pdf)
 
 ```math
-0{,}395009 \;<\; c \;\le\; 0{,}44326
+0{,}39504 \;<\; c \;<\; 0{,}44320
 ```
 
 Tomamos $n$ puntos del plano sin tres alineados. Un subconjunto es *convexo* si ninguno de sus puntos está en la envolvente convexa de los demás. El vacío, los puntos sueltos y los pares cuentan como convexos, y los puntos no elegidos pueden estar en cualquier sitio. Sea $f(n)$ el menor número de subconjuntos convexos que puede tener un conjunto de $n$ puntos. La constante $c$ es el límite
@@ -14,8 +14,9 @@ c=\lim_{n\to\infty}\frac{\log_2 f(n)}{(\log_2 n)^2},
 
 de modo que $f(n)=2^{(c+o(1))(\log_2 n)^2}$. Estimar $f(n)$ es el [problema 838 de Erdős](https://www.erdosproblems.com/838), planteado por Erdős y Hammer. El valor exacto de $c$ sigue abierto.
 
-El repositorio contiene dos artículos y un suplemento.
+El repositorio contiene dos artículos, un suplemento y una nota.
 
+* La [nota](updates/README.md) mejora las dos cotas. Para la inferior aprovecha los márgenes de los cálculos del suplemento. Para la superior sustituye el reparto de la parte II del segundo artículo.
 * El [suplemento](supplement/README.md) eleva la cota inferior de $0{,}393634$ a $0{,}395009$. Usa la parte I del segundo artículo.
 * [Sharper bounds for the convex subset constant in Erdős problem 838](sharper-bounds/README.md) demuestra $0{,}393634<c\le 0{,}44326$.
 * [Bounds for the Erdős–Hammer coefficient of convex subsets](paper/erdos-hammer-838.pdf), el primer artículo, demuestra $25/64<c\le 0{,}4438584028$. No depende del segundo. Su versión 1.0.0 se conserva en la etiqueta [v1.0.0](https://github.com/alejandroperezvalseca/erdos-838/tree/v1.0.0).
@@ -24,6 +25,8 @@ El repositorio contiene dos artículos y un suplemento.
 
 | Enunciado | Estado | Dónde |
 |---|---|---|
+| $c<0{,}44320$ | Demostración escrita con un nuevo certificado exacto comprobado por los dos programas de la cota superior. Fuera de Lean | [Nota](updates/README.md#section-6), sección 6 |
+| $c>0{,}39504$ | Demostración escrita a partir de las tablas verificadas del suplemento y dos programas para los cálculos nuevos. Depende de un manuscrito sin arbitraje. Fuera de Lean | [Nota](updates/README.md), secciones 1 a 5 |
 | $c\le 0{,}44326$ | Demostración escrita con certificado exacto, fuera de Lean | [sharper-bounds/](sharper-bounds/README.md), parte II |
 | $c>0{,}395009$ | Demostración escrita con aritmética de intervalos y dos programas independientes para comprobar la malla. Se apoya en un manuscrito sin arbitraje. Fuera de Lean | [Suplemento](supplement/README.md) |
 | $c>0{,}393634$ | Demostración escrita con certificado exacto, fuera de Lean. Se apoya en un manuscrito sin arbitraje | [sharper-bounds/](sharper-bounds/README.md), parte I |
@@ -33,7 +36,7 @@ El repositorio contiene dos artículos y un suplemento.
 | $c>25/64$ | Demostración escrita con certificado exacto, fuera de Lean. Se apoya en un manuscrito sin arbitraje | Sección 8 del primer artículo, [certificates/](certificates/README.md) |
 | El valor exacto de $c$ | Abierto | |
 
-Alejandro Perez-Valseca eligió el problema y dirigió la investigación. OpenAI Codex (GPT-6.3-Astra) desarrolló los argumentos, el texto, los programas y las pruebas en Lean. Claude (Opus 5.6) hizo comprobaciones y revisión interna. Codex escribió la sección 10 del segundo artículo. Claude propuso tomar $Z=0$ en la notación de trabajo. Claude y Codex revisaron y editaron la versión 2.1.0. Codex desarrolló el suplemento y realizó las revisiones internas. **Ningún experto humano ha revisado este trabajo.** Las tres cotas inferiores de los textos se apoyan en una construcción de un manuscrito sin arbitraje de Howe, Huffman, Kohlmeyer y Kruer. Las partes de esa construcción que usa el primer artículo están demostradas en Lean. Los argumentos de su sección 8, que dan $25/64$, no lo están. El segundo artículo y el suplemento carecen de formalización en Lean.
+Alejandro Perez-Valseca eligió el problema y dirigió la investigación. OpenAI Codex (GPT-6.3-Astra) desarrolló los argumentos, el texto, los programas y las pruebas en Lean. Claude (Opus 5.6) hizo comprobaciones y revisión interna. Codex escribió la sección 10 del segundo artículo. Claude propuso tomar $Z=0$ en la notación de trabajo. Claude y Codex revisaron y editaron la versión 2.1.0. Codex desarrolló el suplemento y la nota y realizó las revisiones internas. **Ningún experto humano ha revisado este trabajo.** Las cuatro cotas inferiores de los textos se apoyan en una construcción de un manuscrito sin arbitraje de Howe, Huffman, Kohlmeyer y Kruer. Las partes de esa construcción que usa el primer artículo están demostradas en Lean. Los argumentos de su sección 8, que dan $25/64$, no lo están. El segundo artículo, el suplemento y la nota carecen de formalización en Lean.
 
 ## Antecedentes
 
@@ -77,6 +80,13 @@ El [segundo artículo](sharper-bounds/README.md#how-to-check-it) incluye tambié
 
 El [suplemento](supplement/README.md#reproduce-the-calculations) incluye las comprobaciones de las reducciones, dos programas para verificar la malla y la evaluación final. Las instrucciones usan Python 3.14 y compiladores de C++20.
 
+Para comprobar la [nota](updates/README.md), conserva los resultados de ambos cálculos de la malla del suplemento una vez verificados. La guía explica cómo recuperar los márgenes, comprobar la cola y repetir el cálculo independiente. Para comprobar el nuevo reparto, ejecuta ambas órdenes desde la raíz del repositorio.
+
+```sh
+python3 -I -B updates/verify.py
+python3 -I -B updates/verify.py --independent
+```
+
 Las pruebas en Lean necesitan [Elan](https://github.com/leanprover/elan), conexión a la red y varios gigabytes de disco para Mathlib.
 
 ```sh
@@ -89,7 +99,7 @@ lake env python3 ../formal-inferior/verify.py
 
 Estos programas comprueban exactamente los enunciados formales de la tabla. No comprueban las demás cotas de la tabla.
 
-Para volver a generar los artículos, ejecuta `pip install -r paper/requirements.txt` en un entorno virtual y después `python3 paper/build.py` y `python3 sharper-bounds/build.py`. El [suplemento](supplement/README.md#rebuild-the-pdf) tiene instrucciones propias para generar el PDF.
+Para volver a generar los artículos, ejecuta `pip install -r paper/requirements.txt` en un entorno virtual y después `python3 paper/build.py` y `python3 sharper-bounds/build.py`. El [suplemento](supplement/README.md#rebuild-the-pdf) y la [nota](updates/README.md#rebuild-the-pdf) tienen instrucciones propias para generar sus PDF.
 
 ## Cómo citarlo
 
@@ -107,4 +117,4 @@ Los mismos datos están en [CITATION.cff](CITATION.cff).
 
 ## Licencia
 
-El código, los certificados y las pruebas en Lean se publican con la [licencia Apache 2.0](LICENSE). Los textos y los PDF de los dos artículos y del suplemento no están cubiertos por esta licencia. Los archivos derivados del trabajo de Qin Zhao figuran en [NOTICE](NOTICE), y se conservan su [licencia](formal-inferior/upstream/LICENSE) y su [aviso](formal-inferior/upstream/NOTICE).
+El código, los certificados y las pruebas en Lean se publican con la [licencia Apache 2.0](LICENSE). Los textos y los PDF de los dos artículos, del suplemento y de la nota no están cubiertos por esta licencia. Los archivos derivados del trabajo de Qin Zhao figuran en [NOTICE](NOTICE), y se conservan su [licencia](formal-inferior/upstream/LICENSE) y su [aviso](formal-inferior/upstream/NOTICE).

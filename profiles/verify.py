@@ -1,0 +1,169 @@
+"""Monotone boundary profiles and the lower bound. Python 3, exact arithmetic."""
+from fractions import Fraction as Q
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+FILES = {
+    70: 'e6a0f14b5067253241bbbdb779fded809e580ea94a0d8e205d9802b43da1bc66',
+    40: '8357330cfdc61cf3885b450bbf331d86a35d7197cc40e2d0652f95a2768e7a27',
+    10: '70254d576b706f9795b5e0086780b654deb7d32acae3436fcba5d0478f180027',
+}
+# The multiplier of k is l/2000.
+LS = {70: (26, 6, 4, 2, 1), 40: (16, 10, 6, 3, 1), 10: (30,)}
+KNOTS = [380303, 400487, 434871, 504242, 563373, 586604, 615750,
+         647546, 671598, 689999, 708594, 724877, 804768, 821521]
+N = 12
+P = 10**7 * N
+M = 10**14
+
+
+def basis(knots, x):
+    # Open B-spline basis of degree two.
+    knots = [Q(0)]*2 + knots + [Q(1)]*2
+    if x == 1:
+        return [Q(0)]*(len(knots)-4)+[Q(1)]
+    b = [Q(int(l <= x < h)) for l, h in zip(knots, knots[1:])]
+    for k in (1, 2):
+        c = []
+        for i in range(len(b)-1):
+            t = Q(0)
+            if knots[i+k] > knots[i]:
+                t += b[i]*(x-knots[i])/(knots[i+k]-knots[i])
+            if knots[i+k+1] > knots[i+1]:
+                t += b[i+1]*(knots[i+k+1]-x)/(knots[i+k+1]-knots[i+1])
+            c.append(t)
+        b = c
+    assert min(b) >= 0 and sum(b) == 1
+    return b
+
+
+def spans(values):
+    knots = list(map(Q, values))
+    assert knots[0] == 0 and knots[-1] == 1
+    for a, b in zip(knots, knots[1:]):
+        assert a < b
+        h = (b-a)/N
+        for i in range(N):
+            t = a+i*h
+            x = t, t+h/2, t+h
+            l, m, r = (basis(knots, z) for z in x)
+            mid = [2*v-(u+w)/2 for u, v, w in zip(l, m, r)]
+            assert min(mid) >= 0 and sum(mid) == 1
+            yield x, (l, mid, r)
+
+
+def dot(a, b):
+    assert len(a) == len(b)
+    return sum(u*v for u, v in zip(a, b) if u and v)
+
+
+def upper(path, row):
+    raw = (path/f'row{row}.json').read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == FILES[row]
+    obj = json.loads(raw)
+    assert Q(obj['m']) == Q(row, 100) and Q(obj['eps']) == Q(1, 20000)
+    const = (1-Q(obj['m']))*Q(obj['eta'])
+    columns = [c[0] for c in obj['C']]
+    pu = list(spans(obj['ug']))
+    pp = list(spans(obj['pg']))
+    ls = LS[row]
+    state = [[[0]*(3*len(pu)) for _ in range(3)] for _ in ls]
+    widths = 0
+    for p, bp in pp:
+        width = (p[2]-p[0])*P
+        assert width.denominator == 1
+        width = int(width)
+        widths += width
+        bpc = [[dot(b, c) for c in columns] for b in bp]
+        for j, (u, bu) in enumerate(pu):
+            u2 = (u[0]**2, u[0]*u[2], u[2]**2)
+            z = p[1]*u[1]
+            for k in range(3):
+                for i in range(3):
+                    # Upper coefficient of Phi, lower coefficient of the tangent.
+                    phi = dot(bu[i], bpc[k])/obj['scale'] + const
+                    slope = ((1-2*z)*u[i]+p[k]*u2[i])/(1-z)**2
+                    f = -((-M*phi)//1)
+                    g = (M*slope)//1
+                    for l, levels in zip(ls, state):
+                        levels[k][3*j+i] += width*(2000*f-l*g)
+        # At the next larger p only smaller or equal u indices are permitted.
+        for levels in state:
+            for a in levels:
+                for i in range(len(a)-2, -1, -1):
+                    a[i] = max(a[i], a[i+1])
+    assert widths == P
+    for l, levels in zip(ls, state):
+        upper_sigma = Q(sum(a[0] for a in levels), 3*P*2000*M)
+        sigma = Q(-((-upper_sigma*10**10)//1), 10**10)
+        m = Q(row, 100)+Q(1, 20000)+Q(l, 1000)
+        print(row, l, m, int(sigma*10**10))
+        yield m, Q(0), sigma
+
+
+def ln_bounds(v):
+    assert 1 <= v <= 2
+    z = (v-1)/(v+1)
+    lo = 2*sum(z**j/j for j in range(1, 30, 2))
+    return lo, lo+2*z**31/(31*(1-z*z))
+
+
+def powers(v, m):
+    # v^m = exp(m log v). Enclose the argument first.
+    a, b = ln_bounds(v)
+    den = 10**17
+    x, y = Q(m*a*den//1, den), Q(-((-m*b*den)//1), den)
+    assert 0 < x <= y < 1
+    l = r = Q(1)
+    c = d = Q(1)
+    for j in range(1, 19):
+        c *= x/j
+        d *= y/j
+        l += c
+        r += d
+    r += d*y/19/(1-y/20)
+    return Q(l*den//1, den), Q(-((-r*den)//1), den)
+
+
+def evaluate(rows):
+    knots = [Q(x, 10**6) for x in KNOTS]
+    assert len(knots) == len(rows)+1
+    z = ln_bounds(Q(2))[0]
+    u = lo = hi = knots[0]
+    area = u*u/3
+    h = Q(0)
+    for x, y, (m, a, sigma) in zip(knots, knots[1:], rows):
+        assert 0 < x < y and m > 0 and a >= 0 and sigma >= 0
+        v = y/x
+        l, r = powers(v, m)
+        u += (1+a)*(y-x)
+        area += (1+a)*lo*x*(v*v*l-1)/(2+m)
+        h += sigma*hi*(r-1)/(m*x*z)
+        lo *= v*l
+        hi *= v*r
+    assert u == Q(1473953157, 1602400000) < 1
+    value = (area+(1-u)*lo)/(h+hi/knots[-1])
+    print('endpoint', u, 'lower x 10^16', value*10**16//1)
+    return value
+
+
+def check(path):
+    if not __debug__:
+        raise RuntimeError('Assertions required')
+    rows = [r for tag in (70, 40, 10) for r in upper(path, tag)]
+    assert [sigma*10**10 for _, _, sigma in rows] == [
+        231767536, 250497042, 252707329, 255712476, 257611803,
+        847593343, 861335842, 871551856, 879828179, 885677468, 1724793074,
+    ]
+    rows.extend([(Q(2494, 10015), Q(1730, 2003), Q(0)),
+                 (Q(1, 5), Q(7, 4), Q(0))])
+    value = evaluate(rows)
+    assert value*10**16//1 == 3951126253039397
+    return value
+
+
+if __name__ == '__main__':
+    check(Path(sys.argv[1]) if len(sys.argv) > 1 else
+          Path('sharper-bounds/certificates/lower'))

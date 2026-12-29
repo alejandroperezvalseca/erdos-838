@@ -203,3 +203,17 @@ jobs:
         run: |
           python3 -I -B updates/verify.py
           python3 -I -B updates/verify.py --independent
+
+  entry-profiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: sha256sum --check --quiet SHA256SUMS
+      - name: Check the entry profiles and evaluate the bound twice
+        run: |
+          python3 -I -B profiles/verify.py
+          python3 -I -B profiles/independent/check.py

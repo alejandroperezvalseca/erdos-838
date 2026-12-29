@@ -1,9 +1,9 @@
 # Bounds for the Erdős–Hammer coefficient of convex subsets
 
-[Español](README.es.md) · [Entry profiles (PDF)](profiles/profiles.pdf) · [Updated bounds (PDF)](updates/updates.pdf) · [Supplement (PDF)](supplement/supplement.pdf) · [Sharper bounds (PDF)](sharper-bounds/sharper-bounds.pdf) · [First article (PDF)](paper/erdos-hammer-838.pdf)
+[Español](README.es.md) · [Truncated logarithm (PDF)](logarithm/logarithm.pdf) · [Entry profiles (PDF)](profiles/profiles.pdf) · [Updated bounds (PDF)](updates/updates.pdf) · [Supplement (PDF)](supplement/supplement.pdf) · [Sharper bounds (PDF)](sharper-bounds/sharper-bounds.pdf) · [First article (PDF)](paper/erdos-hammer-838.pdf)
 
 ```math
-0.39511 \;<\; c \;<\; 0.44320
+0.396 \;<\; c \;<\; 0.44320
 ```
 
 Take $n$ points in the plane with no three on a line. A subset is *convex* if none of its points lies in the convex hull of the others. The empty set, single points and pairs count as convex, and unchosen points may lie anywhere. Let $f(n)$ be the least number of convex subsets that a set of $n$ points can have. The constant $c$ is the limit
@@ -14,8 +14,9 @@ c=\lim_{n\to\infty}\frac{\log_2 f(n)}{(\log_2 n)^2},
 
 so that $f(n)=2^{(c+o(1))(\log_2 n)^2}$. Estimating $f(n)$ is [Erdős problem 838](https://www.erdosproblems.com/838), asked by Erdős and Hammer. The exact value of $c$ remains open.
 
-The repository contains two articles, a supplement and two notes.
+The repository contains two articles, a supplement and three notes.
 
+* The [truncated logarithm note](logarithm/README.md) raises the lower bound from $0.39511$ to $0.3960023296403324$. It proves a family of inequalities by hand and combines 33 of them with 22 from entry profiles and two from widening.
 * The [entry profiles note](profiles/README.md) raises the lower bound from $0.39504$ to $0.39511$. It uses the order of the values at the start of each section to obtain eleven new inequalities.
 * The [update](updates/README.md) strengthens both bounds. It uses the margins in the supplement to improve the lower bound and replaces the schedule in Part II of the second article to improve the upper bound.
 * The [supplement](supplement/README.md) raises the lower bound from $0.393634$ to $0.395009$. It uses Part I of the second article.
@@ -26,6 +27,7 @@ The repository contains two articles, a supplement and two notes.
 
 | Statement | Status | Where |
 |---|---|---|
+| $c>0.396$ | Written proof with separate checks of the new tables and the final bound. Relies on an unrefereed manuscript. Outside Lean | [Truncated logarithm](logarithm/README.md) |
 | $c>0.39511$ | Written proof with two independent exact calculations. Relies on an unrefereed manuscript. Outside Lean | [Entry profiles](profiles/README.md) |
 | $c<0.44320$ | Written proof with a new exact certificate checked by both upper-bound programs. Outside Lean | [Update](updates/README.md#section-6), Section 6 |
 | $c>0.39504$ | Written proof using the supplement's audited tables and two implementations of the new calculations. Relies on an unrefereed manuscript. Outside Lean | [Update](updates/README.md), Sections 1–5 |
@@ -38,7 +40,7 @@ The repository contains two articles, a supplement and two notes.
 | $c>25/64$ | Written proof with an exact certificate, not in Lean. Relies on an unrefereed manuscript | Section 8 of the first article, [certificates/](certificates/README.md) |
 | The exact value of $c$ | Open | |
 
-Alejandro Perez-Valseca chose the problem and directed the research. OpenAI Codex (GPT-6.3-Astra) developed the arguments, the text, the programs and the Lean proofs. Claude (Opus 5.6) carried out checks and internal review. Codex wrote Section 10 of the second article. Claude suggested setting $Z=0$ in the working notation. Claude and Codex reviewed and edited version 2.1.0. Codex developed the supplement and the update and carried out their internal reviews. For the entry profiles note, Codex developed the argument and wrote the two programs. Claude wrote the note. **No human expert has reviewed this work.** The five written lower bounds rely on a construction in an unrefereed manuscript of Howe, Huffman, Kohlmeyer and Kruer. The parts of that construction used in the first article are proved in Lean. The arguments of its Section 8, which give $25/64$, are not. The second article, supplement and both notes have no Lean formalization.
+Alejandro Perez-Valseca chose the problem and directed the research. OpenAI Codex (GPT-6.3-Astra) developed the arguments, the text, the programs and the Lean proofs. Claude (Opus 5.6) carried out checks and internal review. Codex wrote Section 10 of the second article. Claude suggested setting $Z=0$ in the working notation. Claude and Codex reviewed and edited version 2.1.0. Codex developed the supplement and the update and carried out their internal reviews. For the entry profiles note, Codex developed the argument and wrote the two programs. Claude wrote the note. For the truncated logarithm note, Codex developed the argument, data and programs. Claude drafted the text. **No human expert has reviewed this work.** The six written lower bounds rely on a construction in an unrefereed manuscript of Howe, Huffman, Kohlmeyer and Kruer. The parts of that construction used in the first article are proved in Lean. The arguments of its Section 8, which give $25/64$, are not. The second article, supplement and all three notes have no Lean formalization.
 
 ## Earlier work
 
@@ -96,6 +98,15 @@ python3 -I -B profiles/verify.py
 python3 -I -B profiles/independent/check.py
 ```
 
+The [truncated logarithm note](logarithm/README.md) adds two data tables. Check both tables and the final bound with the four commands below. The local checks require a C++17 compiler with `__int128`. The guide lists the earlier results used.
+
+```sh
+python3 -I -B logarithm/local.py
+python3 -I -B logarithm/verify.py
+python3 -I -B logarithm/independent/local.py
+python3 -I -B logarithm/independent/check.py
+```
+
 The Lean proofs need [Elan](https://github.com/leanprover/elan), a network connection and several gigabytes of disk space for Mathlib.
 
 ```sh
@@ -108,7 +119,7 @@ lake env python3 ../formal-inferior/verify.py
 
 These programs check exactly the formal statements in the table above. They do not check the other bounds in the table.
 
-To rebuild the articles, run `pip install -r paper/requirements.txt` in a virtual environment and then `python3 paper/build.py` and `python3 sharper-bounds/build.py`. See [the supplement](supplement/README.md#rebuild-the-pdf), [the update](updates/README.md#rebuild-the-pdf) and [the entry profiles note](profiles/README.md) for their build instructions.
+To rebuild the articles, run `pip install -r paper/requirements.txt` in a virtual environment and then `python3 paper/build.py` and `python3 sharper-bounds/build.py`. See [the supplement](supplement/README.md#rebuild-the-pdf), [the update](updates/README.md#rebuild-the-pdf), [the entry profiles note](profiles/README.md) and [the truncated logarithm note](logarithm/README.md) for their build instructions.
 
 ## How to cite
 
@@ -126,4 +137,4 @@ The same data are in [CITATION.cff](CITATION.cff).
 
 ## License
 
-The code, the certificates and the Lean proofs are under the [Apache License 2.0](LICENSE). The texts and PDFs of the two articles, the supplement and both notes are not covered by this license. The files derived from the work of Qin Zhao are listed in [NOTICE](NOTICE), and its [license](formal-inferior/upstream/LICENSE) and [notice](formal-inferior/upstream/NOTICE) are kept.
+The code, the certificates and the Lean proofs are under the [Apache License 2.0](LICENSE). The texts and PDFs of the two articles, the supplement and all three notes are not covered by this license. The files derived from the work of Qin Zhao are listed in [NOTICE](NOTICE), and its [license](formal-inferior/upstream/LICENSE) and [notice](formal-inferior/upstream/NOTICE) are kept.

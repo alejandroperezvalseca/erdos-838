@@ -217,3 +217,19 @@ jobs:
         run: |
           python3 -I -B profiles/verify.py
           python3 -I -B profiles/independent/check.py
+
+  truncated-logarithm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: sha256sum --check --quiet SHA256SUMS
+      - name: Check both new tables and evaluate the bound twice
+        run: |
+          python3 -I -B logarithm/local.py
+          python3 -I -B logarithm/verify.py
+          python3 -I -B logarithm/independent/local.py
+          python3 -I -B logarithm/independent/check.py

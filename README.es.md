@@ -1,9 +1,9 @@
 # Cotas para el coeficiente de Erdős y Hammer de subconjuntos convexos
 
-[English](README.md) · [Marca media, en inglés (PDF)](mean/mean.pdf) · [Logaritmo truncado, en inglés (PDF)](logarithm/logarithm.pdf) · [Perfiles de entrada, en inglés (PDF)](profiles/profiles.pdf) · [Nuevas cotas, en inglés (PDF)](updates/updates.pdf) · [Suplemento en inglés (PDF)](supplement/supplement.pdf) · [Cotas más precisas, en inglés (PDF)](sharper-bounds/sharper-bounds.pdf) · [Primer artículo, en inglés (PDF)](paper/erdos-hammer-838.pdf)
+[English](README.md) · [Términos de frontera, en inglés (PDF)](boundary/boundary.pdf) · [Marca media, en inglés (PDF)](mean/mean.pdf) · [Logaritmo truncado, en inglés (PDF)](logarithm/logarithm.pdf) · [Perfiles de entrada, en inglés (PDF)](profiles/profiles.pdf) · [Nuevas cotas, en inglés (PDF)](updates/updates.pdf) · [Suplemento en inglés (PDF)](supplement/supplement.pdf) · [Cotas más precisas, en inglés (PDF)](sharper-bounds/sharper-bounds.pdf) · [Primer artículo, en inglés (PDF)](paper/erdos-hammer-838.pdf)
 
 ```math
-0{,}39611 \;<\; c \;<\; 0{,}44320
+0{,}39683 \;<\; c \;<\; 0{,}44320
 ```
 
 Tomamos $n$ puntos del plano sin tres alineados. Un subconjunto es *convexo* si ninguno de sus puntos está en la envolvente convexa de los demás. El vacío, los puntos sueltos y los pares cuentan como convexos, y los puntos no elegidos pueden estar en cualquier sitio. Sea $f(n)$ el menor número de subconjuntos convexos que puede tener un conjunto de $n$ puntos. La constante $c$ es el límite
@@ -14,8 +14,9 @@ c=\lim_{n\to\infty}\frac{\log_2 f(n)}{(\log_2 n)^2},
 
 de modo que $f(n)=2^{(c+o(1))(\log_2 n)^2}$. Estimar $f(n)$ es el [problema 838 de Erdős](https://www.erdosproblems.com/838), planteado por Erdős y Hammer. El valor exacto de $c$ sigue abierto.
 
-El repositorio contiene dos artículos, un suplemento y cuatro notas.
+El repositorio contiene dos artículos, un suplemento y cinco notas.
 
+* La [nota sobre los términos de frontera](boundary/README.md) eleva la cota inferior de $0{,}3961136913617790$ a $0{,}3968372224337999$. Conservar los términos cuadráticos en las puertas de un pasillo y usar una prueba con funciones aditivas permite obtener 29 desigualdades en lugar de dos. La nota también afina la estimación de la marca media.
 * La [nota sobre la marca media](mean/README.md) eleva la cota inferior de $0{,}3960023296403324$ a $0{,}3961136913617790$. Una cota para la media de dos parámetros da 17 desigualdades que sustituyen a las 33 de la nota anterior.
 * La [nota sobre el logaritmo truncado](logarithm/README.md) eleva la cota inferior de $0{,}39511$ a $0{,}3960023296403324$. Demuestra a mano una familia de desigualdades y combina 33 de ellas con 22 obtenidas de los perfiles de entrada y dos por ensanchamiento.
 * La [nota sobre los perfiles de entrada](profiles/README.md) eleva la cota inferior de $0{,}39504$ a $0{,}39511$. Aprovecha el orden de los valores al inicio de cada sección para obtener once desigualdades nuevas.
@@ -28,8 +29,9 @@ El repositorio contiene dos artículos, un suplemento y cuatro notas.
 
 | Enunciado | Estado | Dónde |
 |---|---|---|
-| $c>0{,}39611$ | Demostración escrita con comprobaciones independientes de la desigualdad integral y de la cota final. Depende de un manuscrito sin arbitraje. Fuera de Lean | [Marca media](mean/README.md) |
-| $c>0{,}396$ | Demostración escrita con comprobaciones independientes de las tablas nuevas y de la cota final. Depende de un manuscrito sin arbitraje. Fuera de Lean | [Logaritmo truncado](logarithm/README.md) |
+| $c>0{,}39683$ | Demostración escrita con comprobaciones separadas del criterio cuadrático y de la cota final. Depende de un manuscrito sin arbitraje. Fuera de Lean | [Términos de frontera](boundary/README.md) |
+| $c>0{,}39611$ | Demostración escrita con comprobaciones separadas de la desigualdad integral y de la cota final. Depende de un manuscrito sin arbitraje. Fuera de Lean | [Marca media](mean/README.md) |
+| $c>0{,}396$ | Demostración escrita con comprobaciones separadas de las tablas nuevas y de la cota final. Depende de un manuscrito sin arbitraje. Fuera de Lean | [Logaritmo truncado](logarithm/README.md) |
 | $c>0{,}39511$ | Demostración escrita con dos cálculos exactos independientes. Depende de un manuscrito sin arbitraje. Fuera de Lean | [Perfiles de entrada](profiles/README.md) |
 | $c<0{,}44320$ | Demostración escrita con un nuevo certificado exacto comprobado por los dos programas de la cota superior. Fuera de Lean | [Nota](updates/README.md#section-6), sección 6 |
 | $c>0{,}39504$ | Demostración escrita a partir de las tablas verificadas del suplemento y dos programas para los cálculos nuevos. Depende de un manuscrito sin arbitraje. Fuera de Lean | [Nota](updates/README.md), secciones 1 a 5 |
@@ -42,7 +44,7 @@ El repositorio contiene dos artículos, un suplemento y cuatro notas.
 | $c>25/64$ | Demostración escrita con certificado exacto, fuera de Lean. Se apoya en un manuscrito sin arbitraje | Sección 8 del primer artículo, [certificates/](certificates/README.md) |
 | El valor exacto de $c$ | Abierto | |
 
-Alejandro Perez-Valseca eligió el problema y dirigió la investigación. OpenAI Codex (GPT-6.3-Astra) desarrolló los argumentos, el texto, los programas y las pruebas en Lean. Claude (Opus 5.6) hizo comprobaciones y revisión interna. Codex escribió la sección 10 del segundo artículo. Claude propuso tomar $Z=0$ en la notación de trabajo. Claude y Codex revisaron y editaron la versión 2.1.0. Codex desarrolló el suplemento y la primera nota y realizó las revisiones internas. Para la nota sobre los perfiles de entrada, Codex desarrolló el argumento y escribió los dos programas. Claude redactó la nota. Para las notas sobre el logaritmo truncado y la marca media, Codex desarrolló los argumentos, los datos y los programas. Claude redactó los textos. **Ningún experto humano ha revisado este trabajo.** Las siete cotas inferiores de los textos se apoyan en una construcción de un manuscrito sin arbitraje de Howe, Huffman, Kohlmeyer y Kruer. Las partes de esa construcción que usa el primer artículo están demostradas en Lean. Los argumentos de su sección 8, que dan $25/64$, no lo están. El segundo artículo, el suplemento y las cuatro notas carecen de formalización en Lean.
+Alejandro Perez-Valseca eligió el problema y dirigió la investigación. OpenAI Codex (GPT-6.3-Astra) desarrolló los argumentos, el texto, los programas y las pruebas en Lean. Claude (Opus 5.6) hizo comprobaciones y revisión interna. Codex escribió la sección 10 del segundo artículo. Claude propuso tomar $Z=0$ en la notación de trabajo. Claude y Codex revisaron y editaron la versión 2.1.0. Codex desarrolló el suplemento y la primera nota y realizó las revisiones internas. Para la nota sobre los perfiles de entrada, Codex desarrolló el argumento y escribió los dos programas. Claude redactó la nota. Para las notas sobre el logaritmo truncado, la marca media y los términos de frontera, Codex desarrolló los argumentos, los datos y los programas. Claude redactó los textos. **Ningún experto humano ha revisado este trabajo.** Las ocho cotas inferiores de los textos se apoyan en una construcción de un manuscrito sin arbitraje de Howe, Huffman, Kohlmeyer y Kruer. Las partes de esa construcción que usa el primer artículo están demostradas en Lean. Los argumentos de su sección 8, que dan $25/64$, no lo están. El segundo artículo, el suplemento y las cinco notas carecen de formalización en Lean.
 
 ## Antecedentes
 
@@ -118,6 +120,15 @@ python3 -I -B mean/independent/quadrature.py
 python3 -I -B mean/independent/check.py
 ```
 
+La [nota sobre los términos de frontera](boundary/README.md) usa nuevos árboles de subdivisión y un criterio para funciones aditivas. Los cuatro programas siguientes comprueban el nuevo par y evalúan las 65 filas por dos métodos. Necesitan la biblioteca estándar de Python y un compilador de C++17 con `__int128` y aritmética binaria de 64 bits según IEEE 754.
+
+```sh
+python3 -I -B boundary/trees.py
+python3 -I -B boundary/verify.py
+python3 -I -B boundary/independent/trees.py
+python3 -I -B boundary/independent/check.py
+```
+
 Las pruebas en Lean necesitan [Elan](https://github.com/leanprover/elan), conexión a la red y varios gigabytes de disco para Mathlib.
 
 ```sh
@@ -130,7 +141,7 @@ lake env python3 ../formal-inferior/verify.py
 
 Estos programas comprueban exactamente los enunciados formales de la tabla. No comprueban las demás cotas de la tabla.
 
-Para volver a generar los artículos, ejecuta `pip install -r paper/requirements.txt` en un entorno virtual y después `python3 paper/build.py` y `python3 sharper-bounds/build.py`. El [suplemento](supplement/README.md#rebuild-the-pdf), la [primera nota](updates/README.md#rebuild-the-pdf), la [nota sobre los perfiles de entrada](profiles/README.md), la [nota sobre el logaritmo truncado](logarithm/README.md) y la [nota sobre la marca media](mean/README.md) tienen instrucciones propias para generar sus PDF.
+Para volver a generar los artículos, ejecuta `pip install -r paper/requirements.txt` en un entorno virtual y después `python3 paper/build.py` y `python3 sharper-bounds/build.py`. El [suplemento](supplement/README.md#rebuild-the-pdf), la [primera nota](updates/README.md#rebuild-the-pdf), la [nota sobre los perfiles de entrada](profiles/README.md), la [nota sobre el logaritmo truncado](logarithm/README.md), la [nota sobre la marca media](mean/README.md) y la [nota sobre los términos de frontera](boundary/README.md) tienen instrucciones propias para generar sus PDF.
 
 ## Cómo citarlo
 
@@ -148,4 +159,4 @@ Los mismos datos están en [CITATION.cff](CITATION.cff).
 
 ## Licencia
 
-El código, los certificados y las pruebas en Lean se publican con la [licencia Apache 2.0](LICENSE). Los textos y los PDF de los dos artículos, del suplemento y de las cuatro notas no están cubiertos por esta licencia. Los archivos derivados del trabajo de Qin Zhao figuran en [NOTICE](NOTICE), y se conservan su [licencia](formal-inferior/upstream/LICENSE) y su [aviso](formal-inferior/upstream/NOTICE).
+El código, los certificados y las pruebas en Lean se publican con la [licencia Apache 2.0](LICENSE). Los textos y los PDF de los dos artículos, del suplemento y de las cinco notas no están cubiertos por esta licencia. Los archivos derivados del trabajo de Qin Zhao figuran en [NOTICE](NOTICE), y se conservan su [licencia](formal-inferior/upstream/LICENSE) y su [aviso](formal-inferior/upstream/NOTICE).

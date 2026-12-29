@@ -233,3 +233,19 @@ jobs:
           python3 -I -B logarithm/verify.py
           python3 -I -B logarithm/independent/local.py
           python3 -I -B logarithm/independent/check.py
+
+  mean-mark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: sha256sum --check --quiet SHA256SUMS
+      - name: Check the integral inequality and evaluate the bound twice
+        run: |
+          python3 -I -B mean/quadrature.py
+          python3 -I -B mean/verify.py
+          python3 -I -B mean/independent/quadrature.py
+          python3 -I -B mean/independent/check.py

@@ -329,3 +329,25 @@ jobs:
           python3 -I -B paired/verify.py
           python3 -I -B paired/independent/quadrature.py
           python3 -I -B paired/independent/check.py
+
+  three-linear-pieces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - integral: thirds/quadrature.py
+            evaluation: thirds/verify.py
+          - integral: thirds/independent/quadrature.py
+            evaluation: thirds/independent/check.py
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: sha256sum --check --quiet SHA256SUMS
+      - name: Check the 22 inequalities and evaluate all 49 rows
+        run: |
+          python3 -I -B ${{ matrix.integral }}
+          python3 -I -B ${{ matrix.evaluation }}

@@ -1,9 +1,9 @@
 # Bounds for the Erdős–Hammer coefficient of convex subsets
 
-[Español](README.es.md) · [Beyond the cutoff (PDF)](excess/excess.pdf) · [Mark-dependent cutoff (PDF)](marks/marks.pdf) · [Boundary terms (PDF)](boundary/boundary.pdf) · [Mean mark (PDF)](mean/mean.pdf) · [Truncated logarithm (PDF)](logarithm/logarithm.pdf) · [Entry profiles (PDF)](profiles/profiles.pdf) · [Updated bounds (PDF)](updates/updates.pdf) · [Supplement (PDF)](supplement/supplement.pdf) · [Sharper bounds (PDF)](sharper-bounds/sharper-bounds.pdf) · [First article (PDF)](paper/erdos-hammer-838.pdf)
+[Español](README.es.md) · [Four quadratics (PDF)](quadratics/quadratics.pdf) · [Beyond the cutoff (PDF)](excess/excess.pdf) · [Mark-dependent cutoff (PDF)](marks/marks.pdf) · [Boundary terms (PDF)](boundary/boundary.pdf) · [Mean mark (PDF)](mean/mean.pdf) · [Truncated logarithm (PDF)](logarithm/logarithm.pdf) · [Entry profiles (PDF)](profiles/profiles.pdf) · [Updated bounds (PDF)](updates/updates.pdf) · [Supplement (PDF)](supplement/supplement.pdf) · [Sharper bounds (PDF)](sharper-bounds/sharper-bounds.pdf) · [First article (PDF)](paper/erdos-hammer-838.pdf)
 
 ```math
-0.39724 \;<\; c \;<\; 0.44320
+0.39868 \;<\; c \;<\; 0.44320
 ```
 
 Take $n$ points in the plane with no three on a line. A subset is *convex* if none of its points lies in the convex hull of the others. The empty set, single points and pairs count as convex, and unchosen points may lie anywhere. Let $f(n)$ be the least number of convex subsets that a set of $n$ points can have. The constant $c$ is the limit
@@ -14,8 +14,9 @@ c=\lim_{n\to\infty}\frac{\log_2 f(n)}{(\log_2 n)^2},
 
 so that $f(n)=2^{(c+o(1))(\log_2 n)^2}$. Estimating $f(n)$ is [Erdős problem 838](https://www.erdosproblems.com/838), asked by Erdős and Hammer. The exact value of $c$ remains open.
 
-The repository contains two articles, a supplement and seven notes.
+The repository contains two articles, a supplement and eight notes.
 
+* The [note on four quadratics](quadratics/README.md) raises the lower bound from $0.3972461239671347$ to $0.3986897018363723$. Minimizing four quadratic functions gives 13 inequalities that replace the first 41 inequalities of the previous note. The other 29 stay the same. The proof no longer needs the entry profile tables or the integral estimate for the mean mark.
 * The [note on the remainder beyond the cutoff](excess/README.md) raises the lower bound from $0.3970532136311814$ to $0.3972461239671347$. Keeping a positive term beyond the cutoff gives 25 new inequalities. Together with 45 earlier inequalities, they give the new bound.
 * The [mark-dependent cutoff](marks/README.md) raises the lower bound from $0.3968372224337999$ to $0.3970532136311814$. The point at which the logarithm is cut off now varies with the mark. An estimate for a weighted mean gives the first 21 of the 68 inequalities used in the proof.
 * The [boundary terms note](boundary/README.md) raises the lower bound from $0.3961136913617790$ to $0.3968372224337999$. Keeping quadratic terms at the gates of a corridor and using an additive test gives 29 inequalities in place of two. The note also tightens the estimate for the mean mark.
@@ -31,6 +32,7 @@ The repository contains two articles, a supplement and seven notes.
 
 | Statement | Status | Where |
 |---|---|---|
+| $c>0.39868$ | Written proof with separate checks of the integral estimate and the final bound. Relies on an unrefereed manuscript. Outside Lean | [Four quadratics](quadratics/README.md) |
 | $c>0.39724$ | Written proof with separate checks of the integral estimate and the final bound. Relies on an unrefereed manuscript. Outside Lean | [Beyond the cutoff](excess/README.md) |
 | $c>0.39705$ | Written proof with separate checks of the integral estimate and the final bound. Relies on an unrefereed manuscript. Outside Lean | [Mark-dependent cutoff](marks/README.md) |
 | $c>0.39683$ | Written proof with separate checks of the quadratic test and the final bound. Relies on an unrefereed manuscript. Outside Lean | [Boundary terms](boundary/README.md) |
@@ -48,7 +50,7 @@ The repository contains two articles, a supplement and seven notes.
 | $c>25/64$ | Written proof with an exact certificate, not in Lean. Relies on an unrefereed manuscript | Section 8 of the first article, [certificates/](certificates/README.md) |
 | The exact value of $c$ | Open | |
 
-Alejandro Perez-Valseca chose the problem and directed the research. OpenAI Codex (GPT-6.3-Astra) developed the arguments, the text, the programs and the Lean proofs. Claude (Opus 5.6) carried out checks and internal review. Codex wrote Section 10 of the second article. Claude suggested setting $Z=0$ in the working notation. Claude and Codex reviewed and edited version 2.1.0. Codex developed the supplement and the update and carried out their internal reviews. For the entry profiles note, Codex developed the argument and wrote the two programs. Claude wrote the note. For the notes on the truncated logarithm, the mean mark, boundary terms, the mark-dependent cutoff and the remainder beyond it, Codex developed the arguments, data and programs. Claude drafted the texts. **No human expert has reviewed this work.** The ten written lower bounds rely on a construction in an unrefereed manuscript of Howe, Huffman, Kohlmeyer and Kruer. The parts of that construction used in the first article are proved in Lean. The arguments of its Section 8, which give $25/64$, are not. The second article, supplement and all seven notes have no Lean formalization.
+Alejandro Perez-Valseca chose the problem and directed the research. OpenAI Codex (GPT-6.3-Astra) developed the arguments, the text, the programs and the Lean proofs. Claude (Opus 5.6) carried out checks and internal review. Codex wrote Section 10 of the second article. Claude suggested setting $Z=0$ in the working notation. Claude and Codex reviewed and edited version 2.1.0. Codex developed the supplement and the update and carried out their internal reviews. For the entry profiles note, Codex developed the argument and wrote the two programs. Claude wrote the note. For the notes on the truncated logarithm, the mean mark, boundary terms, the mark-dependent cutoff, the remainder beyond it and the four quadratics, Codex developed the arguments, data and programs. Claude drafted the texts. **No human expert has reviewed this work.** The eleven written lower bounds rely on a construction in an unrefereed manuscript of Howe, Huffman, Kohlmeyer and Kruer. The parts of that construction used in the first article are proved in Lean. The arguments of its Section 8, which give $25/64$, are not. The second article, supplement and all eight notes have no Lean formalization.
 
 ## Earlier work
 
@@ -151,6 +153,15 @@ python3 -I -B excess/independent/quadrature.py
 python3 -I -B excess/independent/check.py
 ```
 
+The [note on four quadratics](quadratics/README.md) verifies the 13 new inequalities on two grids and evaluates all 42 rows by two methods. These programs need only Python 3.10 or later and its standard library.
+
+```sh
+python3 -I -B quadratics/quadrature.py
+python3 -I -B quadratics/verify.py
+python3 -I -B quadratics/independent/quadrature.py
+python3 -I -B quadratics/independent/check.py
+```
+
 The Lean proofs need [Elan](https://github.com/leanprover/elan), a network connection and several gigabytes of disk space for Mathlib.
 
 ```sh
@@ -163,7 +174,7 @@ lake env python3 ../formal-inferior/verify.py
 
 These programs check exactly the formal statements in the table above. They do not check the other bounds in the table.
 
-To rebuild the articles, run `pip install -r paper/requirements.txt` in a virtual environment and then `python3 paper/build.py` and `python3 sharper-bounds/build.py`. See [the supplement](supplement/README.md#rebuild-the-pdf), [the update](updates/README.md#rebuild-the-pdf), [the entry profiles note](profiles/README.md), [the truncated logarithm note](logarithm/README.md), [the mean mark note](mean/README.md), [the boundary terms note](boundary/README.md), [the note on the mark-dependent cutoff](marks/README.md) and [the note on the remainder](excess/README.md) for their build instructions.
+To rebuild the articles, run `pip install -r paper/requirements.txt` in a virtual environment and then `python3 paper/build.py` and `python3 sharper-bounds/build.py`. See [the supplement](supplement/README.md#rebuild-the-pdf), [the update](updates/README.md#rebuild-the-pdf), [the entry profiles note](profiles/README.md), [the truncated logarithm note](logarithm/README.md), [the mean mark note](mean/README.md), [the boundary terms note](boundary/README.md), [the note on the mark-dependent cutoff](marks/README.md), [the note on the remainder](excess/README.md) and [the note on four quadratics](quadratics/README.md) for their build instructions.
 
 ## How to cite
 
@@ -181,4 +192,4 @@ The same data are in [CITATION.cff](CITATION.cff).
 
 ## License
 
-The code, the certificates and the Lean proofs are under the [Apache License 2.0](LICENSE). The texts and PDFs of the two articles, the supplement and all seven notes are not covered by this license. The files derived from the work of Qin Zhao are listed in [NOTICE](NOTICE), and its [license](formal-inferior/upstream/LICENSE) and [notice](formal-inferior/upstream/NOTICE) are kept.
+The code, the certificates and the Lean proofs are under the [Apache License 2.0](LICENSE). The texts and PDFs of the two articles, the supplement and all eight notes are not covered by this license. The files derived from the work of Qin Zhao are listed in [NOTICE](NOTICE), and its [license](formal-inferior/upstream/LICENSE) and [notice](formal-inferior/upstream/NOTICE) are kept.

@@ -265,3 +265,19 @@ jobs:
           python3 -I -B boundary/verify.py
           python3 -I -B boundary/independent/trees.py
           python3 -I -B boundary/independent/check.py
+
+  mark-dependent-cutoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: sha256sum --check --quiet SHA256SUMS
+      - name: Check the weighted mean on two grids and evaluate all 68 rows twice
+        run: |
+          python3 -I -B marks/quadrature.py
+          python3 -I -B marks/verify.py
+          python3 -I -B marks/independent/quadrature.py
+          python3 -I -B marks/independent/check.py

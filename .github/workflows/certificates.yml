@@ -281,3 +281,19 @@ jobs:
           python3 -I -B marks/verify.py
           python3 -I -B marks/independent/quadrature.py
           python3 -I -B marks/independent/check.py
+
+  cutoff-remainder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: sha256sum --check --quiet SHA256SUMS
+      - name: Check the remainder estimate on two grids and evaluate all 70 rows twice
+        run: |
+          python3 -I -B excess/quadrature.py
+          python3 -I -B excess/verify.py
+          python3 -I -B excess/independent/quadrature.py
+          python3 -I -B excess/independent/check.py

@@ -351,3 +351,17 @@ jobs:
         run: |
           python3 -I -B ${{ matrix.integral }}
           python3 -I -B ${{ matrix.evaluation }}
+
+  quadrature-margins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: sha256sum --check --quiet SHA256SUMS
+      - name: Evaluate both margins from the three-piece weights
+        run: |
+          python3 -I -B margins/verify.py
+          python3 -I -B margins/independent/check.py

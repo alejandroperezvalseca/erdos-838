@@ -365,3 +365,17 @@ jobs:
         run: |
           python3 -I -B margins/verify.py
           python3 -I -B margins/independent/check.py
+
+  gate-reversal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: sha256sum --check --quiet SHA256SUMS
+      - name: Verify the 101 rows by both methods
+        run: |
+          python3 -I -B reversal/verify.py
+          python3 -I -B reversal/independent/check.py

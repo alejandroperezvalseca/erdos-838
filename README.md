@@ -1,9 +1,9 @@
 # Bounds for the Erdős–Hammer coefficient of convex subsets
 
-[Español](README.es.md) · [Quadrature margins (PDF)](margins/margins.pdf) · [Three linear pieces (PDF)](thirds/thirds.pdf) · [Paired marks (PDF)](paired/paired.pdf) · [Four quadratics (PDF)](quadratics/quadratics.pdf) · [Beyond the cutoff (PDF)](excess/excess.pdf) · [Mark-dependent cutoff (PDF)](marks/marks.pdf) · [Boundary terms (PDF)](boundary/boundary.pdf) · [Mean mark (PDF)](mean/mean.pdf) · [Truncated logarithm (PDF)](logarithm/logarithm.pdf) · [Entry profiles (PDF)](profiles/profiles.pdf) · [Updated bounds (PDF)](updates/updates.pdf) · [Supplement (PDF)](supplement/supplement.pdf) · [Sharper bounds (PDF)](sharper-bounds/sharper-bounds.pdf) · [First article (PDF)](paper/erdos-hammer-838.pdf)
+[Español](README.es.md) · [Reversing the gates (PDF)](reversal/reversal.pdf) · [Quadrature margins (PDF)](margins/margins.pdf) · [Three linear pieces (PDF)](thirds/thirds.pdf) · [Paired marks (PDF)](paired/paired.pdf) · [Four quadratics (PDF)](quadratics/quadratics.pdf) · [Beyond the cutoff (PDF)](excess/excess.pdf) · [Mark-dependent cutoff (PDF)](marks/marks.pdf) · [Boundary terms (PDF)](boundary/boundary.pdf) · [Mean mark (PDF)](mean/mean.pdf) · [Truncated logarithm (PDF)](logarithm/logarithm.pdf) · [Entry profiles (PDF)](profiles/profiles.pdf) · [Updated bounds (PDF)](updates/updates.pdf) · [Supplement (PDF)](supplement/supplement.pdf) · [Sharper bounds (PDF)](sharper-bounds/sharper-bounds.pdf) · [First article (PDF)](paper/erdos-hammer-838.pdf)
 
 ```math
-0.4008 \;<\; c \;<\; 0.44320
+0.40087 \;<\; c \;<\; 0.44320
 ```
 
 Take $n$ points in the plane with no three on a line. A subset is *convex* if none of its points lies in the convex hull of the others. The empty set, single points and pairs count as convex, and unchosen points may lie anywhere. Let $f(n)$ be the least number of convex subsets that a set of $n$ points can have. The constant $c$ is the limit
@@ -14,8 +14,9 @@ c=\lim_{n\to\infty}\frac{\log_2 f(n)}{(\log_2 n)^2},
 
 so that $f(n)=2^{(c+o(1))(\log_2 n)^2}$. Estimating $f(n)$ is [Erdős problem 838](https://www.erdosproblems.com/838), asked by Erdős and Hammer. The exact value of $c$ remains open.
 
-The repository contains two articles, a supplement and eleven notes.
+The repository contains two articles, a supplement and twelve notes.
 
+* The [note on reversing the gates](reversal/README.md) raises the lower bound from $0.4008016101093405$ to $0.4008722360605174$. It refines the estimates in 22 rows and uses reversal to choose separate slopes for steps and corners. The final calculation uses 101 rows.
 * The [note on quadrature margins](margins/README.md) raises the lower bound from $0.4007740732429933$ to $0.4008016101093405$. It uses the slack in 22 previously checked inequalities to improve their coefficients. The printed table alone suffices for the simpler bound $0.4008003873218346$.
 * The [note on three linear pieces](thirds/README.md) raises the lower bound from $0.4001976159357835$ to $0.4007740732429933$. A convex profile with three linear pieces reduces the costs in each of the 22 paired-mark inequalities. The other 27 inequalities are unchanged.
 * The [note on paired marks](paired/README.md) raises the lower bound from $0.3986897018363723$ to $0.4001976159357835$, which exceeds $2/5$. Pairing each mark $p$ with $p/(2-p)$ gives 22 new inequalities. These replace the first 15 inequalities of the previous note. The other 27 stay the same.
@@ -35,6 +36,7 @@ The repository contains two articles, a supplement and eleven notes.
 
 | Statement | Status | Where |
 |---|---|---|
+| $c>0.40087$ | Written proof with two evaluations using the previous quadrature. Relies on an unrefereed manuscript. Outside Lean | [Reversing the gates](reversal/README.md) |
 | $c>0.4008$ | Written proof with two evaluations using the previous quadrature. Relies on an unrefereed manuscript. Outside Lean | [Quadrature margins](margins/README.md) |
 | $c>0.40077$ | Written proof with separate checks of the integral estimate and the final bound. Relies on an unrefereed manuscript. Outside Lean | [Three linear pieces](thirds/README.md) |
 | $c>0.40019$ | Written proof with separate checks of the integral estimate and the final bound. Relies on an unrefereed manuscript. Outside Lean | [Paired marks](paired/README.md) |
@@ -56,7 +58,7 @@ The repository contains two articles, a supplement and eleven notes.
 | $c>25/64$ | Written proof with an exact certificate, not in Lean. Relies on an unrefereed manuscript | Section 8 of the first article, [certificates/](certificates/README.md) |
 | The exact value of $c$ | Open | |
 
-Alejandro Perez-Valseca chose the problem and directed the research. OpenAI Codex (GPT-6.3-Astra) developed the arguments, the text, the programs and the Lean proofs. Claude (Opus 5.6) carried out checks and internal review. Codex wrote Section 10 of the second article. Claude suggested setting $Z=0$ in the working notation. Claude and Codex reviewed and edited version 2.1.0. Codex developed the supplement and the update and carried out their internal reviews. For the entry profiles note, Codex developed the argument and wrote the two programs. Claude wrote the note. For the notes on the truncated logarithm, the mean mark, boundary terms, the mark-dependent cutoff, the remainder beyond it, the four quadratics, paired marks, three linear pieces and quadrature margins, Codex developed the arguments, data and programs. Claude drafted the texts. **No human expert has reviewed this work.** The fourteen written lower bounds rely on a construction in an unrefereed manuscript of Howe, Huffman, Kohlmeyer and Kruer. The parts of that construction used in the first article are proved in Lean. The arguments of its Section 8, which give $25/64$, are not. The second article, supplement and all eleven notes have no Lean formalization.
+Alejandro Perez-Valseca chose the problem and directed the research. OpenAI Codex (GPT-6.3-Astra) developed the arguments, the text, the programs and the Lean proofs. Claude (Opus 5.6) carried out checks and internal review. Codex wrote Section 10 of the second article. Claude suggested setting $Z=0$ in the working notation. Claude and Codex reviewed and edited version 2.1.0. Codex developed the supplement and the update and carried out their internal reviews. For the entry profiles note, Codex developed the argument and wrote the two programs. Claude wrote the note. For the notes on the truncated logarithm, the mean mark, boundary terms, the mark-dependent cutoff, the remainder beyond it, the four quadratics, paired marks, three linear pieces, quadrature margins and reversing the gates, Codex developed the arguments, data and programs. Claude drafted the texts. **No human expert has reviewed this work.** The fifteen written lower bounds rely on a construction in an unrefereed manuscript of Howe, Huffman, Kohlmeyer and Kruer. The parts of that construction used in the first article are proved in Lean. The arguments of its Section 8, which give $25/64$, are not. The second article, supplement and all twelve notes have no Lean formalization.
 
 ## Earlier work
 
@@ -193,6 +195,13 @@ python3 -I -B margins/verify.py
 python3 -I -B margins/independent/check.py
 ```
 
+The [note on reversing the gates](reversal/README.md) uses the same quadrature. Both programs below need only Python 3.10 or later.
+
+```sh
+python3 -I -B reversal/verify.py
+python3 -I -B reversal/independent/check.py
+```
+
 The Lean proofs need [Elan](https://github.com/leanprover/elan), a network connection and several gigabytes of disk space for Mathlib.
 
 ```sh
@@ -205,7 +214,7 @@ lake env python3 ../formal-inferior/verify.py
 
 These programs check exactly the formal statements in the table above. They do not check the other bounds in the table.
 
-To rebuild the articles, run `pip install -r paper/requirements.txt` in a virtual environment and then `python3 paper/build.py` and `python3 sharper-bounds/build.py`. See [the supplement](supplement/README.md#rebuild-the-pdf), [the update](updates/README.md#rebuild-the-pdf), [the entry profiles note](profiles/README.md), [the truncated logarithm note](logarithm/README.md), [the mean mark note](mean/README.md), [the boundary terms note](boundary/README.md), [the note on the mark-dependent cutoff](marks/README.md), [the note on the remainder](excess/README.md), [the note on four quadratics](quadratics/README.md), [the note on paired marks](paired/README.md), [the note on three linear pieces](thirds/README.md) and [the note on quadrature margins](margins/README.md) for their build instructions.
+To rebuild the articles, run `pip install -r paper/requirements.txt` in a virtual environment and then `python3 paper/build.py` and `python3 sharper-bounds/build.py`. See [the supplement](supplement/README.md#rebuild-the-pdf), [the update](updates/README.md#rebuild-the-pdf), [the entry profiles note](profiles/README.md), [the truncated logarithm note](logarithm/README.md), [the mean mark note](mean/README.md), [the boundary terms note](boundary/README.md), [the note on the mark-dependent cutoff](marks/README.md), [the note on the remainder](excess/README.md), [the note on four quadratics](quadratics/README.md), [the note on paired marks](paired/README.md), [the note on three linear pieces](thirds/README.md), [the note on quadrature margins](margins/README.md) and [the note on reversing the gates](reversal/README.md) for their build instructions.
 
 ## How to cite
 
@@ -223,4 +232,4 @@ The same data are in [CITATION.cff](CITATION.cff).
 
 ## License
 
-The code, the certificates and the Lean proofs are under the [Apache License 2.0](LICENSE). The texts and PDFs of the two articles, the supplement and all eleven notes are not covered by this license. The files derived from the work of Qin Zhao are listed in [NOTICE](NOTICE), and its [license](formal-inferior/upstream/LICENSE) and [notice](formal-inferior/upstream/NOTICE) are kept.
+The code, the certificates and the Lean proofs are under the [Apache License 2.0](LICENSE). The texts and PDFs of the two articles, the supplement and all twelve notes are not covered by this license. The files derived from the work of Qin Zhao are listed in [NOTICE](NOTICE), and its [license](formal-inferior/upstream/LICENSE) and [notice](formal-inferior/upstream/NOTICE) are kept.

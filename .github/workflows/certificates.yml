@@ -403,3 +403,25 @@ jobs:
         run: |
           python3 -I -B entrance/verify.py
           python3 -I -B entrance/independent/check.py
+
+  ordered:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: sha256sum --check --quiet SHA256SUMS
+      - name: Recompute both gain tables and check them by point samples
+        shell: bash
+        run: |
+          set -eo pipefail
+          bash ordered/recompute.sh
+          g++ -std=c++17 -O3 ordered/independent/gain.cpp -o check-ordered
+          python3 -I -B ordered/independent/samples.py | ./check-ordered > checked.txt
+          cmp checked.txt ordered/independent/gains.txt
+      - name: Verify the 99 rows by both methods
+        run: |
+          python3 -I -B ordered/verify.py
+          python3 -I -B ordered/independent/check.py

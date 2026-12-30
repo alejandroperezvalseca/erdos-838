@@ -1,9 +1,9 @@
 # Cotas para el coeficiente de Erdős y Hammer de subconjuntos convexos
 
-[English](README.md) · [Densidades de entrada, en inglés (PDF)](entrance/entrance.pdf) · [Inversión de las puertas, en inglés (PDF)](reversal/reversal.pdf) · [Márgenes de la cuadratura, en inglés (PDF)](margins/margins.pdf) · [Tres tramos lineales, en inglés (PDF)](thirds/thirds.pdf) · [Marcas emparejadas, en inglés (PDF)](paired/paired.pdf) · [Cuatro parábolas, en inglés (PDF)](quadratics/quadratics.pdf) · [Más allá del corte, en inglés (PDF)](excess/excess.pdf) · [Corte según la marca, en inglés (PDF)](marks/marks.pdf) · [Términos de frontera, en inglés (PDF)](boundary/boundary.pdf) · [Marca media, en inglés (PDF)](mean/mean.pdf) · [Logaritmo truncado, en inglés (PDF)](logarithm/logarithm.pdf) · [Perfiles de entrada, en inglés (PDF)](profiles/profiles.pdf) · [Nuevas cotas, en inglés (PDF)](updates/updates.pdf) · [Suplemento en inglés (PDF)](supplement/supplement.pdf) · [Cotas más precisas, en inglés (PDF)](sharper-bounds/sharper-bounds.pdf) · [Primer artículo, en inglés (PDF)](paper/erdos-hammer-838.pdf)
+[English](README.md) · [Perfiles ordenados, en inglés (PDF)](ordered/ordered.pdf) · [Densidades de entrada, en inglés (PDF)](entrance/entrance.pdf) · [Inversión de las puertas, en inglés (PDF)](reversal/reversal.pdf) · [Márgenes de la cuadratura, en inglés (PDF)](margins/margins.pdf) · [Tres tramos lineales, en inglés (PDF)](thirds/thirds.pdf) · [Marcas emparejadas, en inglés (PDF)](paired/paired.pdf) · [Cuatro parábolas, en inglés (PDF)](quadratics/quadratics.pdf) · [Más allá del corte, en inglés (PDF)](excess/excess.pdf) · [Corte según la marca, en inglés (PDF)](marks/marks.pdf) · [Términos de frontera, en inglés (PDF)](boundary/boundary.pdf) · [Marca media, en inglés (PDF)](mean/mean.pdf) · [Logaritmo truncado, en inglés (PDF)](logarithm/logarithm.pdf) · [Perfiles de entrada, en inglés (PDF)](profiles/profiles.pdf) · [Nuevas cotas, en inglés (PDF)](updates/updates.pdf) · [Suplemento en inglés (PDF)](supplement/supplement.pdf) · [Cotas más precisas, en inglés (PDF)](sharper-bounds/sharper-bounds.pdf) · [Primer artículo, en inglés (PDF)](paper/erdos-hammer-838.pdf)
 
 ```math
-0{,}401 \;<\; c \;<\; 0{,}44320
+0{,}40118 \;<\; c \;<\; 0{,}44320
 ```
 
 Tomamos $n$ puntos del plano sin tres alineados. Un subconjunto es *convexo* si ninguno de sus puntos está en la envolvente convexa de los demás. El vacío, los puntos sueltos y los pares cuentan como convexos, y los puntos no elegidos pueden estar en cualquier sitio. Sea $f(n)$ el menor número de subconjuntos convexos que puede tener un conjunto de $n$ puntos. La constante $c$ es el límite
@@ -14,8 +14,9 @@ c=\lim_{n\to\infty}\frac{\log_2 f(n)}{(\log_2 n)^2},
 
 de modo que $f(n)=2^{(c+o(1))(\log_2 n)^2}$. Estimar $f(n)$ es el [problema 838 de Erdős](https://www.erdosproblems.com/838), planteado por Erdős y Hammer. El valor exacto de $c$ sigue abierto.
 
-El repositorio contiene dos artículos, un suplemento y trece notas.
+El repositorio contiene dos artículos, un suplemento y catorce notas.
 
+* La [nota sobre los perfiles ordenados](ordered/README.md) eleva la cota inferior de $0{,}4010393296125924$ a $0{,}4011813339411000$. El orden de las marcas permite descartar combinaciones imposibles. Cinco perfiles nuevos permiten elegir pendientes distintas en los tres tramos de cada intervalo.
 * La [nota sobre las densidades de entrada](entrance/README.md) eleva la cota inferior de $0{,}4008722360605174$ a $0{,}4010393296125924$. Usa la densidad a la entrada de cada sección en 79 filas. En las otras 22 mantiene una marca fija mientras varía la otra.
 * La [nota sobre la inversión de las puertas](reversal/README.md) eleva la cota inferior de $0{,}4008016101093405$ a $0{,}4008722360605174$. Afina las estimaciones de 22 filas y usa la inversión para elegir pendientes distintas en los escalones y las esquinas. El cálculo final emplea 101 filas.
 * La [nota sobre los márgenes de la cuadratura](margins/README.md) eleva la cota inferior de $0{,}4007740732429933$ a $0{,}4008016101093405$. Aprovecha el margen que quedaba en 22 desigualdades ya comprobadas para mejorar sus coeficientes. Con la tabla impresa de la nota anterior ya se obtiene $0{,}4008003873218346$.
@@ -37,6 +38,7 @@ El repositorio contiene dos artículos, un suplemento y trece notas.
 
 | Enunciado | Estado | Dónde |
 |---|---|---|
+| $c>0{,}40118$ | Demostración escrita con dos comprobaciones del ahorro y dos evaluaciones. Depende de un manuscrito sin arbitraje. Fuera de Lean | [Perfiles ordenados](ordered/README.md) |
 | $c>0{,}401$ | Demostración escrita con dos comprobaciones del ahorro y dos evaluaciones. Depende de un manuscrito sin arbitraje. Fuera de Lean | [Densidades de entrada](entrance/README.md) |
 | $c>0{,}40087$ | Demostración escrita y dos evaluaciones con la cuadratura anterior. Depende de un manuscrito sin arbitraje. Fuera de Lean | [Inversión de las puertas](reversal/README.md) |
 | $c>0{,}4008$ | Demostración escrita y dos evaluaciones con la cuadratura anterior. Depende de un manuscrito sin arbitraje. Fuera de Lean | [Márgenes de la cuadratura](margins/README.md) |
@@ -60,7 +62,7 @@ El repositorio contiene dos artículos, un suplemento y trece notas.
 | $c>25/64$ | Demostración escrita con certificado exacto, fuera de Lean. Se apoya en un manuscrito sin arbitraje | Sección 8 del primer artículo, [certificates/](certificates/README.md) |
 | El valor exacto de $c$ | Abierto | |
 
-Alejandro Perez-Valseca eligió el problema y dirigió la investigación. OpenAI Codex (GPT-6.3-Astra) desarrolló los argumentos, el texto, los programas y las pruebas en Lean. Claude (Opus 5.6) hizo comprobaciones y revisión interna. Codex escribió la sección 10 del segundo artículo. Claude propuso tomar $Z=0$ en la notación de trabajo. Claude y Codex revisaron y editaron la versión 2.1.0. Codex desarrolló el suplemento y la primera nota y realizó las revisiones internas. Para la nota sobre los perfiles de entrada, Codex desarrolló el argumento y escribió los dos programas. Claude redactó la nota. Para las notas sobre el logaritmo truncado, la marca media, los términos de frontera, el corte según la marca, el resto tras el corte, las cuatro parábolas, las marcas emparejadas, los tres tramos lineales, los márgenes de la cuadratura, la inversión de las puertas y las densidades de entrada, Codex desarrolló los argumentos, los datos y los programas. Claude redactó los textos. **Ningún experto humano ha revisado este trabajo.** Las dieciséis cotas inferiores de los textos se apoyan en una construcción de un manuscrito sin arbitraje de Howe, Huffman, Kohlmeyer y Kruer. Las partes de esa construcción que usa el primer artículo están demostradas en Lean. Los argumentos de su sección 8, que dan $25/64$, no lo están. El segundo artículo, el suplemento y las trece notas carecen de formalización en Lean.
+Alejandro Perez-Valseca eligió el problema y dirigió la investigación. OpenAI Codex (GPT-6.3-Astra) desarrolló los argumentos, el texto, los programas y las pruebas en Lean. Claude (Opus 5.6) hizo comprobaciones y revisión interna. Codex escribió la sección 10 del segundo artículo. Claude propuso tomar $Z=0$ en la notación de trabajo. Claude y Codex revisaron y editaron la versión 2.1.0. Codex desarrolló el suplemento y la primera nota y realizó las revisiones internas. Para la nota sobre los perfiles de entrada, Codex desarrolló el argumento y escribió los dos programas. Claude redactó la nota. Para las notas sobre el logaritmo truncado, la marca media, los términos de frontera, el corte según la marca, el resto tras el corte, las cuatro parábolas, las marcas emparejadas, los tres tramos lineales, los márgenes de la cuadratura, la inversión de las puertas, las densidades de entrada y los perfiles ordenados, Codex desarrolló los argumentos, los datos y los programas. Claude redactó los textos. **Ningún experto humano ha revisado este trabajo.** Las diecisiete cotas inferiores de los textos se apoyan en una construcción de un manuscrito sin arbitraje de Howe, Huffman, Kohlmeyer y Kruer. Las partes de esa construcción que usa el primer artículo están demostradas en Lean. Los argumentos de su sección 8, que dan $25/64$, no lo están. El segundo artículo, el suplemento y las catorce notas carecen de formalización en Lean.
 
 ## Antecedentes
 
@@ -211,6 +213,13 @@ python3 -I -B entrance/verify.py
 python3 -I -B entrance/independent/check.py
 ```
 
+La [nota sobre los perfiles ordenados](ordered/README.md) explica cómo calcular los ahorros con C++17 y Python. Para comprobar la cota a partir de las tablas guardadas basta Python 3.10 o posterior.
+
+```sh
+python3 -I -B ordered/verify.py
+python3 -I -B ordered/independent/check.py
+```
+
 Las pruebas en Lean necesitan [Elan](https://github.com/leanprover/elan), conexión a la red y varios gigabytes de disco para Mathlib.
 
 ```sh
@@ -223,7 +232,7 @@ lake env python3 ../formal-inferior/verify.py
 
 Estos programas comprueban exactamente los enunciados formales de la tabla. No comprueban las demás cotas de la tabla.
 
-Para volver a generar los artículos, ejecuta `pip install -r paper/requirements.txt` en un entorno virtual y después `python3 paper/build.py` y `python3 sharper-bounds/build.py`. El [suplemento](supplement/README.md#rebuild-the-pdf), la [primera nota](updates/README.md#rebuild-the-pdf), la [nota sobre los perfiles de entrada](profiles/README.md), la [nota sobre el logaritmo truncado](logarithm/README.md), la [nota sobre la marca media](mean/README.md), la [nota sobre los términos de frontera](boundary/README.md), la [nota sobre el corte según la marca](marks/README.md), la [nota sobre el resto tras el corte](excess/README.md), la [nota sobre cuatro parábolas](quadratics/README.md), la [nota sobre marcas emparejadas](paired/README.md), la [nota sobre tres tramos lineales](thirds/README.md), la [nota sobre los márgenes de la cuadratura](margins/README.md), la [nota sobre la inversión de las puertas](reversal/README.md) y la [nota sobre las densidades de entrada](entrance/README.md) tienen instrucciones propias para generar sus PDF.
+Para volver a generar los artículos, ejecuta `pip install -r paper/requirements.txt` en un entorno virtual y después `python3 paper/build.py` y `python3 sharper-bounds/build.py`. El [suplemento](supplement/README.md#rebuild-the-pdf), la [primera nota](updates/README.md#rebuild-the-pdf), la [nota sobre los perfiles de entrada](profiles/README.md), la [nota sobre el logaritmo truncado](logarithm/README.md), la [nota sobre la marca media](mean/README.md), la [nota sobre los términos de frontera](boundary/README.md), la [nota sobre el corte según la marca](marks/README.md), la [nota sobre el resto tras el corte](excess/README.md), la [nota sobre cuatro parábolas](quadratics/README.md), la [nota sobre marcas emparejadas](paired/README.md), la [nota sobre tres tramos lineales](thirds/README.md), la [nota sobre los márgenes de la cuadratura](margins/README.md), la [nota sobre la inversión de las puertas](reversal/README.md), la [nota sobre las densidades de entrada](entrance/README.md) y la [nota sobre los perfiles ordenados](ordered/README.md) tienen instrucciones propias para generar sus PDF.
 
 ## Cómo citarlo
 
@@ -241,4 +250,4 @@ Los mismos datos están en [CITATION.cff](CITATION.cff).
 
 ## Licencia
 
-El código, los certificados y las pruebas en Lean se publican con la [licencia Apache 2.0](LICENSE). Los textos y los PDF de los dos artículos, del suplemento y de las trece notas no están cubiertos por esta licencia. Los archivos derivados del trabajo de Qin Zhao figuran en [NOTICE](NOTICE), y se conservan su [licencia](formal-inferior/upstream/LICENSE) y su [aviso](formal-inferior/upstream/NOTICE).
+El código, los certificados y las pruebas en Lean se publican con la [licencia Apache 2.0](LICENSE). Los textos y los PDF de los dos artículos, del suplemento y de las catorce notas no están cubiertos por esta licencia. Los archivos derivados del trabajo de Qin Zhao figuran en [NOTICE](NOTICE), y se conservan su [licencia](formal-inferior/upstream/LICENSE) y su [aviso](formal-inferior/upstream/NOTICE).

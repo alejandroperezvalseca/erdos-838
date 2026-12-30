@@ -379,3 +379,27 @@ jobs:
         run: |
           python3 -I -B reversal/verify.py
           python3 -I -B reversal/independent/check.py
+
+  entrance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: sha256sum --check --quiet SHA256SUMS
+      - name: Recompute both gain tables
+        shell: bash
+        run: |
+          set -eo pipefail
+          g++ -std=c++17 -O3 entrance/gain.cpp -o gain
+          python3 -I -B entrance/prepare.py | ./gain > main.txt
+          cmp main.txt entrance/gains.txt
+          g++ -std=c++17 -O3 entrance/independent/gain.cpp -o check-gain
+          python3 -I -B entrance/independent/samples.py | ./check-gain > checked.txt
+          cmp checked.txt entrance/independent/gains.txt
+      - name: Verify the 101 rows by both methods
+        run: |
+          python3 -I -B entrance/verify.py
+          python3 -I -B entrance/independent/check.py
